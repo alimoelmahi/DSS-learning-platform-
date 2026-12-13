@@ -288,7 +288,6 @@ function Home({ language, progress, completed, openModule, setView, selectMode, 
       </div>
       <div><span className="eyebrow light">{t.capstone}</span><h2>{t.capstoneText}</h2><button className="button light-button" onClick={() => openModule('mcda', 'mcda-capstone')}><ArrowRight size={18} />{t.start}</button></div>
     </section>
-    <p className="evidence-note"><FileQuestion size={18} />{t.evidenceGap}</p>
   </>
 }
 
