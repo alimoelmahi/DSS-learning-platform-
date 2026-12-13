@@ -1,0 +1,506 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight,
+  Circle, Clock3, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
+  Maximize2, Menu, Minimize2, MonitorPlay, Play, Presentation, Search, ShieldCheck,
+  Target, X,
+} from 'lucide-react'
+import { dssLinks, modules, ui, type Language, type Mode, type Section } from './content'
+import { scenarios, type Scenario } from './scenarios'
+import { glossary } from './glossary'
+
+const progressKey = 'lrip-dss-progress-v1'
+const languageKey = 'lrip-dss-language'
+const positionKey = 'lrip-dss-position'
+
+type View = 'home' | 'course' | 'module' | 'glossary'
+type Position = { moduleId: string; sectionId: string }
+
+function getInitialProgress(): string[] {
+  try { return JSON.parse(localStorage.getItem(progressKey) || '[]') as string[] } catch { return [] }
+}
+
+function getInitialPosition(): Position {
+  const route = readRoute()
+  if (route?.moduleId) return route
+  try { return JSON.parse(localStorage.getItem(positionKey) || '{"moduleId":"foundations","sectionId":"foundations-welcome"}') as Position } catch { return { moduleId: 'foundations', sectionId: 'foundations-welcome' } }
+}
+
+function readRoute(): Position & { view: View } | undefined {
+  const [route, moduleId, sectionId] = window.location.hash.replace(/^#\/?/, '').split('/')
+  if (route === 'module' && modules.some(module => module.id === moduleId && (!sectionId || module.sections.some(section => section.id === sectionId)))) {
+    const module = modules.find(module => module.id === moduleId)!
+    return { view: 'module', moduleId, sectionId: sectionId ?? module.sections[0].id }
+  }
+  if (route === 'modules') return { view: 'course', ...getStoredPosition() }
+  if (route === 'glossary') return { view: 'glossary', ...getStoredPosition() }
+  if (route === 'home' || !route) return undefined
+  return undefined
+}
+
+function getStoredPosition(): Position {
+  try { return JSON.parse(localStorage.getItem(positionKey) || '{"moduleId":"foundations","sectionId":"foundations-welcome"}') as Position } catch { return { moduleId: 'foundations', sectionId: 'foundations-welcome' } }
+}
+
+function getInitialView(): View {
+  const route = window.location.hash.replace(/^#\/?/, '').split('/')[0]
+  if (route === 'glossary') return 'glossary'
+  if (route === 'modules') return 'course'
+  if (route === 'module') return 'module'
+  return 'home'
+}
+
+function App() {
+  const [language, setLanguage] = useState<Language>(() => (localStorage.getItem(languageKey) === 'ar' ? 'ar' : 'en'))
+  const [view, setViewState] = useState<View>(getInitialView)
+  const [mode, setMode] = useState<Mode>('participant')
+  const [position, setPosition] = useState<Position>(getInitialPosition)
+  const [completed, setCompleted] = useState<string[]>(getInitialProgress)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [workspace, setWorkspace] = useState<keyof typeof dssLinks | null>(null)
+  const [trainerNotes, setTrainerNotes] = useState(false)
+  const [fullscreen, setFullscreen] = useState(false)
+  const [quizChoice, setQuizChoice] = useState<number | null>(null)
+  const routeMounted = useRef(false)
+  const t = ui[language]
+  const dir = language === 'ar' ? 'rtl' : 'ltr'
+
+  const activeModule = modules.find(module => module.id === position.moduleId) ?? modules[0]
+  const activeSection = activeModule.sections.find(section => section.id === position.sectionId) ?? activeModule.sections[0]
+  const slides = useMemo(() => modules.flatMap(module => module.sections.map(section => ({ module, section }))), [])
+  const slideIndex = slides.findIndex(slide => slide.section.id === activeSection.id)
+  const totalSections = modules.reduce((sum, module) => sum + module.sections.length, 0)
+  const progress = Math.round((completed.length / totalSections) * 100)
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = dir
+    localStorage.setItem(languageKey, language)
+  }, [language, dir])
+
+  useEffect(() => {
+    localStorage.setItem(progressKey, JSON.stringify(completed))
+  }, [completed])
+
+  useEffect(() => {
+    localStorage.setItem(positionKey, JSON.stringify(position))
+    if (!routeMounted.current) {
+      routeMounted.current = true
+      return
+    }
+    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : '#/home'
+    const routedView = readRoute()?.view
+    if (window.location.hash !== hash && (!routedView || routedView === view)) window.history.replaceState(null, '', hash)
+  }, [position, view])
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const route = readRoute()
+      setViewState(route?.view ?? 'home')
+      if (route?.moduleId) setPosition({ moduleId: route.moduleId, sectionId: route.sectionId })
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    setQuizChoice(null)
+  }, [activeSection.id])
+
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) setFullscreen(false)
+    }
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange)
+  }, [])
+
+  useEffect(() => {
+    if (mode !== 'trainer') return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); moveSlide(language === 'ar' ? -1 : 1) }
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); moveSlide(language === 'ar' ? 1 : -1) }
+      if (event.key === 'Escape') setFullscreen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  const setView = (nextView: View) => setViewState(nextView)
+
+  const openModule = (moduleId: string, sectionId?: string) => {
+    const selected = modules.find(module => module.id === moduleId) ?? modules[0]
+    setPosition({ moduleId: selected.id, sectionId: sectionId ?? selected.sections[0].id })
+    setView('module')
+    setMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const moveSlide = (amount: number) => {
+    const next = Math.max(0, Math.min(slides.length - 1, slideIndex + amount))
+    const target = slides[next]
+    setPosition({ moduleId: target.module.id, sectionId: target.section.id })
+  }
+
+  const selectMode = (nextMode: Mode) => {
+    setMode(nextMode)
+    if (nextMode === 'trainer') setView('module')
+    else setFullscreen(false)
+  }
+
+  const markComplete = () => {
+    setCompleted(current => current.includes(activeSection.id) ? current : [...current, activeSection.id])
+  }
+
+  const nextSection = () => {
+    const currentIndex = activeModule.sections.findIndex(section => section.id === activeSection.id)
+    if (currentIndex < activeModule.sections.length - 1) {
+      setPosition({ moduleId: activeModule.id, sectionId: activeModule.sections[currentIndex + 1].id })
+    } else {
+      const nextModule = modules[modules.findIndex(module => module.id === activeModule.id) + 1]
+      if (nextModule) setPosition({ moduleId: nextModule.id, sectionId: nextModule.sections[0].id })
+      else setView('course')
+    }
+  }
+
+  const previousSection = () => {
+    const currentIndex = activeModule.sections.findIndex(section => section.id === activeSection.id)
+    if (currentIndex > 0) setPosition({ moduleId: activeModule.id, sectionId: activeModule.sections[currentIndex - 1].id })
+    else moveSlide(-1)
+  }
+
+  const resetProgress = () => {
+    if (window.confirm(t.resetConfirm)) setCompleted([])
+  }
+
+  const appShell = (
+    <div className={fullscreen ? 'app is-fullscreen' : 'app'}>
+      <a href="#main-content" className="skip-link" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>{t.jump}</a>
+      {!fullscreen && <header className="topbar">
+        <button className="brand" onClick={() => setView('home')} aria-label={t.home}>
+          <img className="undp-logo" src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" />
+          <span className="brand-copy">
+            <strong>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي' : 'United Nations Development Programme'}</strong>
+            <small>{t.brand}</small>
+          </span>
+        </button>
+        <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
+          <button onClick={() => { setView('home'); setMenuOpen(false) }}>{t.home}</button>
+          <button onClick={() => { setView('course'); setMenuOpen(false) }}>{t.modules}</button>
+          <button onClick={() => { setView('glossary'); setMenuOpen(false) }}>{language === 'ar' ? 'المصطلحات' : 'Glossary'}</button>
+          <button onClick={() => setSearchOpen(true)}><Search size={16} />{t.search}</button>
+          <a href={dssLinks.landing} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t.dss}</a>
+        </nav>
+        <div className="header-actions">
+          <div className="language-switch" aria-label={t.language}>
+            <button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button>
+            <button className={language === 'ar' ? 'active' : ''} onClick={() => setLanguage('ar')}>العربية</button>
+          </div>
+          <button className="icon-button mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={language === 'ar' ? 'القائمة' : 'Menu'}><Menu /></button>
+        </div>
+      </header>}
+
+      <main id="main-content" tabIndex={-1}>
+        {view === 'home' && <Home language={language} progress={progress} completed={completed} openModule={openModule} setView={setView} selectMode={selectMode} setWorkspace={setWorkspace} />}
+        {view === 'course' && <Course language={language} completed={completed} progress={progress} openModule={openModule} resetProgress={resetProgress} />}
+        {view === 'glossary' && <Glossary language={language} />}
+        {view === 'module' && <ModuleView
+          language={language} module={activeModule} section={activeSection} mode={mode} completed={completed}
+          progress={progress} slideIndex={slideIndex} slideTotal={slides.length} trainerNotes={trainerNotes}
+          quizChoice={quizChoice} setQuizChoice={setQuizChoice} setTrainerNotes={setTrainerNotes}
+          setView={setView} setMode={selectMode} setWorkspace={setWorkspace} markComplete={markComplete}
+          nextSection={nextSection} previousSection={previousSection} openModule={openModule} setFullscreen={setFullscreen}
+          fullscreen={fullscreen}
+        />}
+      </main>
+
+      {!fullscreen && <footer>
+        <div className="footer-brand"><img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" /><div><strong>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي' : 'United Nations Development Programme'}</strong><span>{t.footer}</span></div></div>
+        <button className="text-button" onClick={() => window.print()}>{t.print}</button>
+      </footer>}
+
+      {searchOpen && <SearchDialog language={language} onClose={() => setSearchOpen(false)} openModule={openModule} />}
+      {workspace && <DssWorkspace language={language} type={workspace} onClose={() => setWorkspace(null)} />}
+    </div>
+  )
+
+  return appShell
+}
+
+function Home({ language, progress, completed, openModule, setView, selectMode, setWorkspace }: {
+  language: Language; progress: number; completed: string[]; openModule: (id: string, sectionId?: string) => void
+  setView: (view: View) => void; selectMode: (mode: Mode) => void; setWorkspace: (type: keyof typeof dssLinks) => void
+}) {
+  const t = ui[language]
+  return <>
+    <section className="hero">
+      <div className="hero-image" role="img" aria-label={language === 'en' ? 'Satellite view of the Al Taka Mountains and Kassala city' : 'صورة قمر صناعي لجبال التاكا ومدينة كسلا'} />
+      <div className="hero-map-overlay" aria-hidden="true"><span className="map-ring ring-one" /><span className="map-ring ring-two" /><span className="map-label">KASSALA</span><div className="hero-coordinate">15.45° N · 36.40° E</div></div>
+      <a className="hero-credit" href="https://commons.wikimedia.org/wiki/File:Al_Taka_Mountains,_Kassala,_Sudan_by_Planet_Labs.jpg" target="_blank" rel="noreferrer">
+        {language === 'en' ? 'Kassala aerial image: Planet Labs, CC BY-SA 4.0' : 'صورة جوية لكسلا: Planet Labs، CC BY-SA 4.0'}
+      </a>
+      <div className="hero-content">
+        <span className="eyebrow light">{t.heroKicker}</span>
+        <h1>{t.heroTitle}</h1>
+        <p>{t.heroText}</p>
+        <div className="hero-actions">
+          <button className="button primary" onClick={() => openModule('foundations')}><Play size={18} />{t.start}</button>
+          <button className="button secondary light-button" onClick={() => selectMode('trainer')}><Presentation size={18} />{t.trainer}</button>
+          <button className="button text-light" onClick={() => setWorkspace('landing')}><ExternalLink size={18} />{t.openDss}</button>
+        </div>
+        <div className="hero-proof"><ShieldCheck size={17} />{t.verified}<span>·</span>{t.workshop}</div>
+      </div>
+    </section>
+
+    <section className="stats-band" aria-label={language === 'ar' ? 'حقائق الورشة' : 'Workshop facts'}>
+      <div><strong>04</strong><span>{language === 'en' ? 'core DSS tools' : 'أدوات أساسية في نظام دعم القرار'}</span></div>
+      <div><strong>93</strong><span>{language === 'en' ? 'communities in the baseline' : 'مجتمعاً محلياً في خط الأساس'}</span></div>
+      <div><strong>70%</strong><span>{language === 'en' ? 'practical learning' : 'تعلم عملي'}</span></div>
+      <div><strong>{progress}%</strong><span>{t.progress}</span></div>
+    </section>
+
+    <section className="section-block path-section">
+      <div className="section-heading">
+        <div><span className="eyebrow">{t.coursePath}</span><h2>{t.allModules}</h2></div>
+        <button className="text-button" onClick={() => setView('course')}>{t.modules}<ArrowRight size={17} /></button>
+      </div>
+      <div className="module-grid">
+        {modules.map((module, index) => {
+          const moduleDone = module.sections.filter(section => completed.includes(section.id)).length
+          const icon = [BookOpen, Globe2, BookOpen, Target, Layers3, MonitorPlay][index]
+          const Icon = icon
+          return <button className="module-card" key={module.id} onClick={() => openModule(module.id)}>
+            <div className="module-card-top"><span className="module-number">{module.number}</span><Icon /></div>
+            <span className="module-kind">{language === 'en' ? module.number === 'PRE' ? 'Pre-course' : module.number === '00' ? 'Orientation' : `Module ${module.number}` : module.number === 'PRE' ? 'قبل الدورة' : module.number === '00' ? 'تمهيد' : `الوحدة ${module.number}`}</span>
+            <h3>{module.title[language]}</h3><p>{module.description[language]}</p>
+            <div className="module-meta"><span><Clock3 size={15} />{module.minutes} {t.mins}</span><span>{moduleDone}/{module.sections.length}</span></div>
+            <div className="mini-progress"><span style={{ width: `${(moduleDone / module.sections.length) * 100}%` }} /></div>
+          </button>
+        })}
+      </div>
+    </section>
+
+    <section className="capstone-band">
+      <div className="capstone-visual" role="img" aria-label={language === 'en' ? 'Khatmiyah Mosque and the Taka Mountains in Kassala' : 'مسجد الختمية وجبال التاكا في كسلا'}>
+        <a className="capstone-credit" href="https://commons.wikimedia.org/wiki/File:Kathmiyah_Mosque_and_Taka_Mountains_in_Kassala,_Sudan.jpg" target="_blank" rel="noreferrer">Fabian Lambeck · CC BY-SA 4.0</a>
+      </div>
+      <div><span className="eyebrow light">{t.capstone}</span><h2>{t.capstoneText}</h2><button className="button light-button" onClick={() => openModule('mcda', 'mcda-capstone')}><ArrowRight size={18} />{t.start}</button></div>
+    </section>
+    <p className="evidence-note"><FileQuestion size={18} />{t.evidenceGap}</p>
+  </>
+}
+
+function Course({ language, completed, progress, openModule, resetProgress }: {
+  language: Language; completed: string[]; progress: number; openModule: (id: string) => void; resetProgress: () => void
+}) {
+  const t = ui[language]
+  return <section className="section-block course-page">
+    <div className="course-head"><div><span className="eyebrow">{t.coursePath}</span><h1>{t.allModules}</h1><p>{t.heroText}</p></div><div className="course-progress"><strong>{progress}%</strong><span>{t.progress}</span><div className="mini-progress"><span style={{ width: `${progress}%` }} /></div></div></div>
+    <div className="course-list">
+      {modules.map(module => {
+        const done = module.sections.filter(section => completed.includes(section.id)).length
+        return <article className="course-row" key={module.id}>
+          <div className="course-index">{module.number}</div><div className="course-row-body"><h2>{module.title[language]}</h2><p>{module.description[language]}</p><ul>{module.outcomes[language].map(outcome => <li key={outcome}><CheckCircle2 size={15} />{outcome}</li>)}</ul></div>
+          <div className="course-row-action"><span><Clock3 size={15} />{module.minutes} {t.mins}</span><span>{done}/{module.sections.length} {t.completed}</span><button className="button primary" onClick={() => openModule(module.id)}>{t.start}<ArrowRight size={17} /></button></div>
+        </article>
+      })}
+    </div>
+    <button className="text-button danger" onClick={resetProgress}>{t.reset}</button>
+  </section>
+}
+
+function Glossary({ language }: { language: Language }) {
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('all')
+  const categories = Array.from(new Set(glossary.map(term => term.category[language])))
+  const normalizedQuery = query.trim().toLocaleLowerCase(language)
+  const results = glossary.filter(term => {
+    const searchable = `${term.term[language]} ${term.acronym ?? ''} ${term.definition[language]} ${term.example[language]} ${term.related.join(' ')}`.toLocaleLowerCase(language)
+    return (category === 'all' || term.category[language] === category) && (!normalizedQuery || searchable.includes(normalizedQuery))
+  })
+  const findRelated = (related: string) => glossary.find(item => item.acronym === related || item.term.en === related || item.term.ar === related || item.id === related.toLowerCase().replaceAll(' ', '-'))
+  const jumpToTerm = (targetId: string) => {
+    setCategory('all')
+    setQuery('')
+    window.setTimeout(() => document.getElementById(`term-${targetId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+  }
+
+  return <section className="section-block glossary-page">
+    <div className="glossary-hero">
+      <span className="eyebrow">{language === 'ar' ? 'مرجع تعلّم مزدوج اللغة' : 'Bilingual learning reference'}</span>
+      <h1>{language === 'ar' ? 'المصطلحات الفنية' : 'Technical glossary'}</h1>
+      <p>{language === 'ar' ? 'تعاريف مبسطة للمفاهيم المستخدمة في التخطيط القائم على المناطق، ونظم المعلومات الجغرافية، وتحليل المخاطر، ودعم القرار. كل مثال يوضح كيف يظهر المصطلح في تجربة كسلا.' : 'Plain-language definitions for area-based planning, GIS, risk analysis and decision support. Each example shows how the term appears in the Kassala pilot.'}</p>
+    </div>
+    <div className="glossary-tools">
+      <label className="glossary-search"><Search size={18} /><span className="sr-only">{language === 'ar' ? 'ابحث في المصطلحات' : 'Search glossary'}</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder={language === 'ar' ? 'ابحث عن مصطلح أو اختصار أو مفهوم…' : 'Search a term, acronym or concept…'} /></label>
+      <div className="glossary-categories" role="group" aria-label={language === 'ar' ? 'فئات المصطلحات' : 'Glossary categories'}><button className={category === 'all' ? 'active' : ''} onClick={() => setCategory('all')}>{language === 'ar' ? 'الكل' : 'All'}</button>{categories.map(item => <button className={category === item ? 'active' : ''} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div>
+    </div>
+    <div className="glossary-count">{results.length} {language === 'ar' ? 'مصطلح' : 'terms'}</div>
+    <div className="glossary-list">
+      {results.map(term => <article className="term-card" id={`term-${term.id}`} key={term.id}>
+        <div className="term-heading"><div><span>{term.category[language]}</span><h2>{term.term[language]}</h2></div>{term.acronym && <strong dir="ltr">{term.acronym}</strong>}</div>
+        <p className="term-definition">{term.definition[language]}</p>
+        <div className="term-example"><span>{language === 'ar' ? 'في سياق كسلا' : 'In the Kassala context'}</span><p>{term.example[language]}</p></div>
+        {term.related.length > 0 && <div className="term-related"><span>{language === 'ar' ? 'مصطلحات مرتبطة' : 'Related terms'}</span>{term.related.map(related => { const target = findRelated(related); return <button key={related} onClick={() => target ? jumpToTerm(target.id) : setQuery(related)}>{target ? target.term[language] : related}</button> })}</div>}
+        {term.links.length > 0 && <div className="term-links">{term.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label[language]}<ExternalLink size={15} /></a>)}</div>}
+      </article>)}
+      {results.length === 0 && <p className="glossary-empty">{language === 'ar' ? 'لم يتم العثور على مصطلحات مطابقة.' : 'No matching terms found.'}</p>}
+    </div>
+    <div className="glossary-source-note"><ShieldCheck size={18} /><p>{language === 'ar' ? 'تساعد الروابط الخارجية على التعلّم، ولا تستبدل تعريفات الدليل أو إعداد الأداة الحية. تحقق دائماً من فترة البيانات ومصدرها وحدودها قبل اتخاذ قرار.' : 'External links support learning and do not replace the training manual or live-tool configuration. Always verify data period, source and limitations before making a decision.'}</p></div>
+  </section>
+}
+
+function ModuleView({ language, module, section, mode, completed, progress, slideIndex, slideTotal, trainerNotes, quizChoice, setQuizChoice, setTrainerNotes, setView, setMode, setWorkspace, markComplete, nextSection, previousSection, openModule, setFullscreen, fullscreen }: {
+  language: Language; module: typeof modules[number]; section: Section; mode: Mode; completed: string[]; progress: number
+  slideIndex: number; slideTotal: number; trainerNotes: boolean; quizChoice: number | null
+  setQuizChoice: (choice: number | null) => void; setTrainerNotes: (show: boolean) => void
+  setView: (view: View) => void; setMode: (mode: Mode) => void; setWorkspace: (type: keyof typeof dssLinks) => void
+  markComplete: () => void; nextSection: () => void; previousSection: () => void; openModule: (id: string, sectionId?: string) => void
+  setFullscreen: (value: boolean) => void; fullscreen: boolean
+}) {
+  const t = ui[language]
+  const sectionIndex = module.sections.findIndex(item => item.id === section.id)
+  const isComplete = completed.includes(section.id)
+  const isTrainer = mode === 'trainer'
+
+  return <div className={isTrainer ? 'learning-layout trainer-layout' : 'learning-layout'}>
+    {!fullscreen && <aside className="module-sidebar">
+      <button className="back-button" onClick={() => setView('course')}><ChevronLeft size={17} />{t.modules}</button>
+      <span className="eyebrow">{t.modeLabel}</span>
+      <div className="mode-switch"><button className={!isTrainer ? 'active' : ''} onClick={() => setMode('participant')}><BookOpen size={16} />{t.learn}</button><button className={isTrainer ? 'active' : ''} onClick={() => setMode('trainer')}><Presentation size={16} />{t.trainer}</button></div>
+      <div className="module-progress"><span>{t.progress}</span><strong>{progress}%</strong><div className="mini-progress"><span style={{ width: `${progress}%` }} /></div></div>
+      <div className="section-nav">
+        {modules.map(item => <div key={item.id}>
+          <button className={item.id === module.id ? 'module-nav-title active' : 'module-nav-title'} onClick={() => openModule(item.id)}><span>{item.number}</span>{item.shortTitle[language]}</button>
+          {item.id === module.id && <div className="section-links">{item.sections.map((itemSection, index) => <button key={itemSection.id} className={itemSection.id === section.id ? 'active' : ''} onClick={() => openModule(item.id, itemSection.id)}>{completed.includes(itemSection.id) ? <CheckCircle2 size={15} /> : <Circle size={15} />}<span>{index + 1}. {itemSection.title[language]}</span></button>)}</div>}
+        </div>)}
+      </div>
+    </aside>}
+
+    <article className={fullscreen ? 'lesson lesson-fullscreen' : 'lesson'}>
+      <div className="lesson-topline">
+        <span>{module.number} / {isTrainer ? `${slideIndex + 1} / ${slideTotal}` : `${sectionIndex + 1} / ${module.sections.length}`}</span>
+        <div>{isTrainer && <button className="icon-button" onClick={() => setTrainerNotes(!trainerNotes)} title={trainerNotes ? t.hideNotes : t.showNotes}><FileQuestion /></button>}{isTrainer && <button className="icon-button" onClick={() => {
+          const next = !fullscreen
+          setFullscreen(next)
+          if (next) void document.documentElement.requestFullscreen?.()
+          else void document.exitFullscreen?.()
+        }} title={fullscreen ? t.exit : t.present}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>}</div>
+      </div>
+      <div className="lesson-body">
+        <span className="eyebrow">{section.eyebrow[language]}</span>
+        <h1>{section.title[language]}</h1>
+        {section.body[language].map(paragraph => <p className="lead" key={paragraph}>{paragraph}</p>)}
+
+        {section.visual && <figure className="lesson-visual"><img src={`${import.meta.env.BASE_URL}${section.visual.file}`} alt={section.visual.alt[language]} loading="lazy" /><figcaption>{section.visual.caption[language]}</figcaption></figure>}
+
+        {section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p>{point}</p></div>)}</div>}
+
+        {scenarios[section.id] && <ScenarioExercise key={section.id} sectionId={section.id} scenario={scenarios[section.id]} language={language} />}
+        {section.steps && !scenarios[section.id] && <div className="exercise-panel"><div className="panel-label"><Target size={19} />{t.exercise}</div><ol>{section.steps[language].map((step, index) => <li key={step}><span>{index + 1}</span>{step}</li>)}</ol></div>}
+
+        {section.quiz && <Quiz section={section} language={language} choice={quizChoice} setChoice={setQuizChoice} />}
+
+        {section.dss && <div className="dss-callout"><div><span>{t.dssLink}</span><strong>{section.dss === 'community' || section.dss === 'targeting' ? t.credentials : t.open}</strong></div><button className="button secondary" onClick={() => setWorkspace(section.dss!)}><Expand size={17} />{t.openWorkspace}</button><a className="button primary" href={dssLinks[section.dss]} target="_blank" rel="noreferrer">{t.open}<ExternalLink size={17} /></a></div>}
+
+        {!isTrainer && <div className="source-strip"><ShieldCheck size={17} /><span>{t.source}: {module.source[language]}</span></div>}
+        {isTrainer && trainerNotes && <aside className="trainer-notes"><strong>{t.trainerNote}</strong><p>{section.note?.[language] ?? t.sourceCaveat}</p></aside>}
+      </div>
+      <div className="lesson-footer">
+        <button className="button ghost" onClick={previousSection} disabled={slideIndex === 0}><ChevronLeft size={17} />{t.previous}</button>
+        {!isTrainer && <button className={isComplete ? 'button complete' : 'button secondary'} onClick={markComplete}><Check size={17} />{isComplete ? t.completedSection : t.markComplete}</button>}
+        <button className="button primary" onClick={nextSection}>{t.next}<ChevronRight size={17} /></button>
+      </div>
+      {isTrainer && <div className="shortcut-hint">{t.trainerShortcut}</div>}
+    </article>
+
+    {!fullscreen && <aside className="context-panel">
+      <span className="eyebrow">{t.outcomes}</span><ul>{module.outcomes[language].map(outcome => <li key={outcome}><Check size={15} />{outcome}</li>)}</ul>
+      <div className="context-item"><Clock3 /><span>{module.minutes} {t.mins}</span></div>
+      <div className="context-copy"><strong>{t.required}</strong><p>{module.required[language]}</p></div>
+      <div className="context-copy caveat"><strong>{t.sourceCaveat}</strong></div>
+      <button className="glossary-shortcut" onClick={() => setView('glossary')}><BookOpen size={16} />{language === 'ar' ? 'فتح المصطلحات الفنية' : 'Open technical glossary'}</button>
+    </aside>}
+  </div>
+}
+
+function optionLabel(language: Language, index: number) {
+  return language === 'ar' ? ['أ', 'ب', 'ج', 'د'][index] : String.fromCharCode(65 + index)
+}
+
+function ScenarioExercise({ sectionId, scenario, language }: { sectionId: string; scenario: Scenario; language: Language }) {
+  const storageKey = `lrip-scenario-${sectionId}`
+  const [answers, setAnswers] = useState<(number | null)[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]') as (number | null)[]
+      return scenario.decisions.map((_, index) => saved[index] ?? null)
+    } catch {
+      return scenario.decisions.map(() => null)
+    }
+  })
+  const correctCount = answers.reduce<number>((total, answer, index) => total + (answer === scenario.decisions[index].correct ? 1 : 0), 0)
+  const answeredCount = answers.filter(answer => answer !== null).length
+  const allAnswered = answeredCount === scenario.decisions.length
+  const score = Math.round((correctCount / scenario.decisions.length) * 100)
+
+  const answer = (decisionIndex: number, optionIndex: number) => {
+    setAnswers(current => {
+      const next = current.map((value, index) => index === decisionIndex ? optionIndex : value)
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      return next
+    })
+  }
+
+  const reset = () => {
+    const empty = scenario.decisions.map(() => null)
+    setAnswers(empty)
+    localStorage.removeItem(storageKey)
+  }
+
+  return <section className="scenario-panel" aria-label={scenario.mission[language]}>
+    <div className="scenario-mission-head">
+      <div><span className="scenario-label">{scenario.mission[language]}</span><span className="scenario-role">{scenario.role[language]}</span></div>
+      <div className="scenario-score"><strong>{score}</strong><span>{language === 'en' ? 'mission points' : 'نقاط المهمة'}</span></div>
+    </div>
+    <p className="scenario-brief">{scenario.brief[language]}</p>
+    <div className="scenario-objective"><Target size={21} /><div><strong>{language === 'en' ? 'Mission objective' : 'هدف المهمة'}</strong><p>{scenario.objective[language]}</p></div></div>
+    <div className="scenario-evidence"><strong>{language === 'en' ? 'Evidence to retrieve from the live DSS' : 'الأدلة المطلوب استخراجها من النظام الحي'}</strong><ul>{scenario.evidence[language].map(item => <li key={item}><CheckCircle2 size={16} />{item}</li>)}</ul><span>{language === 'en' ? 'Role-play only: names and figures must come from your live DSS investigation, not this page.' : 'هذه محاكاة دور فقط: يجب أن تأتي أسماء المجتمعات والأرقام من تحقيقك في النظام الحي، لا من هذه الصفحة.'}</span></div>
+    <div className="scenario-progress"><span>{answeredCount}/{scenario.decisions.length}</span><div><span style={{ width: `${(answeredCount / scenario.decisions.length) * 100}%` }} /></div><strong>{language === 'en' ? 'decisions' : 'قرارات'}</strong></div>
+    <div className="scenario-decisions">
+      {scenario.decisions.map((decision, decisionIndex) => {
+        const selected = answers[decisionIndex]
+        const isCorrect = selected === decision.correct
+        return <article className="scenario-decision" key={decision.prompt.en}>
+          <div className="decision-number">{String(decisionIndex + 1).padStart(2, '0')}</div>
+          <div className="decision-body"><h3>{decision.prompt[language]}</h3><div className="decision-options">{decision.options[language].map((option, optionIndex) => <button key={option} className={selected === optionIndex ? isCorrect ? 'correct' : 'incorrect' : ''} onClick={() => answer(decisionIndex, optionIndex)}><span>{optionLabel(language, optionIndex)}</span>{option}</button>)}</div>{selected !== null && <p className={isCorrect ? 'decision-feedback correct' : 'decision-feedback incorrect'}>{isCorrect ? <CheckCircle2 size={17} /> : <Circle size={17} />}<span><strong>{isCorrect ? (language === 'en' ? 'Good call.' : 'قرار صائب.') : (language === 'en' ? 'Reconsider.' : 'أعد النظر.')}</strong> {decision.feedback[language]}</span></p>}</div>
+        </article>
+      })}
+    </div>
+    {allAnswered && <div className="mission-debrief"><div><span>{language === 'en' ? 'Mission debrief' : 'ملخص المهمة'}</span><strong>{score >= 80 ? (language === 'en' ? 'Decision-ready' : 'جاهز للقرار') : (language === 'en' ? 'Review and retry' : 'راجع وأعد المحاولة')}</strong></div><p>{scenario.debrief[language]}</p></div>}
+    <button className="scenario-reset" onClick={reset}>{language === 'en' ? 'Replay mission' : 'إعادة المهمة'}</button>
+  </section>
+}
+
+function Quiz({ section, language, choice, setChoice }: { section: Section; language: Language; choice: number | null; setChoice: (choice: number | null) => void }) {
+  const t = ui[language]
+  const quiz = section.quiz!
+  return <div className="quiz"><div className="panel-label"><FileQuestion size={19} />{language === 'en' ? 'Knowledge check' : 'تحقّق من الفهم'}</div><h3>{quiz.question[language]}</h3><div className="quiz-options">{quiz.options[language].map((option, index) => <button key={option} className={choice === index ? index === quiz.correct ? 'selected correct' : 'selected incorrect' : ''} onClick={() => setChoice(index)}>{optionLabel(language, index)}<span>{option}</span></button>)}</div>{choice !== null && <p className={choice === quiz.correct ? 'quiz-feedback success' : 'quiz-feedback'}><strong>{choice === quiz.correct ? t.correct : t.review}</strong> {choice === quiz.correct ? quiz.feedback[language] : language === 'en' ? 'Choose the evidence-based option and check the concept again.' : 'اختر الخيار المبني على الأدلة وراجع المفهوم مرة أخرى.'}</p>}</div>
+}
+
+function SearchDialog({ language, onClose, openModule }: { language: Language; onClose: () => void; openModule: (id: string, sectionId?: string) => void }) {
+  const [query, setQuery] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const t = ui[language]
+  useEffect(() => { input.current?.focus() }, [])
+  const results = modules.flatMap(module => module.sections.map(section => ({ module, section }))).filter(({ module, section }) => `${module.title[language]} ${section.title[language]} ${section.body[language].join(' ')} ${(section.steps?.[language] ?? []).join(' ')}`.toLocaleLowerCase(language).includes(query.toLocaleLowerCase(language)))
+  return <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}><div className="search-modal" role="dialog" aria-modal="true" aria-label={t.search}><div className="modal-head"><Search /><input ref={input} value={query} onChange={event => setQuery(event.target.value)} placeholder={t.searchPlaceholder} /><button className="icon-button" onClick={onClose} aria-label={t.close}><X /></button></div><div className="search-results">{query && results.length === 0 && <p>{t.noResults}</p>}{results.slice(0, 10).map(({ module, section }) => <button key={section.id} onClick={() => { openModule(module.id, section.id); onClose() }}><span>{module.shortTitle[language]}</span><strong>{section.title[language]}</strong><ArrowRight size={17} /></button>)}</div></div></div>
+}
+
+function DssWorkspace({ language, type, onClose }: { language: Language; type: keyof typeof dssLinks; onClose: () => void }) {
+  const t = ui[language]
+  return <div className="modal-backdrop workspace-backdrop"><section className="workspace" role="dialog" aria-modal="true" aria-label={t.workspaceTitle}><div className="workspace-head"><div><span className="eyebrow">{t.workspaceTitle}</span><strong>{dssLinks[type]}</strong></div><div><a className="button secondary" href={dssLinks[type]} target="_blank" rel="noreferrer">{t.newTab}<ExternalLink size={16} /></a><button className="icon-button" onClick={onClose} aria-label={t.close}><X /></button></div></div><div className="embed-frame"><iframe src={dssLinks[type]} title={t.workspaceTitle} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /><div className="embed-fallback"><ShieldCheck size={18} /><span>{t.workspaceHelp}</span><a href={dssLinks[type]} target="_blank" rel="noreferrer">{t.newTab}</a></div></div></section></div>
+}
+
+export default App

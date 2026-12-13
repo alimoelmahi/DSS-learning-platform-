@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+.DS_Store
+
+# Local workshop source materials and raw data are intentionally not published.
+Assessts/
+Data_Received-*.zip
+*.docx
+*.pptx
+*.xlsx
