@@ -43,11 +43,75 @@ const bodyText = (blocks: TotBlock[], language: Language) => blocks.flatMap(bloc
   return [block.text[language]]
 })
 
+const courseOverviewBlocks: TotBlock[] = [
+  { type: 'paragraph', text: {
+    en: 'Course structure: the workshop contains seven learning modules across two connected tracks: six LRIP-DSS units (pre-course background, platform orientation, community baseline, spatial targeting, hazard and risk, and MCDA) plus one EQUANOMICS gender-responsive budgeting unit. The platform contains four geospatial applications, 93 baseline communities and seven spatial-targeting layer groups.',
+    ar: 'هيكل الدورة: تتضمن الورشة سبع وحدات تعلّم ضمن مسارين مترابطين: ست وحدات لـ LRIP-DSS (معلومات تمهيدية، وتوجيه للمنصة، وخط أساس مجتمعي، واستهداف مكاني، ومخاطر وأخطار، وتحليل القرار متعدد المعايير) إضافة إلى وحدة EQUANOMICS للموازنة المراعية للنوع الاجتماعي. وتضم المنصة أربعة تطبيقات جغرافية مكانية، و93 مجتمعاً في خط الأساس، وسبع مجموعات طبقات للاستهداف المكاني.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'Indicative three-day delivery plan (12 live hours in total; the facilitator may rebalance time around participant needs and exercises):',
+    ar: 'خطة تنفيذ إرشادية لمدة ثلاثة أيام (12 ساعة تدريبية مباشرة إجمالاً؛ ويمكن للميسّر إعادة توزيع الوقت وفق احتياجات المشاركين والتمارين):',
+  } },
+  { type: 'bullet', text: {
+    en: 'Day 1 — Context and evidence: opening context, background information, platform orientation, Community Baseline Information System, guided community search and evidence exercise.',
+    ar: 'اليوم الأول — السياق والأدلة: افتتاح الدورة، والمعلومات الأساسية، والتوجيه للمنصة، ونظام معلومات خط الأساس المجتمعي، ثم تمرين موجه للبحث في المجتمعات والأدلة.',
+  } },
+  { type: 'bullet', text: {
+    en: 'Day 2 — Spatial diagnosis and prioritization: Spatial Area Targeting Tool, Hazard and Risk Tool, service-gap analysis, MCDA concepts, tool demonstrations and small-group practice.',
+    ar: 'اليوم الثاني — التشخيص المكاني وترتيب الأولويات: أداة الاستهداف المكاني للمناطق، وأداة الأخطار والمخاطر، وتحليل فجوات الخدمات، ومفاهيم MCDA، مع عروض عملية وتدريب في مجموعات صغيرة.',
+  } },
+  { type: 'bullet', text: {
+    en: 'Day 3 — Inclusive decisions and application: gender-responsive budgeting, integrated MCDA prioritization, capstone group exercise, presentation of traceable recommendations and action planning.',
+    ar: 'اليوم الثالث — القرارات الشاملة والتطبيق: الموازنة المراعية للنوع الاجتماعي، وترتيب الأولويات المتكامل باستخدام MCDA، والتمرين الجماعي الختامي، ثم عرض التوصيات القابلة للتتبع وإعداد خطة العمل.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'Participants: national, state and locality officials, planners, sector specialists and partner practitioners. Delivery combines short explanations, live DSS demonstrations, guided exercises, group decisions and participant reflection. The course is designed as Training of Trainers, so participants should also be able to explain the workflow and mentor others after the workshop.',
+    ar: 'المشاركون: مسؤولون على المستوى الوطني ومستوى الولايات والمحليات، ومخططون، ومتخصصون قطاعيون، وممارسون من الشركاء. يجمع التنفيذ بين شروح موجزة، وعروض حية لنظام دعم القرار، وتمارين موجهة، وقرارات جماعية، وتأملات المشاركين. وصُممت الدورة كتدريب للمدربين، بحيث يتمكن المشاركون أيضاً من شرح سير العمل وتوجيه الآخرين بعد الورشة.',
+  } },
+]
+
+const courseGoalBlocks: TotBlock[] = [
+  { type: 'paragraph', text: {
+    en: 'By the end of the three-day workshop, participants are expected to achieve the following outcomes:',
+    ar: 'بحلول نهاية ورشة الأيام الثلاثة، يُتوقع من المشاركين تحقيق النواتج التالية:',
+  } },
+  { type: 'bullet', text: {
+    en: 'Explain how community evidence, spatial analysis, risk and MCDA support traceable area-based development decisions.',
+    ar: 'شرح كيفية استخدام أدلة المجتمع والتحليل المكاني والمخاطر وMCDA لدعم قرارات التنمية القائمة على المناطق والقابلة للتتبع.',
+  } },
+  { type: 'bullet', text: {
+    en: 'Retrieve and interpret community profiles, demographic evidence, service facilities and access constraints from the live DSS.',
+    ar: 'استخراج وتفسير الملفات المجتمعية والأدلة الديمغرافية ومرافق الخدمات وقيود الوصول من نظام دعم القرار الحي.',
+  } },
+  { type: 'bullet', text: {
+    en: 'Use spatial layers to identify service gaps, compare accessibility, and recognize the limitations of the data and classifications shown.',
+    ar: 'استخدام الطبقات المكانية لتحديد فجوات الخدمات ومقارنة إمكانية الوصول، مع التعرف إلى قيود البيانات والتصنيفات المعروضة.',
+  } },
+  { type: 'bullet', text: {
+    en: 'Interpret overlapping hazard, displacement and vulnerability patterns and formulate a proportionate planning response.',
+    ar: 'تفسير تداخل أنماط الأخطار والنزوح والضعف وصياغة استجابة تخطيطية متناسبة.',
+  } },
+  { type: 'bullet', text: {
+    en: 'Compare intervention options using MCDA criteria, weights and evidence, then document the reason for the preferred option.',
+    ar: 'مقارنة بدائل التدخل باستخدام معايير وأوزان وأدلة MCDA، ثم توثيق سبب اختيار البديل المفضل.',
+  } },
+  { type: 'bullet', text: {
+    en: 'Integrate gender-responsive budgeting considerations into a concise, evidence-grounded area-targeting proposal and present it to peers.',
+    ar: 'دمج اعتبارات الموازنة المراعية للنوع الاجتماعي في مقترح موجز للاستهداف المكاني قائم على الأدلة وتقديمه للأقران.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'Assessment is practical: participants demonstrate navigation, evidence retrieval, interpretation, prioritization and explanation during the exercises. The final group exercise requires a recommendation that identifies the evidence used, the assumptions made, the limitations encountered and the next action.',
+    ar: 'التقييم عملي: يُظهر المشاركون مهارات التنقل واسترجاع الأدلة والتفسير وترتيب الأولويات والشرح أثناء التمارين. ويتطلب التمرين الجماعي الختامي توصية تحدد الأدلة المستخدمة والافتراضات المتخذة والقيود المواجهة والخطوة التالية.',
+  } },
+]
+
 const createSections = (config: ModuleConfig): Section[] => totCourseSections
   .slice(config.sectionStart, config.sectionEnd)
   .map((source, offset) => {
     const index = config.sectionStart + offset
     const isExercise = sectionIds[index] !== undefined
+    const enrichment = index === 0 ? courseOverviewBlocks : index === 1 ? courseGoalBlocks : []
+    const blocks = [...source.blocks, ...enrichment]
     return {
       id: sectionIds[index] ?? `${config.sectionPrefix}-${index}`,
       eyebrow: {
@@ -56,10 +120,10 @@ const createSections = (config: ModuleConfig): Section[] => totCourseSections
       },
       title: source.title,
       body: {
-        en: bodyText(source.blocks, 'en'),
-        ar: bodyText(source.blocks, 'ar'),
+        en: bodyText(blocks, 'en'),
+        ar: bodyText(blocks, 'ar'),
       },
-      blocks: source.blocks,
+      blocks,
       ...(config.dss && (isExercise || offset === 0) ? { dss: dssTargets[config.dss] } : {}),
     }
   })
