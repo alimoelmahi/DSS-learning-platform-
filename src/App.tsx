@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight,
   Circle, Clock3, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
-  Maximize2, Menu, Minimize2, MonitorPlay, Play, Presentation, Search, ShieldCheck,
+  Maximize2, Menu, Minimize2, MonitorPlay, Pencil, Play, Presentation, Search, ShieldCheck,
   Target, X,
 } from 'lucide-react'
 import { dssLinks, modules, ui, type Language, type Mode, type Section } from './content'
@@ -19,6 +19,8 @@ const presenterPassword = 'nogud-demo'
 
 type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter'
 type Position = { moduleId: string; sectionId: string }
+type SectionContentOverride = Record<string, string>
+type EditableTextField = { key: string; label: string; value: string; multiline?: boolean }
 type TimetableSlot = {
   id: string
   day: number
@@ -58,6 +60,67 @@ function getScheduleContext(sectionId: string) {
   const entry = entries[slotIndex]
   const slotEntries = presenterSchedule.filter(item => item.slot.id === entry.slot.id)
   return { entry, index: slotEntries.findIndex(item => item.section.id === sectionId), count: slotEntries.length }
+}
+
+function getEditableTextFields(section: Section, language: Language): EditableTextField[] {
+  const contentLabel = language === 'ar' ? 'المحتوى' : 'Content'
+  const fields: EditableTextField[] = [
+    { key: 'title', label: language === 'ar' ? 'عنوان الشريحة' : 'Slide title', value: section.title[language] },
+    { key: 'eyebrow', label: language === 'ar' ? 'تصنيف الشريحة' : 'Slide label', value: section.eyebrow[language] },
+  ]
+
+  if (section.blocks) {
+    section.blocks.forEach((block, blockIndex) => {
+      if (block.type === 'paragraph' || block.type === 'bullet') fields.push({ key: `blocks.${blockIndex}.text`, label: `${block.type === 'bullet' ? (language === 'ar' ? 'نقطة' : 'Bullet') : contentLabel} ${blockIndex + 1}`, value: block.text[language], multiline: true })
+      if (block.type === 'table') block.rows[language].forEach((row, rowIndex) => row.forEach((cell, cellIndex) => fields.push({ key: `blocks.${blockIndex}.rows.${rowIndex}.${cellIndex}`, label: `${language === 'ar' ? 'جدول' : 'Table'} ${blockIndex + 1} · ${language === 'ar' ? 'صف' : 'Row'} ${rowIndex + 1} · ${language === 'ar' ? 'عمود' : 'Column'} ${cellIndex + 1}`, value: cell, multiline: cell.length > 60 })))
+    })
+  } else {
+    section.body[language].forEach((text, index) => fields.push({ key: `body.${index}`, label: `${contentLabel} ${index + 1}`, value: text, multiline: true }))
+  }
+
+  section.points?.[language].forEach((text, index) => fields.push({ key: `points.${index}`, label: `${language === 'ar' ? 'بطاقة نقطة' : 'Point card'} ${index + 1}`, value: text, multiline: true }))
+  section.steps?.[language].forEach((text, index) => fields.push({ key: `steps.${index}`, label: `${language === 'ar' ? 'خطوة التمرين' : 'Exercise step'} ${index + 1}`, value: text, multiline: true }))
+  section.matrix?.columns[language].forEach((text, index) => fields.push({ key: `matrix.columns.${index}`, label: `${language === 'ar' ? 'عمود الجدول' : 'Matrix column'} ${index + 1}`, value: text }))
+  section.matrix?.rows[language].forEach((row, rowIndex) => row.forEach((text, cellIndex) => fields.push({ key: `matrix.rows.${rowIndex}.${cellIndex}`, label: `${language === 'ar' ? 'صف المصفوفة' : 'Matrix row'} ${rowIndex + 1} · ${cellIndex + 1}`, value: text, multiline: true })))
+  if (section.visual) {
+    fields.push({ key: 'visual.caption', label: language === 'ar' ? 'تعليق الصورة' : 'Figure caption', value: section.visual.caption[language], multiline: true })
+    fields.push({ key: 'visual.alt', label: language === 'ar' ? 'وصف الصورة' : 'Figure description', value: section.visual.alt[language], multiline: true })
+  }
+  if (section.quiz) {
+    fields.push({ key: 'quiz.question', label: language === 'ar' ? 'سؤال الاختبار' : 'Quiz question', value: section.quiz.question[language], multiline: true })
+    section.quiz.options[language].forEach((text, index) => fields.push({ key: `quiz.options.${index}`, label: `${language === 'ar' ? 'خيار الاختبار' : 'Quiz option'} ${index + 1}`, value: text }))
+    fields.push({ key: 'quiz.feedback', label: language === 'ar' ? 'تعليق الإجابة' : 'Answer feedback', value: section.quiz.feedback[language], multiline: true })
+  }
+  return fields
+}
+
+function applySectionContentOverride(section: Section, language: Language, override: SectionContentOverride): Section {
+  if (Object.keys(override).length === 0) return section
+  const edited: Section = {
+    ...section,
+    title: { ...section.title, [language]: override.title ?? section.title[language] },
+    eyebrow: { ...section.eyebrow, [language]: override.eyebrow ?? section.eyebrow[language] },
+    body: { ...section.body, [language]: section.body[language].map((text, index) => override[`body.${index}`] ?? text) },
+    blocks: section.blocks?.map((block, blockIndex) => {
+      if (block.type === 'paragraph' || block.type === 'bullet') return { ...block, text: { ...block.text, [language]: override[`blocks.${blockIndex}.text`] ?? block.text[language] } }
+      if (block.type === 'table') return { ...block, rows: { ...block.rows, [language]: block.rows[language].map((row, rowIndex) => row.map((cell, cellIndex) => override[`blocks.${blockIndex}.rows.${rowIndex}.${cellIndex}`] ?? cell)) } }
+      return block
+    }),
+    points: section.points ? { ...section.points, [language]: section.points[language].map((text, index) => override[`points.${index}`] ?? text) } : undefined,
+    steps: section.steps ? { ...section.steps, [language]: section.steps[language].map((text, index) => override[`steps.${index}`] ?? text) } : undefined,
+    matrix: section.matrix ? {
+      columns: { ...section.matrix.columns, [language]: section.matrix.columns[language].map((text, index) => override[`matrix.columns.${index}`] ?? text) },
+      rows: { ...section.matrix.rows, [language]: section.matrix.rows[language].map((row, rowIndex) => row.map((text, cellIndex) => override[`matrix.rows.${rowIndex}.${cellIndex}`] ?? text)) },
+    } : undefined,
+    visual: section.visual ? { ...section.visual, caption: { ...section.visual.caption, [language]: override['visual.caption'] ?? section.visual.caption[language] }, alt: { ...section.visual.alt, [language]: override['visual.alt'] ?? section.visual.alt[language] } } : undefined,
+    quiz: section.quiz ? {
+      ...section.quiz,
+      question: { ...section.quiz.question, [language]: override['quiz.question'] ?? section.quiz.question[language] },
+      options: { ...section.quiz.options, [language]: section.quiz.options[language].map((text, index) => override[`quiz.options.${index}`] ?? text) },
+      feedback: { ...section.quiz.feedback, [language]: override['quiz.feedback'] ?? section.quiz.feedback[language] },
+    } : undefined,
+  }
+  return edited
 }
 
 const editorialTerms = [
@@ -504,7 +567,7 @@ function Glossary({ language }: { language: Language }) {
   </section>
 }
 
-function ModuleView({ language, module, section, mode, completed, progress, slideIndex, slideTotal, trainerNotes, quizChoice, setQuizChoice, setTrainerNotes, setView, setMode, setWorkspace, markComplete, nextSection, previousSection, openModule, setFullscreen, fullscreen }: {
+function ModuleView({ language, module, section: sourceSection, mode, completed, progress, slideIndex, slideTotal, trainerNotes, quizChoice, setQuizChoice, setTrainerNotes, setView, setMode, setWorkspace, markComplete, nextSection, previousSection, openModule, setFullscreen, fullscreen }: {
   language: Language; module: typeof modules[number]; section: Section; mode: Mode; completed: string[]; progress: number
   slideIndex: number; slideTotal: number; trainerNotes: boolean; quizChoice: number | null
   setQuizChoice: (choice: number | null) => void; setTrainerNotes: (show: boolean) => void
@@ -513,9 +576,22 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
   setFullscreen: (value: boolean) => void; fullscreen: boolean
 }) {
   const t = ui[language]
+  const contentStorageKey = `lrip-dss-slide-content-v1-${sourceSection.id}-${language}`
+  const [contentOverride, setContentOverride] = useState<SectionContentOverride>({})
+  const [contentEditing, setContentEditing] = useState(false)
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(contentStorageKey) || '{}') as unknown
+      setContentOverride(saved && typeof saved === 'object' && !Array.isArray(saved) ? saved as SectionContentOverride : {})
+    } catch {
+      setContentOverride({})
+    }
+    setContentEditing(false)
+  }, [contentStorageKey])
+  const isTrainer = mode === 'trainer'
+  const section = isTrainer ? applySectionContentOverride(sourceSection, language, contentOverride) : sourceSection
   const sectionIndex = module.sections.findIndex(item => item.id === section.id)
   const isComplete = completed.includes(section.id)
-  const isTrainer = mode === 'trainer'
   const scheduleContext = isTrainer ? getScheduleContext(section.id) : undefined
   const atSessionEnd = Boolean(scheduleContext && scheduleContext.index === scheduleContext.count - 1)
   const breakFollows = Boolean(atSessionEnd && scheduleContext?.entry.slot.breakAfter)
@@ -538,7 +614,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
     <article className={`${fullscreen ? 'lesson lesson-fullscreen' : 'lesson'} editorial-lesson${module.id === 'grb' ? ' grb-lesson' : ' lrip-lesson'}`}>
       <div className="lesson-topline">
         <span>{module.number} / {isTrainer ? `${slideIndex + 1} / ${slideTotal}` : `${sectionIndex + 1} / ${module.sections.length}`}</span>
-        <div>{isTrainer && <button className="icon-button" onClick={() => setTrainerNotes(!trainerNotes)} title={trainerNotes ? t.hideNotes : t.showNotes}><FileQuestion /></button>}{isTrainer && <button className="icon-button" onClick={() => {
+        <div>{isTrainer && <button className="icon-button" onClick={() => setContentEditing(true)} title={language === 'ar' ? 'تعديل محتوى الشريحة' : 'Edit slide content'}><Pencil /></button>}{isTrainer && <button className="icon-button" onClick={() => setTrainerNotes(!trainerNotes)} title={trainerNotes ? t.hideNotes : t.showNotes}><FileQuestion /></button>}{isTrainer && <button className="icon-button" onClick={() => {
           const next = !fullscreen
           setFullscreen(next)
           if (next) void document.documentElement.requestFullscreen?.()
@@ -590,6 +666,16 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       {isTrainer && <div className="shortcut-hint">{t.trainerShortcut}</div>}
     </article>
 
+    {contentEditing && <PresenterContentEditor section={sourceSection} language={language} existing={contentOverride} onClose={() => setContentEditing(false)} onSave={next => {
+      localStorage.setItem(contentStorageKey, JSON.stringify(next))
+      setContentOverride(next)
+      setContentEditing(false)
+    }} onRestore={() => {
+      localStorage.removeItem(contentStorageKey)
+      setContentOverride({})
+      setContentEditing(false)
+    }} />}
+
     {!fullscreen && <aside className="context-panel">
       <span className="eyebrow">{t.outcomes}</span><ul>{module.outcomes[language].map(outcome => <li key={outcome}><Check size={15} />{outcome}</li>)}</ul>
       <div className="context-item"><Clock3 /><span>{module.minutes} {t.mins}</span></div>
@@ -597,6 +683,41 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       <div className="context-copy caveat"><strong>{t.sourceCaveat}</strong></div>
       <button className="glossary-shortcut" onClick={() => setView('glossary')}><BookOpen size={16} />{language === 'ar' ? 'فتح المصطلحات الفنية' : 'Open technical glossary'}</button>
     </aside>}
+  </div>
+}
+
+function PresenterContentEditor({ section, language, existing, onClose, onSave, onRestore }: {
+  section: Section; language: Language; existing: SectionContentOverride; onClose: () => void
+  onSave: (override: SectionContentOverride) => void; onRestore: () => void
+}) {
+  const fields = getEditableTextFields(section, language)
+  const [draft, setDraft] = useState<SectionContentOverride>(() => Object.fromEntries(fields.map(field => [field.key, existing[field.key] ?? field.value])))
+
+  const save = () => {
+    const normalized = Object.fromEntries(fields.map(field => [field.key, (draft[field.key] ?? '').trim()]).filter(([, value]) => value))
+    onSave(normalized)
+  }
+
+  return <div className="modal-backdrop presenter-content-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
+    <section className="presenter-content-editor" role="dialog" aria-modal="true" aria-labelledby="presenter-content-editor-title">
+      <div className="content-editor-head">
+        <div><span className="eyebrow">{language === 'ar' ? 'محرر المقدم' : 'Presenter editor'}</span><h2 id="presenter-content-editor-title">{language === 'ar' ? 'تعديل محتوى الشريحة' : 'Edit slide content'}</h2><p>{section.title[language]}</p></div>
+        <button className="icon-button" onClick={onClose} aria-label={language === 'ar' ? 'إغلاق' : 'Close'}><X /></button>
+      </div>
+      <div className="content-editor-fields">
+        {fields.map(field => <label className={field.multiline ? 'content-editor-field is-multiline' : 'content-editor-field'} key={field.key}>
+          <span>{field.label}</span>
+          {field.multiline
+            ? <textarea rows={Math.min(8, Math.max(3, Math.ceil(field.value.length / 110)))} value={draft[field.key] ?? ''} onChange={event => setDraft(current => ({ ...current, [field.key]: event.target.value }))} />
+            : <input value={draft[field.key] ?? ''} onChange={event => setDraft(current => ({ ...current, [field.key]: event.target.value }))} />}
+        </label>)}
+      </div>
+      <div className="content-editor-footer">
+        <button type="button" className="text-button danger" onClick={onRestore}>{language === 'ar' ? 'استعادة المحتوى الأصلي' : 'Restore original content'}</button>
+        <p>{language === 'ar' ? 'التغييرات محفوظة على هذا المتصفح فقط ولن تظهر للمشاركين على الأجهزة الأخرى.' : 'Changes are saved in this browser only and do not appear on other participants’ devices.'}</p>
+        <div><button type="button" className="button ghost" onClick={onClose}>{language === 'ar' ? 'إلغاء' : 'Cancel'}</button><button type="button" className="button primary" onClick={save}><Check size={16} />{language === 'ar' ? 'حفظ المحتوى' : 'Save content'}</button></div>
+      </div>
+    </section>
   </div>
 }
 
