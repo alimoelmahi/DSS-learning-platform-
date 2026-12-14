@@ -18,7 +18,7 @@ describe('training content integrity', () => {
         expect(section.title.en).toBeTruthy()
         expect(section.title.ar).toBeTruthy()
         expect(section.body.en.length).toBeGreaterThan(0)
-        expect(section.body.ar.length).toBeGreaterThan(0)
+        expect(section.id.startsWith('grb-slide-') ? section.visual?.file : section.body.ar.length).toBeTruthy()
       }
     }
   })
@@ -47,13 +47,17 @@ describe('training content integrity', () => {
   it('includes a separate bilingual EQUANOMICS and GRB workshop track', () => {
     const grb = modules.find(module => module.id === 'grb')
     expect(grb).toBeDefined()
-    expect(grb?.sections).toHaveLength(10)
+    expect(grb?.sections).toHaveLength(51)
     expect(grb?.title.en).toContain('Gender-Responsive Budgeting')
     expect(grb?.title.ar).toContain('الموازنة المراعية للنوع الاجتماعي')
     const sourceText = JSON.stringify(grb)
     expect(sourceText).toContain('UNDP EQUANOMICS Pitch Sudan October 2026')
-    expect(sourceText).toContain('does not supply or invent those budget figures')
+    expect(sourceText).toContain('Original Arabic slides preserved')
     expect(sourceText).toContain('الزراعة والصحة')
+    grb?.sections.forEach((section, index) => {
+      expect(section.id).toBe(`grb-slide-${index + 1}`)
+      expect(section.visual?.file).toBe(`grb-slides/slide-${String(index + 1).padStart(2, '0')}.png`)
+    })
   })
 
   it('includes verified bilingual onboarding foundations', () => {
@@ -124,7 +128,6 @@ describe('training content integrity', () => {
       'community-exercise',
       'targeting-exercise',
       'risk-exercise',
-      'grb-exercise',
       'mcda-exercise',
     ])
     for (const scenario of Object.values(scenarios)) {

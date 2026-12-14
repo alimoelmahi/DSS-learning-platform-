@@ -1,4 +1,4 @@
-import { grbModule } from './grbModule'
+import { grbModule } from './grbSlidesModule'
 
 export type Language = 'en' | 'ar'
 export type Mode = 'participant' | 'trainer'

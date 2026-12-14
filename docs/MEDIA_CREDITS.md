@@ -22,6 +22,8 @@ The UNDP logo asset in `public/undp-logo.svg` is the official UNDP mark obtained
 
 ## Slide-Derived Learning Visuals
 
+The `public/grb-slides/` folder contains faithful renders of all 51 slides from `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`. These renderings preserve the original Arabic text, sequence, native shapes, diagrams and flowcharts. They are paired with faithful English translation in the application.
+
 The following figures were extracted from the supplied `UNDP-UNOSAT_LRIP-DSS.pptx` for teaching use within the LRIP-DSS training platform:
 
 - `public/slide-abd-territory.png` — slide 3 concept visual
