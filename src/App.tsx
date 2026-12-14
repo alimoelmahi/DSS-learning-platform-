@@ -527,7 +527,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
         {section.dss && <div className="dss-callout"><div><span>{t.dssLink}</span><strong>{section.dss === 'community' || section.dss === 'targeting' ? t.credentials : t.open}</strong></div><button className="button secondary" onClick={() => setWorkspace(section.dss!)}><Expand size={17} />{t.openWorkspace}</button><a className="button primary" href={dssLinks[section.dss]} target="_blank" rel="noreferrer">{t.open}<ExternalLink size={17} /></a></div>}
 
         {!isTrainer && <div className="source-strip"><ShieldCheck size={17} /><span>{t.source}: {module.source[language]}</span></div>}
-        {isTrainer && trainerNotes && <SpeakerNotes module={module} section={section} language={language} />}
+        {isTrainer && trainerNotes && <SpeakerNotes key={`${section.id}-${language}`} module={module} section={section} language={language} />}
       </div>
       <div className="lesson-footer">
         <button className="button ghost" onClick={previousSection} disabled={slideIndex === 0}><ChevronLeft size={17} />{t.previous}</button>
@@ -636,7 +636,6 @@ function PresenterLogin({ language, onClose, onAuthenticated }: { language: Lang
         {error && <p className="login-error" role="alert">{language === 'ar' ? 'بيانات الدخول غير صحيحة.' : 'The username or password is incorrect.'}</p>}
         <button className="button primary" type="submit"><Presentation size={17} />{language === 'ar' ? 'فتح مساحة العرض' : 'Open presenter workspace'}</button>
       </form>
-      <p className="login-demo-note" dir="ltr">Presenter access: nogud / nogud-demo</p>
       <p className="login-security-note">{language === 'ar' ? 'هذه حماية عرض داخل المتصفح وليست نظام توثيق خلفياً.' : 'This browser presenter gate is not server-side authentication.'}</p>
     </section>
   </div>
@@ -714,10 +713,61 @@ function getSpeakerNotes(module: typeof modules[number], section: Section, langu
 }
 
 function SpeakerNotes({ module, section, language }: { module: typeof modules[number]; section: Section; language: Language }) {
-  const notes = getSpeakerNotes(module, section, language)
-  return <aside className="trainer-notes" aria-label={language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}>
-    <strong>{language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}</strong>
-    <ol>{notes.map(note => <li key={note}>{note}</li>)}</ol>
+  const defaultNotes = getSpeakerNotes(module, section, language)
+  const storageKey = `lrip-dss-speaker-notes-v1-${section.id}-${language}`
+  const [notes, setNotes] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || 'null') as unknown
+      return Array.isArray(saved) && saved.every(note => typeof note === 'string') && saved.length > 0 ? saved : defaultNotes
+    } catch {
+      return defaultNotes
+    }
+  })
+  const [draft, setDraft] = useState(notes)
+  const [editing, setEditing] = useState(false)
+
+  const save = () => {
+    const nextNotes = draft.map(note => note.trim()).filter(Boolean)
+    if (nextNotes.length === 0) return
+    localStorage.setItem(storageKey, JSON.stringify(nextNotes))
+    setNotes(nextNotes)
+    setDraft(nextNotes)
+    setEditing(false)
+  }
+
+  const cancel = () => {
+    setDraft(notes)
+    setEditing(false)
+  }
+
+  const restoreDefaults = () => {
+    localStorage.removeItem(storageKey)
+    setNotes(defaultNotes)
+    setDraft(defaultNotes)
+    setEditing(false)
+  }
+
+  return <aside className={`trainer-notes${editing ? ' is-editing' : ''}`} aria-label={language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}>
+    <div className="speaker-notes-head">
+      <strong>{language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}</strong>
+      {!editing && <button type="button" className="speaker-note-action" onClick={() => { setDraft(notes); setEditing(true) }}>{language === 'ar' ? 'تعديل الملاحظات' : 'Edit notes'}</button>}
+    </div>
+    {editing ? <div className="speaker-notes-editor">
+      {draft.map((note, index) => <div className="speaker-note-field" key={index}>
+        <label htmlFor={`${storageKey}-${index}`}>{language === 'ar' ? `ملاحظة ${index + 1}` : `Note ${index + 1}`}</label>
+        <textarea id={`${storageKey}-${index}`} value={note} rows={3} onChange={event => setDraft(current => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item))} />
+        <button type="button" className="speaker-note-remove" onClick={() => setDraft(current => current.filter((_, itemIndex) => itemIndex !== index))} disabled={draft.length === 1} aria-label={language === 'ar' ? `حذف الملاحظة ${index + 1}` : `Remove note ${index + 1}`}><X size={15} /></button>
+      </div>)}
+      <div className="speaker-note-editor-actions">
+        <button type="button" className="button ghost" onClick={() => setDraft(current => [...current, ''])}>{language === 'ar' ? 'إضافة ملاحظة' : 'Add note'}</button>
+        <button type="button" className="text-button danger" onClick={restoreDefaults}>{language === 'ar' ? 'استعادة الافتراضي' : 'Restore defaults'}</button>
+      </div>
+      <div className="speaker-note-save-actions">
+        <button type="button" className="button ghost" onClick={cancel}>{language === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+        <button type="button" className="button primary" onClick={save} disabled={draft.every(note => !note.trim())}><Check size={16} />{language === 'ar' ? 'حفظ الملاحظات' : 'Save notes'}</button>
+      </div>
+      <p className="speaker-note-storage">{language === 'ar' ? 'يتم حفظ التغييرات على هذا المتصفح والجهاز فقط.' : 'Changes are saved only in this browser on this device.'}</p>
+    </div> : <ol>{notes.map((note, index) => <li key={`${index}-${note}`}>{note}</li>)}</ol>}
   </aside>
 }
 
