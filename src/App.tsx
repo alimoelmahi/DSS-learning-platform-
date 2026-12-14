@@ -13,8 +13,11 @@ import type { TotBlock } from './totCourseContent'
 const progressKey = 'lrip-dss-progress-v1'
 const languageKey = 'lrip-dss-language'
 const positionKey = 'lrip-dss-position'
+const presenterKey = 'lrip-dss-presenter-session'
+const presenterUsername = 'nogud'
+const presenterPassword = 'nogud-demo'
 
-type View = 'home' | 'course' | 'module' | 'glossary'
+type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter'
 type Position = { moduleId: string; sectionId: string }
 
 const editorialTerms = [
@@ -84,6 +87,7 @@ function readRoute(): Position & { view: View } | undefined {
   }
   if (route === 'modules') return { view: 'course', ...getStoredPosition() }
   if (route === 'glossary') return { view: 'glossary', ...getStoredPosition() }
+  if (route === 'presenter') return { view: 'presenter', ...getStoredPosition() }
   if (route === 'home' || !route) return undefined
   return undefined
 }
@@ -97,6 +101,7 @@ function getInitialView(): View {
   if (route === 'glossary') return 'glossary'
   if (route === 'modules') return 'course'
   if (route === 'module') return 'module'
+  if (route === 'presenter') return 'presenter'
   return 'home'
 }
 
@@ -111,6 +116,8 @@ function App() {
   const [workspace, setWorkspace] = useState<keyof typeof dssLinks | null>(null)
   const [trainerNotes, setTrainerNotes] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
+  const [loginOpen, setLoginOpen] = useState(false)
+  const [presenterAuthenticated, setPresenterAuthenticated] = useState(() => sessionStorage.getItem(presenterKey) === 'true')
   const [quizChoice, setQuizChoice] = useState<number | null>(null)
   const routeMounted = useRef(false)
   const t = ui[language]
@@ -139,9 +146,8 @@ function App() {
       routeMounted.current = true
       return
     }
-    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : '#/home'
-    const routedView = readRoute()?.view
-    if (window.location.hash !== hash && (!routedView || routedView === view)) window.history.replaceState(null, '', hash)
+    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : view === 'presenter' ? '#/presenter' : '#/home'
+    if (window.location.hash !== hash) window.history.replaceState(null, '', hash)
   }, [position, view])
 
   useEffect(() => {
@@ -157,6 +163,13 @@ function App() {
   useEffect(() => {
     setQuizChoice(null)
   }, [activeSection.id])
+
+  useEffect(() => {
+    if (view === 'presenter' && !presenterAuthenticated) {
+      setViewState('home')
+      setLoginOpen(true)
+    }
+  }, [view, presenterAuthenticated])
 
   useEffect(() => {
     const onFullscreenChange = () => {
@@ -195,9 +208,33 @@ function App() {
   }
 
   const selectMode = (nextMode: Mode) => {
+    if (nextMode === 'trainer' && !presenterAuthenticated) {
+      setLoginOpen(true)
+      return
+    }
     setMode(nextMode)
     if (nextMode === 'trainer') setView('module')
     else setFullscreen(false)
+  }
+
+  const openPresenter = () => {
+    if (presenterAuthenticated) setView('presenter')
+    else setLoginOpen(true)
+  }
+
+  const signInPresenter = () => {
+    sessionStorage.setItem(presenterKey, 'true')
+    setPresenterAuthenticated(true)
+    setLoginOpen(false)
+    setView('presenter')
+  }
+
+  const signOutPresenter = () => {
+    sessionStorage.removeItem(presenterKey)
+    setPresenterAuthenticated(false)
+    setMode('participant')
+    setFullscreen(false)
+    setView('home')
   }
 
   const markComplete = () => {
@@ -240,6 +277,7 @@ function App() {
           <button onClick={() => { setView('home'); setMenuOpen(false) }}>{t.home}</button>
           <button onClick={() => { setView('course'); setMenuOpen(false) }}>{t.modules}</button>
           <button onClick={() => { setView('glossary'); setMenuOpen(false) }}>{language === 'ar' ? 'المصطلحات' : 'Glossary'}</button>
+          <button onClick={() => { openPresenter(); setMenuOpen(false) }}><Presentation size={16} />{language === 'ar' ? 'المقدّم' : 'Presenter'}</button>
           <button onClick={() => setSearchOpen(true)}><Search size={16} />{t.search}</button>
           <a href={dssLinks.landing} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t.dss}</a>
         </nav>
@@ -256,6 +294,7 @@ function App() {
         {view === 'home' && <Home language={language} progress={progress} completed={completed} openModule={openModule} setView={setView} selectMode={selectMode} setWorkspace={setWorkspace} />}
         {view === 'course' && <Course language={language} completed={completed} progress={progress} openModule={openModule} resetProgress={resetProgress} />}
         {view === 'glossary' && <Glossary language={language} />}
+        {view === 'presenter' && presenterAuthenticated && <PresenterHub language={language} openModule={openModule} setTrainerMode={() => { setMode('trainer'); setView('module'); setTrainerNotes(true) }} signOut={signOutPresenter} />}
         {view === 'module' && <ModuleView
           language={language} module={activeModule} section={activeSection} mode={mode} completed={completed}
           progress={progress} slideIndex={slideIndex} slideTotal={slides.length} trainerNotes={trainerNotes}
@@ -272,6 +311,7 @@ function App() {
       </footer>}
 
       {searchOpen && <SearchDialog language={language} onClose={() => setSearchOpen(false)} openModule={openModule} />}
+      {loginOpen && <PresenterLogin language={language} onClose={() => setLoginOpen(false)} onAuthenticated={signInPresenter} />}
       {workspace && <DssWorkspace language={language} type={workspace} onClose={() => setWorkspace(null)} />}
     </div>
   )
@@ -487,7 +527,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
         {section.dss && <div className="dss-callout"><div><span>{t.dssLink}</span><strong>{section.dss === 'community' || section.dss === 'targeting' ? t.credentials : t.open}</strong></div><button className="button secondary" onClick={() => setWorkspace(section.dss!)}><Expand size={17} />{t.openWorkspace}</button><a className="button primary" href={dssLinks[section.dss]} target="_blank" rel="noreferrer">{t.open}<ExternalLink size={17} /></a></div>}
 
         {!isTrainer && <div className="source-strip"><ShieldCheck size={17} /><span>{t.source}: {module.source[language]}</span></div>}
-        {isTrainer && trainerNotes && <aside className="trainer-notes"><strong>{t.trainerNote}</strong><p>{section.note?.[language] ?? t.sourceCaveat}</p></aside>}
+        {isTrainer && trainerNotes && <SpeakerNotes module={module} section={section} language={language} />}
       </div>
       <div className="lesson-footer">
         <button className="button ghost" onClick={previousSection} disabled={slideIndex === 0}><ChevronLeft size={17} />{t.previous}</button>
@@ -568,6 +608,117 @@ function Quiz({ section, language, choice, setChoice }: { section: Section; lang
   const t = ui[language]
   const quiz = section.quiz!
   return <div className="quiz"><div className="panel-label"><FileQuestion size={19} />{language === 'en' ? 'Knowledge check' : 'تحقّق من الفهم'}</div><h3>{quiz.question[language]}</h3><div className="quiz-options">{quiz.options[language].map((option, index) => <button key={option} className={choice === index ? index === quiz.correct ? 'selected correct' : 'selected incorrect' : ''} onClick={() => setChoice(index)}>{optionLabel(language, index)}<span>{option}</span></button>)}</div>{choice !== null && <p className={choice === quiz.correct ? 'quiz-feedback success' : 'quiz-feedback'}><strong>{choice === quiz.correct ? t.correct : t.review}</strong> {choice === quiz.correct ? quiz.feedback[language] : language === 'en' ? 'Choose the evidence-based option and check the concept again.' : 'اختر الخيار المبني على الأدلة وراجع المفهوم مرة أخرى.'}</p>}</div>
+}
+
+function PresenterLogin({ language, onClose, onAuthenticated }: { language: Language; onClose: () => void; onAuthenticated: () => void }) {
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState(false)
+  const usernameInput = useRef<HTMLInputElement>(null)
+
+  useEffect(() => { usernameInput.current?.focus() }, [])
+
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (username === presenterUsername && password === presenterPassword) onAuthenticated()
+    else setError(true)
+  }
+
+  return <div className="modal-backdrop presenter-login-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
+    <section className="presenter-login" role="dialog" aria-modal="true" aria-labelledby="presenter-login-title">
+      <button className="icon-button login-close" onClick={onClose} aria-label={language === 'ar' ? 'إغلاق' : 'Close'}><X /></button>
+      <span className="eyebrow">{language === 'ar' ? 'مساحة خاصة بالمدرب' : 'Presenter access'}</span>
+      <h2 id="presenter-login-title">{language === 'ar' ? 'الدخول إلى وضع العرض' : 'Open the presentation workspace'}</h2>
+      <p>{language === 'ar' ? 'أدخل بيانات العرض التجريبية للوصول إلى الشرائح وملاحظات المتحدث.' : 'Use the demo credentials to access the slideshow and speaker notes.'}</p>
+      <form onSubmit={submit}>
+        <label>{language === 'ar' ? 'اسم المستخدم' : 'Username'}<input ref={usernameInput} value={username} onChange={event => { setUsername(event.target.value); setError(false) }} autoComplete="username" required /></label>
+        <label>{language === 'ar' ? 'كلمة المرور' : 'Password'}<input type="password" value={password} onChange={event => { setPassword(event.target.value); setError(false) }} autoComplete="current-password" required /></label>
+        {error && <p className="login-error" role="alert">{language === 'ar' ? 'بيانات الدخول غير صحيحة.' : 'The username or password is incorrect.'}</p>}
+        <button className="button primary" type="submit"><Presentation size={17} />{language === 'ar' ? 'فتح مساحة العرض' : 'Open presenter workspace'}</button>
+      </form>
+      <p className="login-demo-note" dir="ltr">Presenter access: nogud / nogud-demo</p>
+      <p className="login-security-note">{language === 'ar' ? 'هذه حماية عرض داخل المتصفح وليست نظام توثيق خلفياً.' : 'This browser presenter gate is not server-side authentication.'}</p>
+    </section>
+  </div>
+}
+
+function PresenterHub({ language, openModule, setTrainerMode, signOut }: {
+  language: Language; openModule: (id: string, sectionId?: string) => void; setTrainerMode: () => void; signOut: () => void
+}) {
+  const slideCount = modules.reduce((sum, module) => sum + module.sections.length, 0)
+  const launch = (moduleId: string, sectionId?: string) => {
+    openModule(moduleId, sectionId)
+    setTrainerMode()
+  }
+
+  return <section className="presenter-page">
+    <div className="presenter-hero">
+      <div className="presenter-hero-copy">
+        <span className="eyebrow light">{language === 'ar' ? 'لوحة مقدم الورشة' : 'Workshop presenter console'}</span>
+        <h1>{language === 'ar' ? 'العرض الجاهز لكسلا' : 'Kassala presentation deck'}</h1>
+        <p>{language === 'ar' ? 'انتقل من الأدلة المكانية إلى نقاش قرار قابل للتتبع، مع شرائح ملء الشاشة وملاحظات خاصة بكل قسم.' : 'Move from spatial evidence to a traceable decision discussion, with fullscreen slides and section-specific speaking notes.'}</p>
+        <div className="presenter-actions"><button className="button primary" onClick={() => launch(modules[0].id)}><MonitorPlay size={18} />{language === 'ar' ? 'بدء العرض الكامل' : 'Start full presentation'}</button><button className="button light-button" onClick={signOut}>{language === 'ar' ? 'تسجيل الخروج' : 'Sign out'}</button></div>
+      </div>
+      <div className="presenter-deck-meta"><span>{language === 'ar' ? 'الشرائح الجاهزة' : 'Slides ready'}</span><strong>{slideCount}</strong><small>{language === 'ar' ? 'استخدم مفاتيح الأسهم للتنقل' : 'Use arrow keys to navigate'}</small></div>
+    </div>
+
+    <div className="presenter-source-band" aria-label={language === 'ar' ? 'حقائق منصة كسلا' : 'Kassala platform facts'}>
+      <div><strong>04</strong><span>{language === 'ar' ? 'تطبيقات جغرافية مكانية' : 'geospatial applications'}</span></div>
+      <div><strong>93</strong><span>{language === 'ar' ? 'مجتمعاً في خط الأساس' : 'baseline communities'}</span></div>
+      <div><strong>07</strong><span>{language === 'ar' ? 'مجموعات طبقات للاستهداف' : 'spatial layer groups'}</span></div>
+      <a href={dssLinks.landing} target="_blank" rel="noreferrer">{language === 'ar' ? 'فتح مصدر منصة كسلا' : 'Open Kassala source platform'}<ExternalLink size={16} /></a>
+    </div>
+
+    <div className="presenter-content">
+      <div className="presenter-section-heading"><span className="eyebrow">{language === 'ar' ? 'تسلسل العرض' : 'Presentation sequence'}</span><h2>{language === 'ar' ? 'اختر نقطة البداية' : 'Choose a starting point'}</h2><p>{language === 'ar' ? 'المحتوى التالي مأخوذ من مواد الدورة ومن صفحة منصة دعم القرار العامة. راجع الطبقات والتسميات الحية قبل تقديم الأرقام للمشاركين.' : 'The deck combines the course materials with the public Kassala Decision Support System overview. Confirm live layer labels and dates before presenting figures to participants.'}</p></div>
+      <div className="presenter-module-list">
+        {modules.map(module => <article className="presenter-module" key={module.id}>
+          <div className="presenter-module-number">{module.number}</div>
+          <div><h3>{module.title[language]}</h3><p>{module.description[language]}</p><span>{module.sections.length} {language === 'ar' ? 'شريحة' : 'slides'} · {module.minutes} {language === 'ar' ? 'دقيقة' : 'min'}</span></div>
+          <button className="button secondary" onClick={() => launch(module.id)}>{language === 'ar' ? 'بدء الوحدة' : 'Start module'}<Play size={17} /></button>
+        </article>)}
+      </div>
+      <div className="presenter-platform-grid">
+        <article><span>01</span><h3>{language === 'ar' ? 'بؤر المخاطر' : 'Risk Hotspot'}</h3><p>{language === 'ar' ? 'اظهر تداخل مخاطر الفيضانات والنزوح والضعف لتحديد المناطق التي تحتاج إلى تنسيق أولوية.' : 'Show where flood hazard, displacement and vulnerability overlap to identify where coordinated action is most urgent.'}</p></article>
+        <article><span>02</span><h3>{language === 'ar' ? 'أداة MCDA للقرار' : 'MCDA Decision Tool'}</h3><p>{language === 'ar' ? 'قارن البدائل باستخدام السكان وفجوات الخدمات والوصول لدعم ترتيب شفافية للأولويات.' : 'Compare options using population, service gaps and accessibility to support transparent prioritization.'}</p></article>
+        <article><span>03</span><h3>{language === 'ar' ? 'خط أساس المجتمع' : 'Community Baseline'}</h3><p>{language === 'ar' ? 'استعرض معلومات 93 مجتمعاً تشمل التركيبة السكانية وقيود الوصول وسبل العيش والمرافق.' : 'Explore survey information for 93 communities, including demographics, access constraints, livelihoods and facilities.'}</p></article>
+        <article><span>04</span><h3>{language === 'ar' ? 'الاستهداف المكاني' : 'Spatial Area Targeting'}</h3><p>{language === 'ar' ? 'اجمع الوصول والبنية التحتية والسكان والمخاطر في سبع مجموعات طبقات لمحلية ريفي كسلا.' : 'Combine accessibility, infrastructure, population and hazards in seven layer groups for Reifi Kassala locality.'}</p></article>
+      </div>
+    </div>
+  </section>
+}
+
+function getSpeakerNotes(module: typeof modules[number], section: Section, language: Language) {
+  const authored = section.note?.[language]
+  const sourceParagraph = section.blocks?.find(block => block.type === 'paragraph')
+  const sourceText = sourceParagraph?.type === 'paragraph' ? sourceParagraph.text[language] : undefined
+  const focusText = section.points?.[language]?.[0]
+    ?? section.steps?.[language]?.[0]
+    ?? section.body[language][0]
+    ?? sourceText
+    ?? section.title[language]
+
+  if (language === 'ar') return [
+    `ابدأ بتوضيح سبب ورود "${section.title[language]}" ضمن ${module.title[language]}.`,
+    authored ?? `أبرز الفكرة الأساسية: ${focusText}`,
+    section.quiz ? 'اطلب من المشاركين التصويت قبل إظهار الإجابة، ثم اربط التعليل بالأدلة.' : section.steps ? 'اطلب من المشاركين تطبيق الخطوة الأولى على الأداة الحية بصوت مسموع.' : 'اطلب مثالاً واحداً من واقع العمل في كسلا يبيّن كيف يمكن استخدام هذه المعلومة.',
+    'تحقق من تاريخ البيانات وتعريف الطبقة والقيود المعروضة في الأداة الحية قبل الانتقال إلى القسم التالي.',
+  ]
+
+  return [
+    `Open by explaining why “${section.title.en}” belongs in ${module.title.en}.`,
+    authored ?? `Emphasize the core message: ${focusText}`,
+    section.quiz ? 'Ask participants to vote before revealing the answer, then connect the explanation back to evidence.' : section.steps ? 'Invite participants to perform the first step in the live DSS and narrate what they find.' : 'Ask for one Kassala work example that shows how this information could affect a decision.',
+    'Before moving on, verify the live data date, layer definition and limitations shown in the DSS.',
+  ]
+}
+
+function SpeakerNotes({ module, section, language }: { module: typeof modules[number]; section: Section; language: Language }) {
+  const notes = getSpeakerNotes(module, section, language)
+  return <aside className="trainer-notes" aria-label={language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}>
+    <strong>{language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}</strong>
+    <ol>{notes.map(note => <li key={note}>{note}</li>)}</ol>
+  </aside>
 }
 
 function SearchDialog({ language, onClose, openModule }: { language: Language; onClose: () => void; openModule: (id: string, sectionId?: string) => void }) {
