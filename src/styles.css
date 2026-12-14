@@ -212,15 +212,15 @@ footer .text-button { color: white; }
 .point-grid > div { padding: 19px; border-inline-end: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
 .point-grid span { color: var(--blue); font-size: 12px; font-weight: 800; padding-top: 2px; }
 .point-grid p { margin: 0; line-height: 1.55; font-size: 14px; }
-.grb-lesson .lesson-body { position: relative; }
-.grb-lesson .lesson-body::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 72px; height: 5px; background: var(--red); }
-:root[dir='rtl'] .grb-lesson .lesson-body::before { inset-inline-start: auto; inset-inline-end: 0; }
-.grb-lesson .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 0; }
-.grb-lesson .eyebrow::after { content: ''; width: 58px; height: 1px; background: var(--gold); }
-.grb-lesson h1 { position: relative; max-width: 780px; margin-bottom: 38px; color: #0e2b3a; font-size: clamp(36px, 4.1vw, 53px); font-weight: 800; }
-.grb-copy { padding-top: 2px; border-top: 1px solid #d7dfe2; }
-.grb-copy .lead { padding-block: 7px; color: #354b56; font-size: 17px; line-height: 1.9; }
-.grb-copy .lead-intro { margin: 0 0 10px; padding: 24px 26px; border-inline-start: 5px solid var(--gold); background: #f4f7f7; color: #183b4b; font-size: 19px; line-height: 1.85; }
+.editorial-lesson .lesson-body { position: relative; }
+.editorial-lesson .lesson-body::before { content: ''; position: absolute; inset: 0 auto auto 0; width: 72px; height: 5px; background: var(--red); }
+:root[dir='rtl'] .editorial-lesson .lesson-body::before { inset-inline-start: auto; inset-inline-end: 0; }
+.editorial-lesson .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 0; }
+.editorial-lesson .eyebrow::after { content: ''; width: 58px; height: 1px; background: var(--gold); }
+.editorial-lesson h1 { position: relative; max-width: 780px; margin-bottom: 38px; color: #0e2b3a; font-size: clamp(36px, 4.1vw, 53px); font-weight: 800; }
+.editorial-copy { padding-top: 2px; border-top: 1px solid #d7dfe2; }
+.editorial-copy .lead { padding-block: 7px; color: #354b56; font-size: 17px; line-height: 1.9; }
+.editorial-copy .lead-intro { margin: 0 0 10px; padding: 24px 26px; border-inline-start: 5px solid var(--gold); background: #f4f7f7; color: #183b4b; font-size: 19px; line-height: 1.85; }
 .undp-bullet-list { list-style: none; display: grid; gap: 0; padding: 8px 0 0; margin: 0; }
 .undp-bullet-list li { position: relative; padding: 15px 18px; padding-inline-start: 31px; border-bottom: 1px solid #dce4e6; color: #354b56; font-size: 16px; line-height: 1.8; }
 .undp-bullet-list li::before { content: ''; position: absolute; inset-inline-start: 8px; top: 26px; width: 8px; height: 8px; background: var(--blue); }
@@ -232,16 +232,17 @@ footer .text-button { color: white; }
 .exercise-panel ol { counter-reset: undp-step; }
 .exercise-panel li::before { content: counter(undp-step, decimal-leading-zero); counter-increment: undp-step; width: 30px; height: 30px; display: grid; place-items: center; align-self: start; background: var(--blue); color: white; font-size: 10px; font-weight: 800; }
 .exercise-panel li > span { display: none; }
+.exercise-panel li > p { margin: 0; }
 .term-emphasis { color: #0069a6; font-weight: 800; background: #eef6f9; box-shadow: inset 0 -2px 0 rgba(255, 184, 28, .45); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 2px; }
-.grb-lesson .point-grid { gap: 12px; border: 0; margin-top: 32px; }
-.grb-lesson .point-grid > div { min-height: 116px; padding: 22px 20px; grid-template-columns: 42px 1fr; gap: 16px; border: 1px solid #d5dfe2; border-top: 4px solid var(--blue); background: white; box-shadow: 0 7px 20px rgba(20, 51, 65, .06); }
-.grb-lesson .point-grid > div:nth-child(3n + 2) { border-top-color: var(--gold); }
-.grb-lesson .point-grid > div:nth-child(3n) { border-top-color: var(--red); }
-.grb-lesson .point-grid span { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; background: #eaf2f5; color: var(--blue); font-size: 11px; }
-.grb-lesson .point-grid p { color: #334a55; font-size: 15px; line-height: 1.7; }
-.grb-lesson .dss-callout { border-top-color: var(--gold); background: #0e2b3a; color: white; }
-.grb-lesson .dss-callout > div span { color: #a9dce8; }
-.grb-lesson .source-strip { border-inline-start: 3px solid var(--gold); padding-inline-start: 12px; }
+.editorial-lesson .point-grid { gap: 12px; border: 0; margin-top: 32px; }
+.editorial-lesson .point-grid > div { min-height: 116px; padding: 22px 20px; grid-template-columns: 42px 1fr; gap: 16px; border: 1px solid #d5dfe2; border-top: 4px solid var(--blue); background: white; box-shadow: 0 7px 20px rgba(20, 51, 65, .06); }
+.editorial-lesson .point-grid > div:nth-child(3n + 2) { border-top-color: var(--gold); }
+.editorial-lesson .point-grid > div:nth-child(3n) { border-top-color: var(--red); }
+.editorial-lesson .point-grid span { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; background: #eaf2f5; color: var(--blue); font-size: 11px; }
+.editorial-lesson .point-grid p { color: #334a55; font-size: 15px; line-height: 1.7; }
+.editorial-lesson .dss-callout { border-top-color: var(--gold); background: #0e2b3a; color: white; }
+.editorial-lesson .dss-callout > div span { color: #a9dce8; }
+.editorial-lesson .source-strip { border-inline-start: 3px solid var(--gold); padding-inline-start: 12px; }
 .grb-matrix { margin: 28px 0 36px; border: 1px solid #cbd7db; background: white; box-shadow: 0 12px 30px rgba(20, 51, 65, .08); }
 .grb-matrix-head, .grb-matrix-row { display: grid; grid-template-columns: 1.05fr 1fr 1fr; }
 .grb-matrix-head { background: #0e2b3a; color: white; }
@@ -428,8 +429,8 @@ footer .text-button { color: white; }
   .lesson h1, .trainer-layout .lesson h1 { font-size: 34px; }
   .lead { font-size: 16px; }
   .point-grid { grid-template-columns: 1fr; }
-  .grb-lesson .lesson-body::before { width: 48px; }
-  .grb-copy .lead-intro { padding: 19px 18px; font-size: 17px; }
+  .editorial-lesson .lesson-body::before { width: 48px; }
+  .editorial-copy .lead-intro { padding: 19px 18px; font-size: 17px; }
   .grb-matrix-head { display: none; }
   .grb-matrix-row { grid-template-columns: 1fr; padding: 10px 0; }
   .grb-matrix-row > div { padding: 13px 18px; border-inline-end: 0; }

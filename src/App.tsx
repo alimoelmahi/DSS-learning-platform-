@@ -16,19 +16,23 @@ const positionKey = 'lrip-dss-position'
 type View = 'home' | 'course' | 'module' | 'glossary'
 type Position = { moduleId: string; sectionId: string }
 
-const grbTerms = [
+const editorialTerms = [
+  'Area-Based Development', 'Geographic Information System', 'Decision Support System', 'spatial targeting',
+  'Community Baseline', 'Risk Hotspot', 'MCDA', 'GIS', 'DSS', 'LRIP-DSS', 'weighted overlay',
   'Gender-Responsive Budgeting', 'gender-responsive', 'gender analysis', 'sex-disaggregated data',
-  'public expenditure', 'public revenue', 'LRIP-DSS', 'MCDA', 'risk', 'tax policy',
+  'public expenditure', 'public revenue', 'tax policy', 'risk',
+  'التنمية القائمة على المناطق', 'نظم المعلومات الجغرافية', 'نظام المعلومات الجغرافية', 'نظام دعم القرار',
+  'الاستهداف المكاني', 'خط أساس المجتمع', 'بؤر المخاطر', 'تحليل القرار متعدد المعايير', 'التراكب الموزون',
   'الموازنة المراعية للنوع الاجتماعي', 'الموازنات المراعية للنوع الاجتماعي', 'منظور النوع الاجتماعي',
   'تحليل النوع الاجتماعي', 'البيانات المصنفة حسب النوع الاجتماعي', 'الإنفاق العام', 'الإيرادات العامة',
-  'السياسة الضريبية', 'LRIP-DSS', 'تقييم المخاطر', 'المشاركة', 'الشفافية', 'المساءلة',
+  'السياسة الضريبية', 'تقييم المخاطر', 'المشاركة', 'الشفافية', 'المساءلة',
 ]
-const grbTermPattern = new RegExp(`(${grbTerms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu')
+const editorialTermPattern = new RegExp(`(${editorialTerms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu')
 
-function GrbEmphasis({ text }: { text: string }) {
-  const parts = text.split(grbTermPattern)
+function EditorialEmphasis({ text }: { text: string }) {
+  const parts = text.split(editorialTermPattern)
   return <>{parts.map((part, index) => {
-    const isTerm = grbTerms.some(term => term.toLocaleLowerCase() === part.toLocaleLowerCase())
+    const isTerm = editorialTerms.some(term => term.toLocaleLowerCase() === part.toLocaleLowerCase())
     return isTerm ? <strong className="term-emphasis" key={`${part}-${index}`}>{part}</strong> : part
   })}</>
 }
@@ -410,7 +414,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       </div>
     </aside>}
 
-    <article className={`${fullscreen ? 'lesson lesson-fullscreen' : 'lesson'}${module.id === 'grb' ? ' grb-lesson' : ''}`}>
+    <article className={`${fullscreen ? 'lesson lesson-fullscreen' : 'lesson'} editorial-lesson${module.id === 'grb' ? ' grb-lesson' : ' lrip-lesson'}`}>
       <div className="lesson-topline">
         <span>{module.number} / {isTrainer ? `${slideIndex + 1} / ${slideTotal}` : `${sectionIndex + 1} / ${module.sections.length}`}</span>
         <div>{isTrainer && <button className="icon-button" onClick={() => setTrainerNotes(!trainerNotes)} title={trainerNotes ? t.hideNotes : t.showNotes}><FileQuestion /></button>}{isTrainer && <button className="icon-button" onClick={() => {
@@ -423,11 +427,10 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       <div className="lesson-body">
         <span className="eyebrow">{section.eyebrow[language]}</span>
         <h1>{section.title[language]}</h1>
-        {!section.matrix && <div className={module.id === 'grb' ? 'lesson-copy grb-copy' : 'lesson-copy'}>
+        {!section.matrix && <div className="lesson-copy editorial-copy">
           {section.body[language].map((paragraph, index) => {
-            if (module.id !== 'grb') return <p className="lead" key={paragraph}>{paragraph}</p>
-            if (index === 0) return <p className="lead lead-intro" key={paragraph}><GrbEmphasis text={paragraph} /></p>
-            return index === 1 ? <ul className="undp-bullet-list" key="undp-bullets">{section.body[language].slice(1).map(item => <li key={item}><GrbEmphasis text={item} /></li>)}</ul> : null
+            if (index === 0) return <p className="lead lead-intro" key={paragraph}><EditorialEmphasis text={paragraph} /></p>
+            return index === 1 ? <ul className="undp-bullet-list" key="undp-bullets">{section.body[language].slice(1).map(item => <li key={item}><EditorialEmphasis text={item} /></li>)}</ul> : null
           })}
         </div>}
 
@@ -436,17 +439,17 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
           {section.matrix.rows[language].map((row, rowIndex) => <div className="grb-matrix-row" role="row" key={`${rowIndex}-${row[0]}`}>
             {row.map((cell, cellIndex) => <div className={cellIndex === 2 ? 'grb-matrix-step' : ''} role="cell" data-label={section.matrix!.columns[language][cellIndex]} key={cell}>
               {cellIndex === 2 && <span>{String(rowIndex + 1).padStart(2, '0')}</span>}
-              <p><GrbEmphasis text={cell} /></p>
+              <p><EditorialEmphasis text={cell} /></p>
             </div>)}
           </div>)}
         </div>}
 
         {section.visual && <figure className="lesson-visual"><img src={`${import.meta.env.BASE_URL}${section.visual.file}`} alt={section.visual.alt[language]} loading="lazy" /><figcaption>{section.visual.caption[language]}</figcaption></figure>}
 
-        {section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p>{module.id === 'grb' ? <GrbEmphasis text={point} /> : point}</p></div>)}</div>}
+        {section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p><EditorialEmphasis text={point} /></p></div>)}</div>}
 
         {scenarios[section.id] && <ScenarioExercise key={section.id} sectionId={section.id} scenario={scenarios[section.id]} language={language} />}
-        {section.steps && !scenarios[section.id] && <div className="exercise-panel"><div className="panel-label"><Target size={19} />{t.exercise}</div><ol>{section.steps[language].map((step, index) => <li key={step}><span>{index + 1}</span>{step}</li>)}</ol></div>}
+        {section.steps && !scenarios[section.id] && <div className="exercise-panel"><div className="panel-label"><Target size={19} />{t.exercise}</div><ol>{section.steps[language].map((step, index) => <li key={step}><span>{index + 1}</span><p><EditorialEmphasis text={step} /></p></li>)}</ol></div>}
 
         {section.quiz && <Quiz section={section} language={language} choice={quizChoice} setChoice={setQuizChoice} />}
 
