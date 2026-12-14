@@ -64,7 +64,7 @@ The LRIP-DSS track is reproduced from `ToT_Course_Module_09122026.docx` and `ToT
 
 **Verified source:** `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`.
 
-**Structure:** The platform follows all 51 source slides in their original order across the deck's five parts. The source Arabic wording is presented directly in the platform, paired with faithful English translation, and formatted with the site's own typography, layouts, point grids and interactive callouts rather than PowerPoint artwork.
+**Structure:** The platform follows all 51 source slides in their original order across the deck's five parts. Each slide presents aligned English and Arabic summary points so both languages cover the same concepts and have the same displayed structure. The original Arabic extraction remains in `src/grbArabicSlides.ts` for source traceability; the platform applies its own typography, layouts, point grids and interactive callouts rather than PowerPoint artwork.
 
 The sequence covers public-policy and development context; fiscal policy and taxation; budget fundamentals, planning and the budget cycle; gender-responsive public budgeting; preparation steps, LRIP-DSS integration and the agriculture/health group exercise.
 

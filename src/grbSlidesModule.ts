@@ -1,4 +1,5 @@
 import type { CourseModule, Section } from './content'
+import { grbAlignedArabic } from './grbAlignedArabic'
 import { grbArabicSlides } from './grbArabicSlides'
 
 type SlideText = {
@@ -74,9 +75,9 @@ const partForSlide = (slide: number) => {
 const sections: Section[] = slideTexts.map(({ slide, arTitle, enTitle, enBody }) => {
   const part = partForSlide(slide)
   const sourceParagraphs = grbArabicSlides[String(slide)] ?? []
-  const arBody = slide === 1
+  const arBody = grbAlignedArabic[slide] ?? (slide === 1
     ? [sourceParagraphs[0]?.replace(arTitle, '').trim()].filter(Boolean)
-    : sourceParagraphs.slice(1)
+    : sourceParagraphs.slice(1))
   return {
     id: `grb-slide-${slide}`,
     eyebrow: part,
@@ -127,8 +128,8 @@ export const grbModule: CourseModule = {
   },
   shortTitle: { en: 'EQUANOMICS and GRB', ar: 'اقتصاديات المساواة والموازنة المراعية للنوع الاجتماعي' },
   description: {
-    en: 'All 51 EQUANOMICS slides, presented in the same order and with faithful English translation, using the platform’s unified learning design.',
-    ar: 'جميع شرائح عرض اقتصاديات المساواة وعددها 51، معروضة بنفس الترتيب وبالهوية البصرية الموحدة للمنصة.',
+    en: 'All 51 EQUANOMICS slides, presented in the same order with aligned English and Arabic summaries and the platform’s unified learning design.',
+    ar: 'جميع شرائح عرض اقتصاديات المساواة وعددها 51، معروضة بنفس الترتيب مع ملخصات عربية وإنجليزية متطابقة وبالهوية البصرية الموحدة للمنصة.',
   },
   outcomes: {
     en: ['Follow the original EQUANOMICS slide sequence.', 'Review public-policy, fiscal, budget and taxation foundations.', 'Understand the purpose and limits of Gender-Responsive Budgeting.', 'Connect GRB analysis and LRIP-DSS spatial evidence.'],
@@ -139,8 +140,8 @@ export const grbModule: CourseModule = {
     ar: 'إلمام أساسي بالبرامج والموازنات الحكومية؛ ولا تتطلب خبرة متخصصة في المالية العامة.',
   },
   source: {
-    en: 'UNDP EQUANOMICS Pitch Sudan October 2026. Content and sequence preserved; English translated from the Arabic source.',
-    ar: 'عرض UNDP EQUANOMICS Pitch Sudan October 2026. حُفظ المحتوى والتسلسل، وترجم النص إلى الإنجليزية من المصدر العربي.',
+    en: 'UNDP EQUANOMICS Pitch Sudan October 2026. Original slide sequence is preserved; displayed English and Arabic summaries are aligned to the same points, with the original Arabic extraction retained in the repository.',
+    ar: 'عرض UNDP EQUANOMICS Pitch Sudan October 2026. حُفظ تسلسل الشرائح الأصلي، ووُحّدت النقاط المعروضة بالعربية والإنجليزية، مع الاحتفاظ بالاستخراج العربي الأصلي في المستودع.',
   },
   sections,
 }

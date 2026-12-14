@@ -58,7 +58,8 @@ describe('training content integrity', () => {
       expect(section.id).toBe(`grb-slide-${index + 1}`)
       expect(section.visual).toBeUndefined()
       expect(section.body.en.length).toBeGreaterThan(0)
-      if (index !== 1) expect(section.body.ar.length).toBeGreaterThan(0)
+      expect(section.body.ar.length).toBeGreaterThan(0)
+      expect(section.body.ar.length, `slide ${index + 1} body alignment`).toBe(section.body.en.length)
     })
   })
 
