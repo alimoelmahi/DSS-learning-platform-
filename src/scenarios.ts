@@ -154,6 +154,40 @@ export const scenarios: Record<string, Scenario> = {
     ],
     debrief: { en: 'Give a two-part recommendation: where to investigate and which live evidence must confirm the screen.', ar: 'قدم توصية من جزأين: أين يتم التحقيق وما الأدلة الحية التي تؤكد المسح.' },
   },
+  'grb-exercise': {
+    mission: { en: 'Mission GRB: Rebuild a budget scenario', ar: 'مهمة الموازنة المراعية للنوع الاجتماعي: إعادة بناء سيناريو موازنة' },
+    role: { en: 'You are a joint planning and finance team reviewing agriculture and health allocations for eastern Sudan.', ar: 'أنت فريق مشترك للتخطيط والمالية يراجع تخصيصات الزراعة والصحة في شرق السودان.' },
+    brief: {
+      en: 'Use the actual 2026 agriculture and health budget documents supplied to the workshop. Your task is to show how the allocations respond, or fail to respond, to gender-differentiated needs and barriers.',
+      ar: 'استخدم وثائق موازنة الزراعة والصحة الفعلية لعام 2026 التي ستوفر للورشة. مهمتك إظهار كيف تستجيب التخصيصات، أو لا تستجيب، للاحتياجات والحواجز المختلفة حسب النوع الاجتماعي.',
+    },
+    objective: { en: 'Build an evidence-based gender-responsive budget scenario and monitoring proposal.', ar: 'أنشئ سيناريو موازنة قائماً على الأدلة ومراعياً للنوع الاجتماعي مع مقترح للمتابعة.' },
+    evidence: {
+      en: ['Obtain the 2026 sector budget tables and record source, date and coverage.', 'Bring available sex-disaggregated evidence and LRIP-DSS findings relevant to each sector.', 'Identify one unresolved data gap before proposing any revised allocation.'],
+      ar: ['احصل على جداول موازنة القطاع لعام 2026 وسجل المصدر والتاريخ ونطاق التغطية.', 'أحضر الأدلة المتاحة المصنفة حسب النوع الاجتماعي ونتائج LRIP-DSS ذات الصلة بكل قطاع.', 'حدد فجوة بيانات واحدة غير محسومة قبل اقتراح أي تخصيص معدل.'],
+    },
+    decisions: [
+      {
+        prompt: { en: 'The 2026 budget table is not available to the group. What do you do?', ar: 'لا تتوفر للمجموعة جداول موازنة 2026. ماذا تفعل؟' },
+        options: { en: ['Treat the missing values as zero.', 'Record the document gap and request the actual source before completing the allocation analysis.', 'Invent an illustrative amount.'], ar: ['تعامل مع القيم المفقودة كصفر.', 'سجل فجوة الوثيقة واطلب المصدر الفعلي قبل إكمال تحليل التخصيص.', 'تخترع مبلغاً توضيحياً.'] },
+        correct: 1,
+        feedback: { en: 'Missing evidence is a gap, not a zero or an invitation to invent observations.', ar: 'غياب الدليل فجوة بيانات، وليس صفراً ولا مبرراً لاختلاق ملاحظات.' },
+      },
+      {
+        prompt: { en: 'What is the strongest interpretation of a gender-responsive allocation?', ar: 'ما أقوى تفسير لتخصيص مراعٍ للنوع الاجتماعي؟' },
+        options: { en: ['Allocate exactly 50% to women and 50% to men.', 'Use evidence on different needs and constraints to change objectives, activities and resources where needed.', 'Create a separate budget with no link to sector planning.'], ar: ['تخصيص 50% للنساء و50% للرجال دائماً.', 'استخدام الأدلة على اختلاف الاحتياجات والقيود لتغيير الأهداف والأنشطة والموارد عند الحاجة.', 'إنشاء موازنة منفصلة بلا صلة بالتخطيط القطاعي.'] },
+        correct: 1,
+        feedback: { en: 'GRB is evidence-based redesign of policy and resource allocation, not a fixed equal split.', ar: 'الموازنة المراعية للنوع الاجتماعي إعادة تصميم قائمة على الأدلة للسياسة وتخصيص الموارد، وليست تقسيمًا متساوياً ثابتاً.' },
+      },
+      {
+        prompt: { en: 'Which proposal is ready to present to the budget committee?', ar: 'أي مقترح جاهز للعرض على لجنة الموازنة؟' },
+        options: { en: ['A map only, with no budget line or indicator.', 'A traced chain from need to LRIP-DSS evidence, objective, allocation, responsible institution and monitoring indicator.', 'A statement that the DSS automatically approves the budget.'], ar: ['خريطة فقط، بلا بند موازنة أو مؤشر.', 'سلسلة قابلة للتتبع من الحاجة إلى دليل LRIP-DSS، ثم الهدف والتخصيص والجهة المسؤولة ومؤشر المتابعة.', 'القول إن النظام يوافق على الموازنة تلقائياً.'] },
+        correct: 1,
+        feedback: { en: 'A defensible proposal connects spatial evidence to policy, resources, responsibility and follow-up.', ar: 'يربط المقترح القابل للدفاع الدليل المكاني بالسياسة والموارد والمسؤولية والمتابعة.' },
+      },
+    ],
+    debrief: { en: 'Present the actual source, one verified need, the proposed allocation change, the expected gender equality result, and the indicator for monitoring.', ar: 'اعرض المصدر الفعلي، وحاجة واحدة متحققة، وتغيير التخصيص المقترح، والنتيجة المتوقعة للمساواة، ومؤشر المتابعة.' },
+  },
   'mcda-exercise': {
     mission: { en: 'Mission 4: Site a primary school that stays resilient', ar: 'المهمة 4: اختيار موقع مدرسة ابتدائية مرنة' },
     role: { en: 'You are advising a Kassala locality education and finance team.', ar: 'أنت تقدم المشورة لفريق التعليم والمالية بإحدى محليات كسلا.' },

@@ -234,6 +234,23 @@ function Home({ language, progress, completed, openModule, setView, selectMode, 
   setView: (view: View) => void; selectMode: (mode: Mode) => void; setWorkspace: (type: keyof typeof dssLinks) => void
 }) {
   const t = ui[language]
+  const lripModules = modules.filter(module => module.id !== 'grb')
+  const grbModules = modules.filter(module => module.id === 'grb')
+  const renderModuleCard = (module: typeof modules[number]) => {
+    const moduleDone = module.sections.filter(section => completed.includes(section.id)).length
+    const iconSet = [BookOpen, Globe2, BookOpen, Target, Layers3, MonitorPlay, ShieldCheck]
+    const Icon = iconSet[modules.findIndex(item => item.id === module.id)] ?? BookOpen
+    const kind = language === 'en'
+      ? module.id === 'grb' ? 'Workshop Track 2' : module.number === 'PRE' ? 'Pre-course' : module.number === '00' ? 'Orientation' : `Module ${module.number}`
+      : module.id === 'grb' ? 'المسار الثاني' : module.number === 'PRE' ? 'قبل الدورة' : module.number === '00' ? 'تمهيد' : `الوحدة ${module.number}`
+    return <button className="module-card" key={module.id} onClick={() => openModule(module.id)}>
+      <div className="module-card-top"><span className="module-number">{module.number}</span><Icon /></div>
+      <span className="module-kind">{kind}</span>
+      <h3>{module.title[language]}</h3><p>{module.description[language]}</p>
+      <div className="module-meta"><span><Clock3 size={15} />{module.minutes} {t.mins}</span><span>{moduleDone}/{module.sections.length}</span></div>
+      <div className="mini-progress"><span style={{ width: `${(moduleDone / module.sections.length) * 100}%` }} /></div>
+    </button>
+  }
   return <>
     <section className="hero">
       <div className="hero-image" role="img" aria-label={language === 'en' ? 'Satellite view of the Al Taka Mountains and Kassala city' : 'صورة قمر صناعي لجبال التاكا ومدينة كسلا'} />
@@ -266,19 +283,13 @@ function Home({ language, progress, completed, openModule, setView, selectMode, 
         <div><span className="eyebrow">{t.coursePath}</span><h2>{t.allModules}</h2></div>
         <button className="text-button" onClick={() => setView('course')}>{t.modules}<ArrowRight size={17} /></button>
       </div>
-      <div className="module-grid">
-        {modules.map((module, index) => {
-          const moduleDone = module.sections.filter(section => completed.includes(section.id)).length
-          const icon = [BookOpen, Globe2, BookOpen, Target, Layers3, MonitorPlay][index]
-          const Icon = icon
-          return <button className="module-card" key={module.id} onClick={() => openModule(module.id)}>
-            <div className="module-card-top"><span className="module-number">{module.number}</span><Icon /></div>
-            <span className="module-kind">{language === 'en' ? module.number === 'PRE' ? 'Pre-course' : module.number === '00' ? 'Orientation' : `Module ${module.number}` : module.number === 'PRE' ? 'قبل الدورة' : module.number === '00' ? 'تمهيد' : `الوحدة ${module.number}`}</span>
-            <h3>{module.title[language]}</h3><p>{module.description[language]}</p>
-            <div className="module-meta"><span><Clock3 size={15} />{module.minutes} {t.mins}</span><span>{moduleDone}/{module.sections.length}</span></div>
-            <div className="mini-progress"><span style={{ width: `${(moduleDone / module.sections.length) * 100}%` }} /></div>
-          </button>
-        })}
+      <div className="workshop-track">
+        <div className="track-heading"><span>{language === 'ar' ? 'المسار الأول' : 'Workshop Track 1'}</span><div><h3>{language === 'ar' ? 'LRIP-DSS والتخطيط المكاني' : 'LRIP-DSS and spatial planning'}</h3><p>{language === 'ar' ? 'من معرفة المجتمع إلى فجوات الخدمات والمخاطر وترتيب الأولويات المكانية.' : 'From community evidence to service gaps, overlapping risk and spatial prioritization.'}</p></div></div>
+        <div className="module-grid">{lripModules.map(renderModuleCard)}</div>
+      </div>
+      <div className="workshop-track grb-track">
+        <div className="track-heading"><span>{language === 'ar' ? 'المسار الثاني' : 'Workshop Track 2'}</span><div><h3>{language === 'ar' ? 'EQUANOMICS والموازنة المراعية للنوع الاجتماعي' : 'EQUANOMICS and Gender-Responsive Budgeting'}</h3><p>{language === 'ar' ? 'من التخطيط والمالية العامة إلى تحليل الموازنة وتخصيص الموارد المراعي للنوع الاجتماعي.' : 'From public finance and planning to gender-responsive budget analysis and resource allocation.'}</p></div></div>
+        <div className="module-grid grb-module-grid">{grbModules.map(renderModuleCard)}</div>
       </div>
     </section>
 
@@ -298,12 +309,15 @@ function Course({ language, completed, progress, openModule, resetProgress }: {
   return <section className="section-block course-page">
     <div className="course-head"><div><span className="eyebrow">{t.coursePath}</span><h1>{t.allModules}</h1><p>{t.heroText}</p></div><div className="course-progress"><strong>{progress}%</strong><span>{t.progress}</span><div className="mini-progress"><span style={{ width: `${progress}%` }} /></div></div></div>
     <div className="course-list">
-      {modules.map(module => {
+      {modules.map((module, index) => {
         const done = module.sections.filter(section => completed.includes(section.id)).length
-        return <article className="course-row" key={module.id}>
-          <div className="course-index">{module.number}</div><div className="course-row-body"><h2>{module.title[language]}</h2><p>{module.description[language]}</p><ul>{module.outcomes[language].map(outcome => <li key={outcome}><CheckCircle2 size={15} />{outcome}</li>)}</ul></div>
-          <div className="course-row-action"><span><Clock3 size={15} />{module.minutes} {t.mins}</span><span>{done}/{module.sections.length} {t.completed}</span><button className="button primary" onClick={() => openModule(module.id)}>{t.start}<ArrowRight size={17} /></button></div>
-        </article>
+        return <div key={module.id}>
+          {(index === 0 || module.id === 'grb') && <div className="course-track-heading"><span>{language === 'ar' ? index === 0 ? 'المسار الأول' : 'المسار الثاني' : index === 0 ? 'Workshop Track 1' : 'Workshop Track 2'}</span><strong>{language === 'ar' ? module.id === 'grb' ? 'EQUANOMICS والموازنة المراعية للنوع الاجتماعي' : 'LRIP-DSS والتخطيط المكاني' : module.id === 'grb' ? 'EQUANOMICS and Gender-Responsive Budgeting' : 'LRIP-DSS and Spatial Planning'}</strong></div>}
+          <article className="course-row">
+            <div className="course-index">{module.number}</div><div className="course-row-body"><h2>{module.title[language]}</h2><p>{module.description[language]}</p><ul>{module.outcomes[language].map(outcome => <li key={outcome}><CheckCircle2 size={15} />{outcome}</li>)}</ul></div>
+            <div className="course-row-action"><span><Clock3 size={15} />{module.minutes} {t.mins}</span><span>{done}/{module.sections.length} {t.completed}</span><button className="button primary" onClick={() => openModule(module.id)}>{t.start}<ArrowRight size={17} /></button></div>
+          </article>
+        </div>
       })}
     </div>
     <button className="text-button danger" onClick={resetProgress}>{t.reset}</button>
@@ -371,7 +385,8 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       <div className="mode-switch"><button className={!isTrainer ? 'active' : ''} onClick={() => setMode('participant')}><BookOpen size={16} />{t.learn}</button><button className={isTrainer ? 'active' : ''} onClick={() => setMode('trainer')}><Presentation size={16} />{t.trainer}</button></div>
       <div className="module-progress"><span>{t.progress}</span><strong>{progress}%</strong><div className="mini-progress"><span style={{ width: `${progress}%` }} /></div></div>
       <div className="section-nav">
-        {modules.map(item => <div key={item.id}>
+        {modules.map((item, index) => <div key={item.id}>
+          {(index === 0 || item.id === 'grb') && <div className="sidebar-track-label">{language === 'ar' ? index === 0 ? 'المسار الأول · LRIP-DSS' : 'المسار الثاني · EQUANOMICS' : index === 0 ? 'Track 1 · LRIP-DSS' : 'Track 2 · EQUANOMICS'}</div>}
           <button className={item.id === module.id ? 'module-nav-title active' : 'module-nav-title'} onClick={() => openModule(item.id)}><span>{item.number}</span>{item.shortTitle[language]}</button>
           {item.id === module.id && <div className="section-links">{item.sections.map((itemSection, index) => <button key={itemSection.id} className={itemSection.id === section.id ? 'active' : ''} onClick={() => openModule(item.id, itemSection.id)}>{completed.includes(itemSection.id) ? <CheckCircle2 size={15} /> : <Circle size={15} />}<span>{index + 1}. {itemSection.title[language]}</span></button>)}</div>}
         </div>)}

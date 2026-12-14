@@ -1,3 +1,5 @@
+import { grbModule } from './grbModule'
+
 export type Language = 'en' | 'ar'
 export type Mode = 'participant' | 'trainer'
 
@@ -374,6 +376,7 @@ export const modules: CourseModule[] = [
       },
     ],
   },
+  grbModule,
 ]
 
 export const ui = {

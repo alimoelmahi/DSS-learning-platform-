@@ -5,8 +5,9 @@
 1. `LRIP-DSS ToT on GR-DSS and GRB_ConceptNote.docx`
 2. `ToT_Course_Module_09122026.docx`
 3. `ToT_Course_Module_09122026_AR.docx`
-4. Live Kassala pilot landing page: https://unosat-rm.cern.ch/apps/SDN/Kassala/
-5. UNDP Design System: https://design.undp.org/
+4. `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`
+5. Live Kassala pilot landing page: https://unosat-rm.cern.ch/apps/SDN/Kassala/
+6. UNDP Design System: https://design.undp.org/
 
 ## Workshop frame
 
@@ -114,6 +115,26 @@
 **Practice:** Model suitable zones for a new primary school, assign weights, run and chart the model, change one weight by ten points, and identify robust zones.
 
 **DSS link:** https://unosat-rm.cern.ch/apps/SDN/MCDA/
+
+## Workshop Track 2: EQUANOMICS and Gender-Responsive Budgeting
+
+**Purpose:** Provide a separate bilingual public-finance and GRB learning track alongside the LRIP-DSS module.
+
+**Verified source:** `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`.
+
+**Learning sequence:**
+1. Public policy, growth and development.
+2. Fiscal policy, revenues and expenditure.
+3. Development planning before budgeting.
+4. Budget cycle and accountability.
+5. Tax fairness and distribution.
+6. What Gender-Responsive Budgeting is and is not.
+7. Benefits, barriers and data needs.
+8. Expenditure, revenue and beneficiary perspectives.
+9. Integrating LRIP-DSS evidence with GRB allocation.
+10. Group exercise using actual 2026 agriculture and health budgets.
+
+**Group exercise safeguard:** The source deck requires participants to provide the actual 2026 sector budgets. The platform does not include or invent budget figures. Missing tables are recorded as data gaps, not zero values, until workshop organizers provide the source documents.
 
 ## Capstone group exercise
 

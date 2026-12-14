@@ -8,9 +8,11 @@ A static React and TypeScript Training of Trainers platform for the UNDP–UNITA
 
 - Bilingual English and Arabic interface with persisted language choice and full RTL support.
 - Onboarding module covering Area-Based Development, GIS, DSS, LRIP-DSS and the Kassala planning workflow.
-- Four source-grounded practical modules: Community Baseline, Spatial Area Targeting, Hazard and Risk, and MCDA.
+- Two workshop tracks: LRIP-DSS spatial planning and EQUANOMICS/Gender-Responsive Budgeting.
+- Four source-grounded LRIP-DSS practical modules: Community Baseline, Spatial Area Targeting, Hazard and Risk, and MCDA.
+- Separate nine-section GRB learning module plus a 2026 agriculture/health budget exercise.
 - Interactive Sudan-focused missions with scoring, immediate feedback and locally saved progress.
-- Searchable technical glossary with 31 bilingual terms, Kassala examples and learning links.
+- Searchable technical glossary with 36 bilingual terms, Kassala examples and learning links.
 - Participant mode, trainer mode, keyboard navigation, full-screen presentation and trainer notes.
 - Live DSS launch links and an embedded workspace with a reliable new-tab fallback.
 - Direct hash routes that work under GitHub Pages repository subpaths and page refreshes.
@@ -24,6 +26,7 @@ The course structure is derived from:
 - `ToT_Course_Module_09122026.docx`
 - `ToT_Course_Module_09122026_AR.docx`
 - `UNDP-UNOSAT_LRIP-DSS.pptx`
+- `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`
 - The live Kassala pilot at https://unosat-rm.cern.ch/apps/SDN/Kassala/
 - The UNDP Design System at https://design.undp.org/
 
@@ -69,7 +72,8 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for setup and troubleshooting.
 ```text
 src/
   App.tsx           Application shell, navigation, learning modes, glossary and missions
-  content.ts        Bilingual modules, sections, quizzes and UI copy
+  content.ts        Bilingual LRIP-DSS modules, sections, quizzes and UI copy
+  grbModule.ts      Separate EQUANOMICS and Gender-Responsive Budgeting track
   glossary.ts       Bilingual technical glossary and reference links
   scenarios.ts      Source-grounded interactive planning missions
   content.test.ts   Content, parity, route-ID and glossary integrity tests

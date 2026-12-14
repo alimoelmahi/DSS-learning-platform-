@@ -4,8 +4,8 @@ import { scenarios } from './scenarios'
 import { glossary } from './glossary'
 
 describe('training content integrity', () => {
-  it('provides the verified five-stage learning journey', () => {
-    expect(modules.map(module => module.id)).toEqual(['foundations', 'platform', 'community', 'targeting', 'risk', 'mcda'])
+  it('provides the verified two-track learning journey', () => {
+    expect(modules.map(module => module.id)).toEqual(['foundations', 'platform', 'community', 'targeting', 'risk', 'mcda', 'grb'])
   })
 
   it('has complete English and Arabic content for every section', () => {
@@ -44,6 +44,18 @@ describe('training content integrity', () => {
     }
   })
 
+  it('includes a separate bilingual EQUANOMICS and GRB workshop track', () => {
+    const grb = modules.find(module => module.id === 'grb')
+    expect(grb).toBeDefined()
+    expect(grb?.sections).toHaveLength(10)
+    expect(grb?.title.en).toContain('Gender-Responsive Budgeting')
+    expect(grb?.title.ar).toContain('الموازنة المراعية للنوع الاجتماعي')
+    const sourceText = JSON.stringify(grb)
+    expect(sourceText).toContain('UNDP EQUANOMICS Pitch Sudan October 2026')
+    expect(sourceText).toContain('does not supply or invent those budget figures')
+    expect(sourceText).toContain('الزراعة والصحة')
+  })
+
   it('includes verified bilingual onboarding foundations', () => {
     const foundations = modules.find(module => module.id === 'foundations')
     expect(foundations).toBeDefined()
@@ -59,7 +71,7 @@ describe('training content integrity', () => {
   })
 
   it('provides a complete bilingual technical glossary', () => {
-    expect(glossary.length).toBeGreaterThanOrEqual(25)
+    expect(glossary.length).toBeGreaterThanOrEqual(36)
     const ids = glossary.map(term => term.id)
     expect(new Set(ids).size).toBe(ids.length)
     expect(glossary.some(term => term.acronym === 'LRIP-DSS')).toBe(true)
@@ -112,6 +124,7 @@ describe('training content integrity', () => {
       'community-exercise',
       'targeting-exercise',
       'risk-exercise',
+      'grb-exercise',
       'mcda-exercise',
     ])
     for (const scenario of Object.values(scenarios)) {

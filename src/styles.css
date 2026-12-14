@@ -90,7 +90,15 @@ svg { flex-shrink: 0; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
 .section-heading h2, .capstone-band h2 { margin: 9px 0 0; font-size: clamp(28px, 3vw, 44px); line-height: 1.2; }
 .text-button { display: inline-flex; gap: 8px; align-items: center; border: 0; background: transparent; color: var(--blue); font-weight: 700; padding: 7px 0; }
+.workshop-track + .workshop-track { margin-top: 72px; }
+.track-heading { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: start; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 4px solid var(--ink); }
+.track-heading > span { color: var(--red); font-size: 11px; font-weight: 800; text-transform: uppercase; padding-top: 5px; }
+.track-heading h3 { margin: 0; font-size: 26px; line-height: 1.25; }
+.track-heading p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; max-width: 760px; }
+.grb-track .track-heading { border-bottom-color: var(--gold); }
 .module-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.grb-module-grid { grid-template-columns: minmax(0, 720px); justify-content: start; background: var(--line); }
+.grb-module-grid .module-card { min-height: 390px; }
 .module-card { min-height: 350px; padding: 28px 24px 24px; border: 0; background: white; color: var(--ink); text-align: start; display: flex; flex-direction: column; transition: transform .16s ease, box-shadow .16s ease; }
 .module-card::before { content: ''; width: 34px; height: 4px; background: var(--red); margin-bottom: 28px; }
 .module-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); z-index: 2; }
@@ -158,6 +166,9 @@ footer .text-button { color: white; }
 .course-progress strong { font-size: 38px; color: var(--blue); display: block; }
 .course-progress span { color: var(--muted); font-size: 12px; }
 .course-list { background: white; border-top: 1px solid var(--line); }
+.course-track-heading { display: flex; gap: 14px; align-items: center; padding: 22px 20px; background: #14212b; color: white; }
+.course-track-heading span { color: #8dd8e8; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.course-track-heading strong { font-size: 17px; }
 .course-row { display: grid; grid-template-columns: 80px 1fr 210px; gap: 30px; padding: 38px 20px; border-bottom: 1px solid var(--line); }
 .course-index { font-size: 18px; color: var(--blue); font-weight: 800; }
 .course-row h2 { margin: 0 0 9px; font-size: 24px; }
@@ -179,6 +190,7 @@ footer .text-button { color: white; }
 .module-progress .mini-progress { grid-column: 1 / -1; }
 .module-progress strong { color: var(--blue); }
 .section-nav { margin-top: 28px; }
+.sidebar-track-label { margin: 20px 7px 7px; padding-top: 12px; border-top: 2px solid var(--line); color: var(--blue); font-size: 9px; font-weight: 800; text-transform: uppercase; }
 .module-nav-title { width: 100%; display: grid; grid-template-columns: 30px 1fr; align-items: center; text-align: start; border: 0; background: transparent; padding: 10px 7px; font-size: 12px; font-weight: 700; color: #4f5e66; }
 .module-nav-title span { color: #87939a; font-size: 10px; }
 .module-nav-title.active { color: var(--blue); }
@@ -359,7 +371,8 @@ footer .text-button { color: white; }
   .stats-band > div { padding: 18px 15px; flex-direction: column; gap: 2px; }
   .section-block { padding-block: 60px; }
   .section-heading { align-items: start; flex-direction: column; }
-  .module-grid { grid-template-columns: 1fr; }
+  .track-heading { grid-template-columns: 1fr; gap: 7px; }
+  .module-grid, .grb-module-grid { grid-template-columns: 1fr; }
   .module-card { min-height: 320px; }
   .capstone-band > div:last-child { padding: 42px 24px; }
   .footer-brand { align-items: flex-start; }
