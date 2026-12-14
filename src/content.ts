@@ -9,6 +9,10 @@ export type Section = {
   title: Record<Language, string>
   body: Record<Language, string[]>
   points?: Record<Language, string[]>
+  matrix?: {
+    columns: Record<Language, string[]>
+    rows: Record<Language, string[][]>
+  }
   steps?: Record<Language, string[]>
   note?: Record<Language, string>
   visual?: {

@@ -16,6 +16,23 @@ const positionKey = 'lrip-dss-position'
 type View = 'home' | 'course' | 'module' | 'glossary'
 type Position = { moduleId: string; sectionId: string }
 
+const grbTerms = [
+  'Gender-Responsive Budgeting', 'gender-responsive', 'gender analysis', 'sex-disaggregated data',
+  'public expenditure', 'public revenue', 'LRIP-DSS', 'MCDA', 'risk', 'tax policy',
+  'الموازنة المراعية للنوع الاجتماعي', 'الموازنات المراعية للنوع الاجتماعي', 'منظور النوع الاجتماعي',
+  'تحليل النوع الاجتماعي', 'البيانات المصنفة حسب النوع الاجتماعي', 'الإنفاق العام', 'الإيرادات العامة',
+  'السياسة الضريبية', 'LRIP-DSS', 'تقييم المخاطر', 'المشاركة', 'الشفافية', 'المساءلة',
+]
+const grbTermPattern = new RegExp(`(${grbTerms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'giu')
+
+function GrbEmphasis({ text }: { text: string }) {
+  const parts = text.split(grbTermPattern)
+  return <>{parts.map((part, index) => {
+    const isTerm = grbTerms.some(term => term.toLocaleLowerCase() === part.toLocaleLowerCase())
+    return isTerm ? <strong className="term-emphasis" key={`${part}-${index}`}>{part}</strong> : part
+  })}</>
+}
+
 function getInitialProgress(): string[] {
   try { return JSON.parse(localStorage.getItem(progressKey) || '[]') as string[] } catch { return [] }
 }
@@ -393,7 +410,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       </div>
     </aside>}
 
-    <article className={fullscreen ? 'lesson lesson-fullscreen' : 'lesson'}>
+    <article className={`${fullscreen ? 'lesson lesson-fullscreen' : 'lesson'}${module.id === 'grb' ? ' grb-lesson' : ''}`}>
       <div className="lesson-topline">
         <span>{module.number} / {isTrainer ? `${slideIndex + 1} / ${slideTotal}` : `${sectionIndex + 1} / ${module.sections.length}`}</span>
         <div>{isTrainer && <button className="icon-button" onClick={() => setTrainerNotes(!trainerNotes)} title={trainerNotes ? t.hideNotes : t.showNotes}><FileQuestion /></button>}{isTrainer && <button className="icon-button" onClick={() => {
@@ -406,11 +423,23 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       <div className="lesson-body">
         <span className="eyebrow">{section.eyebrow[language]}</span>
         <h1>{section.title[language]}</h1>
-        {section.body[language].map(paragraph => <p className="lead" key={paragraph}>{paragraph}</p>)}
+        {!section.matrix && <div className={module.id === 'grb' ? 'lesson-copy grb-copy' : 'lesson-copy'}>
+          {section.body[language].map((paragraph, index) => <p className={index === 0 ? 'lead lead-intro' : 'lead'} key={paragraph}>{module.id === 'grb' ? <GrbEmphasis text={paragraph} /> : paragraph}</p>)}
+        </div>}
+
+        {section.matrix && <div className="grb-matrix" role="table" aria-label={section.title[language]}>
+          <div className="grb-matrix-head" role="row">{section.matrix.columns[language].map(column => <strong role="columnheader" key={column}>{column}</strong>)}</div>
+          {section.matrix.rows[language].map((row, rowIndex) => <div className="grb-matrix-row" role="row" key={`${rowIndex}-${row[0]}`}>
+            {row.map((cell, cellIndex) => <div className={cellIndex === 2 ? 'grb-matrix-step' : ''} role="cell" data-label={section.matrix!.columns[language][cellIndex]} key={cell}>
+              {cellIndex === 2 && <span>{String(rowIndex + 1).padStart(2, '0')}</span>}
+              <p><GrbEmphasis text={cell} /></p>
+            </div>)}
+          </div>)}
+        </div>}
 
         {section.visual && <figure className="lesson-visual"><img src={`${import.meta.env.BASE_URL}${section.visual.file}`} alt={section.visual.alt[language]} loading="lazy" /><figcaption>{section.visual.caption[language]}</figcaption></figure>}
 
-        {section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p>{point}</p></div>)}</div>}
+        {section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p>{module.id === 'grb' ? <GrbEmphasis text={point} /> : point}</p></div>)}</div>}
 
         {scenarios[section.id] && <ScenarioExercise key={section.id} sectionId={section.id} scenario={scenarios[section.id]} language={language} />}
         {section.steps && !scenarios[section.id] && <div className="exercise-panel"><div className="panel-label"><Target size={19} />{t.exercise}</div><ol>{section.steps[language].map((step, index) => <li key={step}><span>{index + 1}</span>{step}</li>)}</ol></div>}

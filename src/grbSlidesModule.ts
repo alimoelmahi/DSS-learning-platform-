@@ -89,9 +89,29 @@ const sections: Section[] = slideTexts.map(({ slide, arTitle, enTitle, enBody })
       },
     } : {}),
     ...(slide === 49 ? {
-      points: {
-        en: ['Risk and vulnerability assessment: use sex-disaggregated data and gender analysis.', 'Local priority setting: consultations must include women, women’s groups and marginalized groups.', 'Local planning and project design: include gender-responsive objectives, activities and indicators.', 'Intervention prioritization, budgeting and resource allocation: apply gender-responsive criteria, gender-budget tools and tagging.', 'Monitoring and review: track who benefits through sex-disaggregated indicators.'],
-        ar: ['تقييم المخاطر ونقاط الضعف: استخدام البيانات المصنفة حسب النوع الاجتماعي وتحليل النوع الاجتماعي.', 'تحديد الأولويات المحلية: ضمان شمول المشاورات للنساء والجماعات النسائية والفئات المهمشة.', 'التخطيط المحلي وتصميم المشاريع: إدراج أهداف وأنشطة ومؤشرات تراعي الفوارق بين الجنسين.', 'تحديد أولويات التدخلات وإعداد الموازنة وتخصيص الموارد: تطبيق المعايير والأدوات والعلامات المراعية للنوع الاجتماعي.', 'المراقبة والمراجعة: تتبع من يستفيد باستخدام مؤشرات مصنفة حسب النوع الاجتماعي.'],
+      matrix: {
+        columns: {
+          en: ['GRB request', 'Gender lens', 'LRIP-DSS step'],
+          ar: ['طلب GRB', 'منظور النوع الاجتماعي', 'خطوة LRIP-DSS'],
+        },
+        rows: {
+          en: [
+            ['Use sex-disaggregated data and gender analysis', 'How do risk experiences differ between women, men, girls and boys?', 'Risk and vulnerability assessment'],
+            ['Ensure that consultations include women, women’s groups and marginalized groups', 'Are women’s priorities reflected in local development priorities?', 'Local priority setting'],
+            ['Include gender-responsive objectives, activities and indicators', 'Do proposed interventions address the identified social gaps?', 'Local planning and project design'],
+            ['Apply gender-responsive prioritization criteria', 'Which investments deliver the greatest benefits for women and men?', 'Intervention prioritization'],
+            ['Apply gender-budget tools, gender tagging and budget analysis', 'Do resources align with gender-equality results?', 'Budget preparation and resource allocation'],
+            ['Track results through sex-disaggregated indicators', 'Who benefits from the investments?', 'Monitoring and review'],
+          ],
+          ar: [
+            ['استخدم البيانات المصنفة حسب النوع الاجتماعي وتحليل النوع الاجتماعي', 'كيف تختلف تجربة المخاطر بين النساء والرجال والفتيات والفتيان؟', 'تقييم المخاطر ونقاط الضعف'],
+            ['يجب ضمان شمول المشاورات للنساء، والجماعات النسائية، والفئات المهمشة.', 'هل تنعكس أولويات المرأة في أولويات التنمية المحلية؟', 'تحديد الأولويات المحلية'],
+            ['أدرج أهدافاً وأنشطة ومؤشرات تراعي الفوارق حسب النوع الاجتماعي', 'هل تعالج التدخلات المقترحة الفجوات الاجتماعية التي تم تحديدها؟', 'التخطيط المحلي وتصميم المشاريع'],
+            ['تطبيق معايير تحديد الأولويات المراعية للنوع الاجتماعي', 'ما هي الاستثمارات التي تحقق أكبر الفوائد للنساء والرجال؟', 'تحديد أولويات التدخلات'],
+            ['تطبيق أدوات الميزانيات المراعية للنوع الاجتماعي، وعلامات النوع الاجتماعي، وتحليل الميزانية', 'هل تتوافق الموارد مع نتائج المساواة في النوع الاجتماعي؟', 'إعداد الميزانية وتخصيص الموارد'],
+            ['تتبع النتائج من خلال مؤشرات مصنفة حسب النوع الاجتماعي', 'من يستفيد من الاستثمارات؟', 'المراقبة والمراجعة'],
+          ],
+        },
       },
       dss: 'landing' as const,
     } : {}),
