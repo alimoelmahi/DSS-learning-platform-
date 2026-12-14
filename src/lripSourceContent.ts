@@ -49,20 +49,62 @@ const courseOverviewBlocks: TotBlock[] = [
     ar: 'هيكل الدورة: تتضمن الورشة سبع وحدات تعلّم ضمن مسارين مترابطين: ست وحدات لـ LRIP-DSS (معلومات تمهيدية، وتوجيه للمنصة، وخط أساس مجتمعي، واستهداف مكاني، ومخاطر وأخطار، وتحليل القرار متعدد المعايير) إضافة إلى وحدة EQUANOMICS للموازنة المراعية للنوع الاجتماعي. وتضم المنصة أربعة تطبيقات جغرافية مكانية، و93 مجتمعاً في خط الأساس، وسبع مجموعات طبقات للاستهداف المكاني.',
   } },
   { type: 'paragraph', text: {
-    en: 'Indicative three-day delivery plan (12 live hours in total; the facilitator may rebalance time around participant needs and exercises):',
-    ar: 'خطة تنفيذ إرشادية لمدة ثلاثة أيام (12 ساعة تدريبية مباشرة إجمالاً؛ ويمكن للميسّر إعادة توزيع الوقت وفق احتياجات المشاركين والتمارين):',
+    en: 'Concept Note agenda: three half-day sessions, 22–24 December 2026, 09:00–13:00 each day. The timetable below reproduces the CN session names and time slots; the 10:45–11:00 break is not learning time.',
+    ar: 'جدول المذكرة المفاهيمية: ثلاث جلسات نصف يومية، خلال 22–24 ديسمبر 2026، من 09:00 إلى 13:00 يومياً. يعيد الجدول أدناه إنتاج أسماء الجلسات والفترات الزمنية كما وردت في المذكرة؛ ولا تُحتسب استراحة 10:45–11:00 ضمن وقت التعلّم.',
   } },
-  { type: 'bullet', text: {
-    en: 'Day 1 — Context and evidence: opening context, background information, platform orientation, Community Baseline Information System, guided community search and evidence exercise.',
-    ar: 'اليوم الأول — السياق والأدلة: افتتاح الدورة، والمعلومات الأساسية، والتوجيه للمنصة، ونظام معلومات خط الأساس المجتمعي، ثم تمرين موجه للبحث في المجتمعات والأدلة.',
+  { type: 'table', rows: {
+    en: [
+      ['Day 1 · 22 Dec', 'Time', 'Session'],
+      ['Opening and context', '09:00–10:00', 'Session 1 · Welcome remarks (UNDP Sudan and Ministry of Finance); introduction to the LRIP-DSS ToT Programme [PPT]'],
+      ['Gender-responsive budgeting', '10:10–10:45', 'Session 2 · Introduction to Gender-Responsive Budgeting (GRB) [PPT]'],
+      ['Break', '10:45–11:00', 'Break'],
+      ['Module 1', '11:00–12:00', 'Session 3 · Working with the Community Baseline Information System [LAB]'],
+      ['Module 1 continued', '12:00–13:00', 'Session 4 · Working with the Community Baseline Information System [LAB]'],
+    ],
+    ar: [
+      ['اليوم الأول · 22 ديسمبر', 'الوقت', 'الجلسة'],
+      ['الافتتاح والسياق', '09:00–10:00', 'الجلسة 1 · كلمات ترحيبية (برنامج الأمم المتحدة الإنمائي في السودان ووزارة المالية)؛ مقدمة إلى برنامج تدريب المدربين LRIP-DSS [عرض]'],
+      ['الموازنة المراعية للنوع الاجتماعي', '10:10–10:45', 'الجلسة 2 · مقدمة إلى الموازنة المراعية للنوع الاجتماعي (GRB) [عرض]'],
+      ['استراحة', '10:45–11:00', 'استراحة'],
+      ['الوحدة 1', '11:00–12:00', 'الجلسة 3 · العمل باستخدام نظام معلومات خط الأساس المجتمعي [مختبر عملي]'],
+      ['متابعة الوحدة 1', '12:00–13:00', 'الجلسة 4 · العمل باستخدام نظام معلومات خط الأساس المجتمعي [مختبر عملي]'],
+    ],
   } },
-  { type: 'bullet', text: {
-    en: 'Day 2 — Spatial diagnosis and prioritization: Spatial Area Targeting Tool, Hazard and Risk Tool, service-gap analysis, MCDA concepts, tool demonstrations and small-group practice.',
-    ar: 'اليوم الثاني — التشخيص المكاني وترتيب الأولويات: أداة الاستهداف المكاني للمناطق، وأداة الأخطار والمخاطر، وتحليل فجوات الخدمات، ومفاهيم MCDA، مع عروض عملية وتدريب في مجموعات صغيرة.',
+  { type: 'table', rows: {
+    en: [
+      ['Day 2 · 23 Dec', 'Time', 'Session'],
+      ['Module 2', '09:00–10:00', 'Session 1 · Introduction to Spatial Area Targeting [LAB]'],
+      ['Module 2 continued', '10:10–10:45', 'Session 2 · Working with the Spatial Area Targeting Tool [LAB]'],
+      ['Break', '10:45–11:00', 'Break'],
+      ['Module 3', '11:00–12:00', 'Session 3 · Understanding and Working with Risk / Service-Gap Hotspot Analysis [LAB]'],
+      ['Module 3 continued', '12:00–13:00', 'Session 4 · Understanding and Working with Risk / Service-Gap Hotspot Analysis [LAB]'],
+    ],
+    ar: [
+      ['اليوم الثاني · 23 ديسمبر', 'الوقت', 'الجلسة'],
+      ['الوحدة 2', '09:00–10:00', 'الجلسة 1 · مقدمة إلى الاستهداف المكاني للمناطق [مختبر عملي]'],
+      ['متابعة الوحدة 2', '10:10–10:45', 'الجلسة 2 · العمل باستخدام أداة الاستهداف المكاني للمناطق [مختبر عملي]'],
+      ['استراحة', '10:45–11:00', 'استراحة'],
+      ['الوحدة 3', '11:00–12:00', 'الجلسة 3 · فهم وتحليل بؤر المخاطر وفجوات الخدمات والعمل بها [مختبر عملي]'],
+      ['متابعة الوحدة 3', '12:00–13:00', 'الجلسة 4 · فهم وتحليل بؤر المخاطر وفجوات الخدمات والعمل بها [مختبر عملي]'],
+    ],
   } },
-  { type: 'bullet', text: {
-    en: 'Day 3 — Inclusive decisions and application: gender-responsive budgeting, integrated MCDA prioritization, capstone group exercise, presentation of traceable recommendations and action planning.',
-    ar: 'اليوم الثالث — القرارات الشاملة والتطبيق: الموازنة المراعية للنوع الاجتماعي، وترتيب الأولويات المتكامل باستخدام MCDA، والتمرين الجماعي الختامي، ثم عرض التوصيات القابلة للتتبع وإعداد خطة العمل.',
+  { type: 'table', rows: {
+    en: [
+      ['Day 3 · 24 Dec', 'Time', 'Session'],
+      ['Module 4', '09:00–10:00', 'Session 1 · Understanding and Working with Multiple Criteria Decision Analysis (MCDA) [LAB]'],
+      ['Module 4 continued', '10:10–10:45', 'Session 2 · Understanding and Working with MCDA, continued [LAB]'],
+      ['Break', '10:45–11:00', 'Break'],
+      ['Group exercise', '11:00–12:00', 'Session 3 · Utilizing DSS for Area Targeting [Group assignment]'],
+      ['Group presentations', '12:00–13:00', 'Session 4 · Presentation on Group Exercise [Group assignment]'],
+    ],
+    ar: [
+      ['اليوم الثالث · 24 ديسمبر', 'الوقت', 'الجلسة'],
+      ['الوحدة 4', '09:00–10:00', 'الجلسة 1 · فهم تحليل القرار متعدد المعايير (MCDA) والعمل به [مختبر عملي]'],
+      ['متابعة الوحدة 4', '10:10–10:45', 'الجلسة 2 · متابعة فهم العمل باستخدام MCDA [مختبر عملي]'],
+      ['استراحة', '10:45–11:00', 'استراحة'],
+      ['تمرين جماعي', '11:00–12:00', 'الجلسة 3 · استخدام نظام دعم القرار للاستهداف المكاني [تكليف جماعي]'],
+      ['العروض الجماعية', '12:00–13:00', 'الجلسة 4 · عرض التمرين الجماعي [تكليف جماعي]'],
+    ],
   } },
   { type: 'paragraph', text: {
     en: 'Participants: national, state and locality officials, planners, sector specialists and partner practitioners. Delivery combines short explanations, live DSS demonstrations, guided exercises, group decisions and participant reflection. The course is designed as Training of Trainers, so participants should also be able to explain the workflow and mentor others after the workshop.',
