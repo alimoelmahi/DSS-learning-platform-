@@ -221,6 +221,17 @@ footer .text-button { color: white; }
 .grb-copy { padding-top: 2px; border-top: 1px solid #d7dfe2; }
 .grb-copy .lead { padding-block: 7px; color: #354b56; font-size: 17px; line-height: 1.9; }
 .grb-copy .lead-intro { margin: 0 0 10px; padding: 24px 26px; border-inline-start: 5px solid var(--gold); background: #f4f7f7; color: #183b4b; font-size: 19px; line-height: 1.85; }
+.undp-bullet-list { list-style: none; display: grid; gap: 0; padding: 8px 0 0; margin: 0; }
+.undp-bullet-list li { position: relative; padding: 15px 18px; padding-inline-start: 31px; border-bottom: 1px solid #dce4e6; color: #354b56; font-size: 16px; line-height: 1.8; }
+.undp-bullet-list li::before { content: ''; position: absolute; inset-inline-start: 8px; top: 26px; width: 8px; height: 8px; background: var(--blue); }
+.undp-bullet-list li:nth-child(3n + 2)::before { background: var(--gold); }
+.undp-bullet-list li:nth-child(3n)::before { background: var(--red); }
+.course-row ul, .context-panel ul, .scenario-evidence ul { list-style: none; }
+.course-row li, .context-panel li, .scenario-evidence li { position: relative; }
+.course-row li svg, .context-panel li svg, .scenario-evidence li svg { flex: 0 0 auto; }
+.exercise-panel ol { counter-reset: undp-step; }
+.exercise-panel li::before { content: counter(undp-step, decimal-leading-zero); counter-increment: undp-step; width: 30px; height: 30px; display: grid; place-items: center; align-self: start; background: var(--blue); color: white; font-size: 10px; font-weight: 800; }
+.exercise-panel li > span { display: none; }
 .term-emphasis { color: #0069a6; font-weight: 800; background: #eef6f9; box-shadow: inset 0 -2px 0 rgba(255, 184, 28, .45); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 2px; }
 .grb-lesson .point-grid { gap: 12px; border: 0; margin-top: 32px; }
 .grb-lesson .point-grid > div { min-height: 116px; padding: 22px 20px; grid-template-columns: 42px 1fr; gap: 16px; border: 1px solid #d5dfe2; border-top: 4px solid var(--blue); background: white; box-shadow: 0 7px 20px rgba(20, 51, 65, .06); }

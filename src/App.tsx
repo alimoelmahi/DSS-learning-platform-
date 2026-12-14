@@ -424,7 +424,11 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
         <span className="eyebrow">{section.eyebrow[language]}</span>
         <h1>{section.title[language]}</h1>
         {!section.matrix && <div className={module.id === 'grb' ? 'lesson-copy grb-copy' : 'lesson-copy'}>
-          {section.body[language].map((paragraph, index) => <p className={index === 0 ? 'lead lead-intro' : 'lead'} key={paragraph}>{module.id === 'grb' ? <GrbEmphasis text={paragraph} /> : paragraph}</p>)}
+          {section.body[language].map((paragraph, index) => {
+            if (module.id !== 'grb') return <p className="lead" key={paragraph}>{paragraph}</p>
+            if (index === 0) return <p className="lead lead-intro" key={paragraph}><GrbEmphasis text={paragraph} /></p>
+            return index === 1 ? <ul className="undp-bullet-list" key="undp-bullets">{section.body[language].slice(1).map(item => <li key={item}><GrbEmphasis text={item} /></li>)}</ul> : null
+          })}
         </div>}
 
         {section.matrix && <div className="grb-matrix" role="table" aria-label={section.title[language]}>
