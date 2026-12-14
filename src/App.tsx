@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight,
   Circle, Clock3, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
@@ -8,6 +8,7 @@ import {
 import { dssLinks, modules, ui, type Language, type Mode, type Section } from './content'
 import { scenarios, type Scenario } from './scenarios'
 import { glossary } from './glossary'
+import type { TotBlock } from './totCourseContent'
 
 const progressKey = 'lrip-dss-progress-v1'
 const languageKey = 'lrip-dss-language'
@@ -35,6 +36,34 @@ function EditorialEmphasis({ text }: { text: string }) {
     const isTerm = editorialTerms.some(term => term.toLocaleLowerCase() === part.toLocaleLowerCase())
     return isTerm ? <strong className="term-emphasis" key={`${part}-${index}`}>{part}</strong> : part
   })}</>
+}
+
+function SourceBlocks({ blocks, language }: { blocks: TotBlock[]; language: Language }) {
+  const output: ReactNode[] = []
+
+  for (let index = 0; index < blocks.length; index++) {
+    const block = blocks[index]
+    if (block.type === 'bullet') {
+      const bullets = [block]
+      while (blocks[index + 1]?.type === 'bullet') bullets.push(blocks[++index] as Extract<TotBlock, { type: 'bullet' }>)
+      output.push(<ul className="undp-bullet-list source-bullets" key={`bullets-${index}`}>{bullets.map((item, itemIndex) => <li key={`${item.text[language]}-${itemIndex}`}><EditorialEmphasis text={item.text[language]} /></li>)}</ul>)
+      continue
+    }
+    if (block.type === 'table') {
+      const [header = [], ...rows] = block.rows[language]
+      output.push(<div className="source-table-wrap" key={`table-${index}`}><table className="source-table"><thead><tr>{header.map((cell, cellIndex) => <th key={`${cell}-${cellIndex}`} scope="col">{cell}</th>)}</tr></thead><tbody>{rows.map((row, rowIndex) => <tr key={`row-${rowIndex}`}>{row.map((cell, cellIndex) => <td key={`${cell}-${cellIndex}`}>{cell}</td>)}</tr>)}</tbody></table></div>)
+      continue
+    }
+    if (block.type === 'image') {
+      output.push(<figure className="source-manual-figure" key={block.file}><img src={`${import.meta.env.BASE_URL}${block.file}`} alt={language === 'en' ? 'Figure from the LRIP-DSS training manual' : 'شكل من دليل تدريب LRIP-DSS'} loading="lazy" /></figure>)
+      continue
+    }
+    const text = block.text[language]
+    const isCaption = /^(Figure|الشكل)/u.test(text)
+    const isLabel = text.length <= 52 && !/[.!؟?؛]$/u.test(text)
+    output.push(<p className={isCaption ? 'source-caption' : isLabel ? 'source-label' : 'lead source-paragraph'} key={`${text}-${index}`}><EditorialEmphasis text={text} /></p>)
+  }
+  return <div className="source-content">{output}</div>
 }
 
 function getInitialProgress(): string[] {
@@ -427,12 +456,14 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       <div className="lesson-body">
         <span className="eyebrow">{section.eyebrow[language]}</span>
         <h1>{section.title[language]}</h1>
-        {!section.matrix && <div className="lesson-copy editorial-copy">
-          {section.body[language].map((paragraph, index) => {
-            if (index === 0) return <p className="lead lead-intro" key={paragraph}><EditorialEmphasis text={paragraph} /></p>
-            return index === 1 ? <ul className="undp-bullet-list" key="undp-bullets">{section.body[language].slice(1).map(item => <li key={item}><EditorialEmphasis text={item} /></li>)}</ul> : null
-          })}
-        </div>}
+        {!section.matrix && (section.blocks
+          ? <SourceBlocks blocks={section.blocks} language={language} />
+          : <div className="lesson-copy editorial-copy">
+              {section.body[language].map((paragraph, index) => {
+                if (index === 0) return <p className="lead lead-intro" key={paragraph}><EditorialEmphasis text={paragraph} /></p>
+                return index === 1 ? <ul className="undp-bullet-list" key="undp-bullets">{section.body[language].slice(1).map(item => <li key={item}><EditorialEmphasis text={item} /></li>)}</ul> : null
+              })}
+            </div>)}
 
         {section.matrix && <div className="grb-matrix" role="table" aria-label={section.title[language]}>
           <div className="grb-matrix-head" role="row">{section.matrix.columns[language].map(column => <strong role="columnheader" key={column}>{column}</strong>)}</div>

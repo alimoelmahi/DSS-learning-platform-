@@ -20,20 +20,14 @@ The UNDP logo asset in `public/undp-logo.svg` is the official UNDP mark obtained
 - License: CC BY-SA 4.0
 - Source: https://commons.wikimedia.org/wiki/File:Kathmiyah_Mosque_and_Taka_Mountains_in_Kassala,_Sudan.jpg
 
-## Slide-Derived Learning Visuals
+## Course-Derived Learning Visuals
+
+The LRIP-DSS track reproduces the text, tables, exercises and 36 embedded figures from `ToT_Course_Module_09122026.docx` and its Arabic source. The embedded figures are stored in `public/tot-course-media/` and remain adjacent to their original source captions in the lesson sequence. The source DOCX files are private project documents and are not republished.
 
 The EQUANOMICS/GRB track preserves the Arabic content and 51-item sequence from `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`, paired with English translation. It is rendered entirely with the platform's native learning components; original PowerPoint slide artwork is not published in the site bundle.
 
-The following figures were extracted from the supplied `UNDP-UNOSAT_LRIP-DSS.pptx` for teaching use within the LRIP-DSS training platform:
-
-- `public/slide-abd-territory.png` — slide 3 concept visual
-- `public/slide-abd-integration.png` — slide 6 Area-Based Development visual
-- `public/slide-gis-demand-gap.png` — slide 10 demand, catchment and gap visual
-- `public/slide-dss-priority.png` — slide 13 DSS priority visual
-- `public/slide-kassala-localities.png` — slide 16 Kassala locality visual
-
-The deck is a project source document and is not committed to the public repository. Confirm redistribution rights with the project owner before wider reuse beyond this training product.
+Confirm redistribution rights with the project owner before wider reuse beyond this training product.
 
 ## Attribution Requirements
 
-Visible attribution is shown on the two Wikimedia photographs. Slide-derived visuals have source captions in both English and Arabic. Do not remove those captions when updating the onboarding module.
+Visible attribution is shown on the two Wikimedia photographs. ToT manual figures retain the bilingual source captions generated from the English and Arabic manuals. Do not remove or detach those captions from their figures.

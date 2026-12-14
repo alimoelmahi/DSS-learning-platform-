@@ -226,6 +226,20 @@ footer .text-button { color: white; }
 .undp-bullet-list li::before { content: ''; position: absolute; inset-inline-start: 8px; top: 26px; width: 8px; height: 8px; background: var(--blue); }
 .undp-bullet-list li:nth-child(3n + 2)::before { background: var(--gold); }
 .undp-bullet-list li:nth-child(3n)::before { background: var(--red); }
+.source-content { border-top: 1px solid #d7dfe2; }
+.source-content > :first-child.source-paragraph { margin-top: 0; padding: 24px 26px; border-inline-start: 5px solid var(--gold); background: #f4f7f7; color: #183b4b; font-size: 19px; }
+.source-paragraph { margin: 0; padding: 12px 0; color: #354b56; font-size: 16px; line-height: 1.9; }
+.source-label { margin: 28px 0 8px; padding-inline-start: 13px; border-inline-start: 4px solid var(--red); color: #0e2b3a; font-size: 18px; font-weight: 800; line-height: 1.45; }
+.source-bullets { margin: 4px 0 14px; }
+.source-table-wrap { width: 100%; margin: 22px 0 28px; overflow-x: auto; border: 1px solid #cad6da; box-shadow: 0 8px 22px rgba(20,51,65,.06); }
+.source-table { width: 100%; min-width: 520px; border-collapse: collapse; background: white; }
+.source-table th { padding: 14px 16px; border-inline-end: 1px solid rgba(255,255,255,.2); background: #0e2b3a; color: white; font-size: 12px; line-height: 1.5; text-align: start; }
+.source-table td { padding: 13px 16px; border-top: 1px solid #dce4e6; border-inline-end: 1px solid #dce4e6; color: #3f535d; font-size: 13px; line-height: 1.65; vertical-align: top; }
+.source-table tr:nth-child(even) td { background: #f5f8f8; }
+.source-table td:last-child, .source-table th:last-child { border-inline-end: 0; }
+.source-manual-figure { margin: 26px 0 12px; padding: 10px; border: 1px solid #cdd9dd; background: #f1f5f6; }
+.source-manual-figure img { display: block; width: 100%; max-height: 560px; object-fit: contain; background: white; }
+.source-caption { margin: 0 0 24px; padding-inline-start: 12px; border-inline-start: 3px solid var(--gold); color: var(--muted); font-size: 11px; font-weight: 650; line-height: 1.6; }
 .course-row ul, .context-panel ul, .scenario-evidence ul { list-style: none; }
 .course-row li, .context-panel li, .scenario-evidence li { position: relative; }
 .course-row li svg, .context-panel li svg, .scenario-evidence li svg { flex: 0 0 auto; }

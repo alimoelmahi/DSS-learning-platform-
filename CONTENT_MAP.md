@@ -20,99 +20,41 @@
 
 ## Learning journey
 
-### PRE. Course foundations: ABD, GIS and DSS
+The LRIP-DSS track is reproduced from `ToT_Course_Module_09122026.docx` and `ToT_Course_Module_09122026_AR.docx`. The platform preserves the full source sequence and wording in 49 visible lessons: 54 extracted bilingual source headings, excluding five heading-only nodes, with paragraphs, lists, tables, 36 embedded figures, exercises and key takeaways retained in order. Formatting does not replace or condense the material.
 
-**Purpose:** Give beginners a verified conceptual route into the Kassala course before they enter specialist applications.
+### PRE. Course Foundations
 
-**Verified source:** `UNDP-UNOSAT_LRIP-DSS.pptx`, cross-checked with the Arabic and English training manuals.
+**Source sections:** Background Information, Course Goal, and How to Use the Booklet.
 
-**Learning outcomes:**
-- Explain Area-Based Development in plain language and its area, integration, participation and adaptation principles.
-- Explain GIS as location-linked layers of information.
-- Distinguish demand, reachable supply and service gaps.
-- Explain that a DSS structures and ranks options but does not replace judgement, consultation or verification.
-- Follow the LRIP-DSS sequence: screen, target, assess overlap and prioritize.
+**DSS context:** The exact source frames the LRIP-DSS/GR-DSS initiative, Eastern Sudan context, participant skills, practical tools and post-training use of the manual.
 
-**Practice:** Turn a broad request for “better services” into a scoped location question, the evidence layers needed, the relevant tool sequence and one limitation to verify.
+### 0. Introduction: The Kassala Pilot Platform
 
-### 0. Platform orientation
-
-**Purpose:** Introduce the Kassala pilot and establish the analytical sequence across all four applications.
-
-**Verified outputs:**
-- Explain the role of the Story Map and four applications.
-- Recognize that Community Baseline and Spatial Area Targeting require credentials.
-- Describe the planning sequence: context, communities, service gaps, risk, prioritization.
-- Apply the landing-page data limitations whenever presenting results.
-
-**Practice:** Open the landing page, identify the three headline figures, open the Story Map, identify credentialed applications, and name the three platform pillars.
+**Source sections:** Overview, Layout of the Landing Page, The Four Applications & the Story Map, How the Applications Work Together, Reading the Data Responsibly, Landing Page: YOUR TURN, and Key Takeaways.
 
 **DSS link:** https://unosat-rm.cern.ch/apps/SDN/Kassala/
 
-### 1. Community Baseline Information System
+### 1. Working with Community Baseline Information System
 
-**Purpose:** Build a trusted community-level understanding before targeting interventions.
-
-**Learning outcomes:**
-- Sign in and recognize the top bar, control panel, and map canvas.
-- Switch layers and read population/vulnerability symbols.
-- Search for a community, open its profile, and use sector tabs.
-- Export CSV data and print a full profile.
-
-**Verified workflow:** login -> search/select community -> combine relevant layers -> inspect profile tabs -> export/print evidence.
-
-**Practice:** Find a higher-population community with the specified vulnerable-population range, record total population and female population share, inspect health and education, identify one service gap, and export the profile.
+**Source sections:** Introduction, Getting Started: Sign In, Understanding the Interface, Working with Map Layers, Searching for a Community, Viewing a Community Profile, Exporting and Printing a Community Profile, YOUR TURN: Practice Exercise, and Key Takeaways.
 
 **DSS link:** https://unosat-rm.cern.ch/apps/SDN/Community-Profile
 
 ### 2. Spatial Area Targeting Tool
 
-**Purpose:** Compare demand with accessible supply to locate underserved communities.
-
-**Learning outcomes:**
-- Recognize sector-organized demand and accessibility layers.
-- Overlay the two layer types to identify unmet need.
-- Apply an appropriate travel-time threshold.
-- Inspect demand-point evidence.
-- Compare demand and supply with the Service Gap Hotspot tab.
-
-**Verified workflow:** choose sector -> enable demand layer -> enable accessibility layer -> identify demand outside catchment -> inspect point -> document evidence.
-
-**Practice:** In Water and Sanitation, overlay population without adequate water and access to functioning water sources, identify two or three communities outside the selected catchment, and justify a priority.
+**Source sections:** Introduction, Getting Started: Logging In, Understanding the Interface, Health Sector, Education Sector, Water and Sanitation: YOUR TURN, Service Gap Hotspot Tab, and Key Takeaways.
 
 **DSS link:** https://unosat-rm.cern.ch/apps/SDN/GIS-Planning
 
-### 3. Hazard and Risk Tool
+### 3. Working with Hazard and Risk Tool
 
-**Purpose:** Locate overlap between hazards and vulnerable people or systems.
-
-**Learning outcomes:**
-- Distinguish hazard, vulnerability, and risk.
-- Select hazard and vulnerability indicators.
-- Read the bivariate hexagon map and its legend.
-- Compare multiple combinations.
-- Treat the result as relative and indicative, then verify it.
-
-**Verified workflow:** choose hazard -> choose vulnerability -> locate darkest combined class -> compare alternatives -> verify with community and service evidence.
-
-**Practice:** Combine 100-year flood hazard with Hunger, compare with Economic deprivation and Health vulnerability, and identify areas that remain dark across combinations.
+**Source sections:** Introduction, Getting Started, Understanding the Interface, Hazard, Vulnerability and Risk, Choosing a Hazard, Choosing a Vulnerability Indicator, Reading the Bivariate Map, two worked examples, YOUR TURN, responsible use and Key Takeaways.
 
 **DSS link:** https://unosat-rm.cern.ch/apps/SDN/Hazard-Risk/
 
-### 4. MCDA Tool
+### 4. Working with Multiple Criteria Decision Analysis Tool
 
-**Purpose:** Make prioritization judgements transparent by combining weighted criteria.
-
-**Learning outcomes:**
-- Explain criteria, classes, scores, weights, and weighted overlay.
-- Select layers and assign weights totaling 100.
-- Check classification direction and run a model.
-- Summarize result classes and test weight sensitivity.
-- Keep a reproducible record and confirm results beyond the tool.
-
-**Verified workflow:** select 3-5 criteria -> assign weights totaling 100 -> set class direction -> run model -> chart result -> change a weight and compare -> document decisions.
-
-**Practice:** Model suitable zones for a new primary school, assign weights, run and chart the model, change one weight by ten points, and identify robust zones.
+**Source sections:** Introduction, Getting Started, How Multiple Criteria Analysis Works, The Four Steps of a Model, Worked Example, Testing Alternatives, From Suitable Zones to Decisions, YOUR TURN, Common Issues and Key Takeaways.
 
 **DSS link:** https://unosat-rm.cern.ch/apps/SDN/MCDA/
 

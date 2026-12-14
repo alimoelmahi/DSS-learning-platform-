@@ -7,9 +7,9 @@ A static React and TypeScript Training of Trainers platform for the UNDP–UNITA
 ## Platform Features
 
 - Bilingual English and Arabic interface with persisted language choice and full RTL support.
-- Onboarding module covering Area-Based Development, GIS, DSS, LRIP-DSS and the Kassala planning workflow.
+- Complete bilingual LRIP-DSS course content from `ToT_Course_Module_09122026.docx` and its Arabic source, including all paragraphs, lists, tables, figures, exercises and takeaways in original order.
 - Two workshop tracks: LRIP-DSS spatial planning and EQUANOMICS/Gender-Responsive Budgeting.
-- Four source-grounded LRIP-DSS practical modules: Community Baseline, Spatial Area Targeting, Hazard and Risk, and MCDA.
+- Four complete source-derived practical modules: Community Baseline, Spatial Area Targeting, Hazard and Risk, and MCDA.
 - Faithful 51-section EQUANOMICS/GRB track preserving the original Arabic content and sequence, rebuilt in the platform's native visual system with English translation.
 - Interactive Sudan-focused missions with scoring, immediate feedback and locally saved progress.
 - Searchable technical glossary with 36 bilingual terms, Kassala examples and learning links.
@@ -30,7 +30,7 @@ The course structure is derived from:
 - The live Kassala pilot at https://unosat-rm.cern.ch/apps/SDN/Kassala/
 - The UNDP Design System at https://design.undp.org/
 
-The original workshop files are intentionally kept outside the public repository. Extracted, selected learning visuals are stored in `public/`. Before publication or delivery, confirm live tool labels, layer definitions, configured thresholds, source periods and legends against the DSS.
+The original workshop files are intentionally kept outside the public repository. Their complete LRIP-DSS bilingual course content is generated into the application, with 36 embedded manual figures stored in `public/tot-course-media/`; the original DOCX files are not republished. Before publication or delivery, confirm live tool labels, layer definitions, configured thresholds, source periods and legends against the DSS.
 
 The project never converts missing evidence into zero, invented values or fictional DSS observations. Mission briefings explicitly require participants to retrieve names and figures from the live application.
 

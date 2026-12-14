@@ -62,18 +62,25 @@ describe('training content integrity', () => {
     })
   })
 
-  it('includes verified bilingual onboarding foundations', () => {
-    const foundations = modules.find(module => module.id === 'foundations')
-    expect(foundations).toBeDefined()
-    expect(foundations?.title.en).toContain('ABD, GIS and DSS')
-    expect(foundations?.title.ar).toContain('نظم المعلومات الجغرافية')
-    expect(foundations?.sections).toHaveLength(6)
-    const onboardingText = JSON.stringify(foundations)
-    for (const concept of ['Area-Based Development', 'Geographic Information System', 'Decision Support System']) {
-      expect(onboardingText).toContain(concept)
+  it('preserves the complete bilingual LRIP-DSS ToT course material', () => {
+    const lripModules = modules.filter(module => module.id !== 'grb')
+    expect(lripModules.map(module => module.sections.length)).toEqual([3, 7, 9, 8, 12, 10])
+    expect(lripModules.flatMap(module => module.sections)).toHaveLength(49)
+    for (const section of lripModules.flatMap(module => module.sections)) {
+      expect(section.blocks).toBeDefined()
+      expect(section.blocks!.length).toBeGreaterThan(0)
+      expect(section.body.en.length).toBeGreaterThan(0)
+      expect(section.body.ar.length).toBeGreaterThan(0)
     }
-    expect(onboardingText).toContain('التنمية القائمة على المناطق')
-    expect(onboardingText).toContain('نظام دعم القرار')
+    const sourceText = JSON.stringify(lripModules)
+    for (const phrase of [
+      'This training is part of the Localized Risk-Informed Planning and Decision Support System',
+      'Learning Objectives',
+      'Exporting and Printing a Community Profile',
+      'Service Gap Hotspot Tab',
+      'Worked Example 1: Flood Hazard and Total Population',
+      'Worked Example: Siting a New Primary Health Care Facility',
+    ]) expect(sourceText).toContain(phrase)
   })
 
   it('provides a complete bilingual technical glossary', () => {
@@ -94,15 +101,15 @@ describe('training content integrity', () => {
     }
   })
 
-  it('provides bilingual metadata for each onboarding slide visual', () => {
-    const foundationVisuals = modules.find(module => module.id === 'foundations')?.sections.filter(section => section.visual) ?? []
-    expect(foundationVisuals).toHaveLength(5)
-    for (const section of foundationVisuals) {
-      expect(section.visual?.file).toMatch(/^slide-.*\.png$/)
-      expect(section.visual?.alt.en).toBeTruthy()
-      expect(section.visual?.alt.ar).toBeTruthy()
-      expect(section.visual?.caption.en).toContain('slide')
-      expect(section.visual?.caption.ar).toContain('الشريحة')
+  it('includes the original ToT figures and tables in source order', () => {
+    const lripSections = modules.filter(module => module.id !== 'grb').flatMap(module => module.sections)
+    const images = lripSections.flatMap(section => section.blocks?.filter(block => block.type === 'image') ?? [])
+    const tables = lripSections.flatMap(section => section.blocks?.filter(block => block.type === 'table') ?? [])
+    expect(images).toHaveLength(36)
+    expect(tables.length).toBeGreaterThanOrEqual(8)
+    for (const image of images) {
+      expect(image.type).toBe('image')
+      if (image.type === 'image') expect(image.file).toMatch(/^tot-course-media\/image\d+\.(png|jpg|jpeg)$/)
     }
   })
 
