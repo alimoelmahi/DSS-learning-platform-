@@ -19,6 +19,46 @@ const presenterPassword = 'nogud-demo'
 
 type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter'
 type Position = { moduleId: string; sectionId: string }
+type TimetableSlot = {
+  id: string
+  day: number
+  date: Record<Language, string>
+  time: string
+  session: number
+  title: Record<Language, string>
+  ranges: Array<{ moduleId: string; start: number; end: number }>
+  breakAfter?: boolean
+}
+
+const timetableSlots: TimetableSlot[] = [
+  { id: 'd1-s1', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Opening, programme introduction and platform orientation', ar: 'الافتتاح ومقدمة البرنامج والتوجيه للمنصة' }, ranges: [{ moduleId: 'foundations', start: 0, end: 3 }, { moduleId: 'platform', start: 0, end: 7 }] },
+  { id: 'd1-s2', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '10:10–10:45', session: 2, title: { en: 'Introduction to Gender-Responsive Budgeting', ar: 'مقدمة إلى الموازنة المراعية للنوع الاجتماعي' }, ranges: [{ moduleId: 'grb', start: 29, end: 37 }], breakAfter: true },
+  { id: 'd1-s3', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '11:00–12:00', session: 3, title: { en: 'Module 1 · Community Baseline Information System', ar: 'الوحدة 1 · نظام معلومات خط الأساس المجتمعي' }, ranges: [{ moduleId: 'community', start: 0, end: 5 }] },
+  { id: 'd1-s4', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '12:00–13:00', session: 4, title: { en: 'Module 1 · Guided practice', ar: 'الوحدة 1 · التطبيق الموجه' }, ranges: [{ moduleId: 'community', start: 5, end: 9 }] },
+  { id: 'd2-s1', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Module 2 · Introduction to Spatial Area Targeting', ar: 'الوحدة 2 · مقدمة إلى الاستهداف المكاني' }, ranges: [{ moduleId: 'targeting', start: 0, end: 4 }] },
+  { id: 'd2-s2', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '10:10–10:45', session: 2, title: { en: 'Module 2 · Spatial Area Targeting practice', ar: 'الوحدة 2 · التطبيق في أداة الاستهداف المكاني' }, ranges: [{ moduleId: 'targeting', start: 4, end: 8 }], breakAfter: true },
+  { id: 'd2-s3', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '11:00–12:00', session: 3, title: { en: 'Module 3 · Risk / Service-Gap Hotspot', ar: 'الوحدة 3 · بؤر المخاطر وفجوات الخدمات' }, ranges: [{ moduleId: 'risk', start: 0, end: 6 }] },
+  { id: 'd2-s4', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '12:00–13:00', session: 4, title: { en: 'Module 3 · Risk interpretation and practice', ar: 'الوحدة 3 · تفسير المخاطر والتطبيق' }, ranges: [{ moduleId: 'risk', start: 6, end: 12 }] },
+  { id: 'd3-s1', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Module 4 · Multiple Criteria Decision Analysis', ar: 'الوحدة 4 · تحليل القرار متعدد المعايير' }, ranges: [{ moduleId: 'mcda', start: 0, end: 4 }] },
+  { id: 'd3-s2', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '10:10–10:45', session: 2, title: { en: 'Module 4 · MCDA model practice', ar: 'الوحدة 4 · تطبيق نموذج MCDA' }, ranges: [{ moduleId: 'mcda', start: 4, end: 8 }], breakAfter: true },
+  { id: 'd3-s3', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '11:00–12:00', session: 3, title: { en: 'Group exercise · DSS area targeting', ar: 'تمرين جماعي · الاستهداف المكاني بنظام دعم القرار' }, ranges: [{ moduleId: 'mcda', start: 8, end: 9 }] },
+  { id: 'd3-s4', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '12:00–13:00', session: 4, title: { en: 'Group presentations · decision rationale', ar: 'العروض الجماعية · مبررات القرار' }, ranges: [{ moduleId: 'mcda', start: 9, end: 10 }] },
+]
+
+const presenterSchedule = timetableSlots.flatMap(slot => slot.ranges.flatMap(range => {
+  const module = modules.find(item => item.id === range.moduleId)
+  if (!module) return []
+  return module.sections.slice(range.start, range.end).map((section, index) => ({ module, section, slot, index, slotLength: range.end - range.start }))
+}))
+
+function getScheduleContext(sectionId: string) {
+  const entries = presenterSchedule.filter(entry => entry.slot.ranges.some(range => range.moduleId === entry.module.id))
+  const slotIndex = entries.findIndex(entry => entry.section.id === sectionId)
+  if (slotIndex < 0) return undefined
+  const entry = entries[slotIndex]
+  const slotEntries = presenterSchedule.filter(item => item.slot.id === entry.slot.id)
+  return { entry, index: slotEntries.findIndex(item => item.section.id === sectionId), count: slotEntries.length }
+}
 
 const editorialTerms = [
   'Area-Based Development', 'Geographic Information System', 'Decision Support System', 'spatial targeting',
@@ -126,7 +166,8 @@ function App() {
   const activeModule = modules.find(module => module.id === position.moduleId) ?? modules[0]
   const activeSection = activeModule.sections.find(section => section.id === position.sectionId) ?? activeModule.sections[0]
   const slides = useMemo(() => modules.flatMap(module => module.sections.map(section => ({ module, section }))), [])
-  const slideIndex = slides.findIndex(slide => slide.section.id === activeSection.id)
+  const activeDeck = mode === 'trainer' && presenterSchedule.some(slide => slide.section.id === activeSection.id) ? presenterSchedule : slides
+  const slideIndex = activeDeck.findIndex(slide => slide.section.id === activeSection.id)
   const totalSections = modules.reduce((sum, module) => sum + module.sections.length, 0)
   const progress = Math.round((completed.length / totalSections) * 100)
 
@@ -202,8 +243,8 @@ function App() {
   }
 
   const moveSlide = (amount: number) => {
-    const next = Math.max(0, Math.min(slides.length - 1, slideIndex + amount))
-    const target = slides[next]
+    const next = Math.max(0, Math.min(activeDeck.length - 1, slideIndex + amount))
+    const target = activeDeck[next]
     setPosition({ moduleId: target.module.id, sectionId: target.section.id })
   }
 
@@ -242,6 +283,10 @@ function App() {
   }
 
   const nextSection = () => {
+    if (mode === 'trainer') {
+      moveSlide(1)
+      return
+    }
     const currentIndex = activeModule.sections.findIndex(section => section.id === activeSection.id)
     if (currentIndex < activeModule.sections.length - 1) {
       setPosition({ moduleId: activeModule.id, sectionId: activeModule.sections[currentIndex + 1].id })
@@ -253,6 +298,10 @@ function App() {
   }
 
   const previousSection = () => {
+    if (mode === 'trainer') {
+      moveSlide(-1)
+      return
+    }
     const currentIndex = activeModule.sections.findIndex(section => section.id === activeSection.id)
     if (currentIndex > 0) setPosition({ moduleId: activeModule.id, sectionId: activeModule.sections[currentIndex - 1].id })
     else moveSlide(-1)
@@ -297,7 +346,7 @@ function App() {
         {view === 'presenter' && presenterAuthenticated && <PresenterHub language={language} openModule={openModule} setTrainerMode={() => { setMode('trainer'); setView('module'); setTrainerNotes(true) }} signOut={signOutPresenter} />}
         {view === 'module' && <ModuleView
           language={language} module={activeModule} section={activeSection} mode={mode} completed={completed}
-          progress={progress} slideIndex={slideIndex} slideTotal={slides.length} trainerNotes={trainerNotes}
+          progress={progress} slideIndex={slideIndex} slideTotal={activeDeck.length} trainerNotes={trainerNotes}
           quizChoice={quizChoice} setQuizChoice={setQuizChoice} setTrainerNotes={setTrainerNotes}
           setView={setView} setMode={selectMode} setWorkspace={setWorkspace} markComplete={markComplete}
           nextSection={nextSection} previousSection={previousSection} openModule={openModule} setFullscreen={setFullscreen}
@@ -467,6 +516,9 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
   const sectionIndex = module.sections.findIndex(item => item.id === section.id)
   const isComplete = completed.includes(section.id)
   const isTrainer = mode === 'trainer'
+  const scheduleContext = isTrainer ? getScheduleContext(section.id) : undefined
+  const atSessionEnd = Boolean(scheduleContext && scheduleContext.index === scheduleContext.count - 1)
+  const breakFollows = Boolean(atSessionEnd && scheduleContext?.entry.slot.breakAfter)
 
   return <div className={isTrainer ? 'learning-layout trainer-layout' : 'learning-layout'}>
     {!fullscreen && <aside className="module-sidebar">
@@ -493,6 +545,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
           else void document.exitFullscreen?.()
         }} title={fullscreen ? t.exit : t.present}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>}</div>
       </div>
+      {scheduleContext && <PresenterScheduleBar context={scheduleContext} language={language} />}
       <div className="lesson-body">
         <span className="eyebrow">{section.eyebrow[language]}</span>
         <h1>{section.title[language]}</h1>
@@ -532,7 +585,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       <div className="lesson-footer">
         <button className="button ghost" onClick={previousSection} disabled={slideIndex === 0}><ChevronLeft size={17} />{t.previous}</button>
         {!isTrainer && <button className={isComplete ? 'button complete' : 'button secondary'} onClick={markComplete}><Check size={17} />{isComplete ? t.completedSection : t.markComplete}</button>}
-        <button className="button primary" onClick={nextSection}>{t.next}<ChevronRight size={17} /></button>
+        <button className="button primary" onClick={nextSection}>{breakFollows ? (language === 'ar' ? 'ابدأ الاستراحة · 15 دقيقة' : 'Start break · 15 min') : atSessionEnd ? (language === 'ar' ? 'التالي: الجلسة التالية' : 'Next scheduled session') : t.next}<ChevronRight size={17} /></button>
       </div>
       {isTrainer && <div className="shortcut-hint">{t.trainerShortcut}</div>}
     </article>
@@ -544,6 +597,23 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
       <div className="context-copy caveat"><strong>{t.sourceCaveat}</strong></div>
       <button className="glossary-shortcut" onClick={() => setView('glossary')}><BookOpen size={16} />{language === 'ar' ? 'فتح المصطلحات الفنية' : 'Open technical glossary'}</button>
     </aside>}
+  </div>
+}
+
+function PresenterScheduleBar({ context, language }: { context: NonNullable<ReturnType<typeof getScheduleContext>>; language: Language }) {
+  const { entry, index, count } = context
+  const atSessionEnd = index === count - 1
+  return <div className={`presenter-schedule-bar${atSessionEnd ? ' session-ending' : ''}`}>
+    <div className="schedule-current">
+      <span>{language === 'ar' ? `اليوم ${entry.slot.day}` : `Day ${entry.slot.day}`} · {entry.slot.date[language]}</span>
+      <strong>{language === 'ar' ? `الجلسة ${entry.slot.session}` : `Session ${entry.slot.session}`} · {entry.slot.time}</strong>
+      <b>{entry.slot.title[language]}</b>
+    </div>
+    <div className="schedule-position"><span>{index + 1}/{count}</span><div><i style={{ width: `${((index + 1) / count) * 100}%` }} /></div></div>
+    {atSessionEnd && <div className={entry.slot.breakAfter ? 'schedule-stop break-stop' : 'schedule-stop'}>
+      <strong>{language === 'ar' ? 'أوقف العرض هنا' : 'Stop presenting here'}</strong>
+      <span>{entry.slot.breakAfter ? (language === 'ar' ? 'استراحة 10:45–11:00 · 15 دقيقة' : 'Break 10:45–11:00 · 15 minutes') : (language === 'ar' ? 'انتهى وقت هذه الجلسة وانتقل إلى الجلسة التالية' : 'This session time has ended; move to the next session')}</span>
+    </div>}
   </div>
 }
 
@@ -644,7 +714,7 @@ function PresenterLogin({ language, onClose, onAuthenticated }: { language: Lang
 function PresenterHub({ language, openModule, setTrainerMode, signOut }: {
   language: Language; openModule: (id: string, sectionId?: string) => void; setTrainerMode: () => void; signOut: () => void
 }) {
-  const slideCount = modules.reduce((sum, module) => sum + module.sections.length, 0)
+  const slideCount = presenterSchedule.length
   const launch = (moduleId: string, sectionId?: string) => {
     openModule(moduleId, sectionId)
     setTrainerMode()
@@ -669,7 +739,20 @@ function PresenterHub({ language, openModule, setTrainerMode, signOut }: {
     </div>
 
     <div className="presenter-content">
-      <div className="presenter-section-heading"><span className="eyebrow">{language === 'ar' ? 'تسلسل العرض' : 'Presentation sequence'}</span><h2>{language === 'ar' ? 'اختر نقطة البداية' : 'Choose a starting point'}</h2><p>{language === 'ar' ? 'المحتوى التالي مأخوذ من مواد الدورة ومن صفحة منصة دعم القرار العامة. راجع الطبقات والتسميات الحية قبل تقديم الأرقام للمشاركين.' : 'The deck combines the course materials with the public Kassala Decision Support System overview. Confirm live layer labels and dates before presenting figures to participants.'}</p></div>
+      <div className="presenter-section-heading"><span className="eyebrow">{language === 'ar' ? 'تسلسل العرض' : 'Presentation sequence'}</span><h2>{language === 'ar' ? 'اتبع جدول الورشة' : 'Follow the workshop timetable'}</h2><p>{language === 'ar' ? 'يعرض كل زر بداية جلسة محددة في المذكرة المفاهيمية. أثناء العرض، يظهر الوقت الحالي، نهاية الجلسة، وموعد الاستراحة تلقائياً.' : 'Each control starts a CN session at its exact agenda position. During presentation, the current time slot, session end and break cue appear automatically.'}</p></div>
+      <div className="presenter-agenda">
+        {[1, 2, 3].map(day => <section className="presenter-agenda-day" key={day}>
+          <div className="presenter-day-heading"><strong>{language === 'ar' ? `اليوم ${day === 1 ? 'الأول' : day === 2 ? 'الثاني' : 'الثالث'}` : `Day ${day}`}</strong><span>{timetableSlots.find(slot => slot.day === day)?.date[language]}</span></div>
+          {timetableSlots.filter(slot => slot.day === day).map(slot => {
+            const firstSlide = presenterSchedule.find(item => item.slot.id === slot.id)
+            return <div className="presenter-agenda-entry" key={slot.id}>
+              <button onClick={() => firstSlide && launch(firstSlide.module.id, firstSlide.section.id)}><Clock3 size={17} /><span>{slot.time}</span><strong>{language === 'ar' ? `الجلسة ${slot.session}` : `Session ${slot.session}`}</strong><b>{slot.title[language]}</b><ArrowRight size={16} /></button>
+              {slot.breakAfter && <div className="presenter-break"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:45–11:00 · 15 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
+            </div>
+          })}
+        </section>)}
+      </div>
+      <div className="presenter-library-heading"><h2>{language === 'ar' ? 'مكتبة المحتوى' : 'Content library'}</h2><p>{language === 'ar' ? 'استخدم الوحدات لفتح أي محتوى خارج التسلسل المباشر. مادة EQUANOMICS الكاملة متاحة كمرجع إضافي بعد جلسة مقدمة الموازنة المراعية للنوع الاجتماعي.' : 'Use the modules to open any content outside the live sequence. The full EQUANOMICS deck remains available as supplemental reference after the scheduled GRB introduction.'}</p></div>
       <div className="presenter-module-list">
         {modules.map(module => <article className="presenter-module" key={module.id}>
           <div className="presenter-module-number">{module.number}</div>
