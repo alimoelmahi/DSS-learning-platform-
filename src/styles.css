@@ -207,9 +207,6 @@ footer .text-button { color: white; }
 .lead { font-size: 17px; line-height: 1.82; color: #475861; margin: 0 0 19px; }
 .lesson-visual { margin: 32px 0 36px; padding: 16px; background: #f1f4f4; border: 1px solid var(--line); }
 .lesson-visual img { display: block; width: 100%; max-height: 430px; object-fit: contain; background: #fff; }
-.lesson-visual.original-slide { padding: 0; border: 0; background: transparent; }
-.lesson-visual.original-slide img { max-height: none; border: 1px solid #c9d1d4; box-shadow: 0 12px 32px rgba(20,33,43,.12); }
-.lesson-visual.original-slide figcaption { padding-inline: 2px; }
 .lesson-visual figcaption { margin-top: 12px; color: var(--muted); font-size: 10px; line-height: 1.55; text-align: start; }
 .point-grid { display: grid; grid-template-columns: 1fr 1fr; margin: 37px 0 32px; border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
 .point-grid > div { padding: 19px; border-inline-end: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 34px 1fr; gap: 10px; }

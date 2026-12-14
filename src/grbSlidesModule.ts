@@ -1,4 +1,5 @@
-import type { CourseModule, Language, Section } from './content'
+import type { CourseModule, Section } from './content'
+import { grbArabicSlides } from './grbArabicSlides'
 
 type SlideText = {
   slide: number
@@ -72,23 +73,29 @@ const partForSlide = (slide: number) => {
 
 const sections: Section[] = slideTexts.map(({ slide, arTitle, enTitle, enBody }) => {
   const part = partForSlide(slide)
+  const sourceParagraphs = grbArabicSlides[String(slide)] ?? []
+  const arBody = slide === 1
+    ? [sourceParagraphs[0]?.replace(arTitle, '').trim()].filter(Boolean)
+    : sourceParagraphs.slice(1)
   return {
     id: `grb-slide-${slide}`,
     eyebrow: part,
     title: { en: enTitle, ar: arTitle },
-    body: { en: enBody, ar: [] },
-    visual: {
-      file: `grb-slides/slide-${String(slide).padStart(2, '0')}.png`,
-      alt: {
-        en: `Original Arabic slide ${slide}: ${enTitle}`,
-        ar: `الشريحة العربية الأصلية ${slide}: ${arTitle}`,
+    body: { en: enBody, ar: arBody },
+    ...(slide === 13 ? {
+      points: {
+        en: ['Revenue', 'Tax revenue', 'Non-tax revenue', 'Deficit financing through debt and/or aid and grants', 'Current expenditure', 'Capital and development expenditure'],
+        ar: ['ايرادات', 'ايرادات ضريبية', 'ايرادات غير ضريبية', 'تمويل العجز بالدين العام و/أو المساعدات والمنح', 'نفقات جارية: تشغيلية وتحويلية', 'نفقات رأسمالية وتطويرية'],
       },
-      caption: {
-        en: `Original slide ${slide} from UNDP EQUANOMICS Pitch Sudan October 2026. The English text is a faithful translation; the Arabic slide is shown unchanged.`,
-        ar: `الشريحة الأصلية ${slide} من عرض UNDP EQUANOMICS Pitch Sudan October 2026، معروضة دون تغيير.`,
+    } : {}),
+    ...(slide === 49 ? {
+      points: {
+        en: ['Risk and vulnerability assessment: use sex-disaggregated data and gender analysis.', 'Local priority setting: consultations must include women, women’s groups and marginalized groups.', 'Local planning and project design: include gender-responsive objectives, activities and indicators.', 'Intervention prioritization, budgeting and resource allocation: apply gender-responsive criteria, gender-budget tools and tagging.', 'Monitoring and review: track who benefits through sex-disaggregated indicators.'],
+        ar: ['تقييم المخاطر ونقاط الضعف: استخدام البيانات المصنفة حسب النوع الاجتماعي وتحليل النوع الاجتماعي.', 'تحديد الأولويات المحلية: ضمان شمول المشاورات للنساء والجماعات النسائية والفئات المهمشة.', 'التخطيط المحلي وتصميم المشاريع: إدراج أهداف وأنشطة ومؤشرات تراعي الفوارق بين الجنسين.', 'تحديد أولويات التدخلات وإعداد الموازنة وتخصيص الموارد: تطبيق المعايير والأدوات والعلامات المراعية للنوع الاجتماعي.', 'المراقبة والمراجعة: تتبع من يستفيد باستخدام مؤشرات مصنفة حسب النوع الاجتماعي.'],
       },
-    },
-    ...(slide === 48 || slide === 49 ? { dss: 'landing' as const } : {}),
+      dss: 'landing' as const,
+    } : {}),
+    ...(slide === 48 ? { dss: 'landing' as const } : {}),
   }
 })
 
@@ -100,8 +107,8 @@ export const grbModule: CourseModule = {
   },
   shortTitle: { en: 'EQUANOMICS and GRB', ar: 'اقتصاديات المساواة والموازنة المراعية للنوع الاجتماعي' },
   description: {
-    en: 'The original 51-slide EQUANOMICS Training of Trainers presentation, preserved in its original Arabic structure and paired with faithful English translation.',
-    ar: 'العرض الأصلي المكون من 51 شريحة لتدريب المدربين في اقتصاديات المساواة، محفوظ بترتيبه ومحتواه العربي مع ترجمة إنجليزية أمينة.',
+    en: 'All 51 EQUANOMICS slides, presented in the same order and with faithful English translation, using the platform’s unified learning design.',
+    ar: 'جميع شرائح عرض اقتصاديات المساواة وعددها 51، معروضة بنفس الترتيب وبالهوية البصرية الموحدة للمنصة.',
   },
   outcomes: {
     en: ['Follow the original EQUANOMICS slide sequence.', 'Review public-policy, fiscal, budget and taxation foundations.', 'Understand the purpose and limits of Gender-Responsive Budgeting.', 'Connect GRB analysis and LRIP-DSS spatial evidence.'],
@@ -112,8 +119,8 @@ export const grbModule: CourseModule = {
     ar: 'إلمام أساسي بالبرامج والموازنات الحكومية؛ ولا تتطلب خبرة متخصصة في المالية العامة.',
   },
   source: {
-    en: 'UNDP EQUANOMICS Pitch Sudan October 2026. Original Arabic slides preserved; English text translated for this platform.',
-    ar: 'عرض UNDP EQUANOMICS Pitch Sudan October 2026. عُرضت الشرائح العربية الأصلية دون تغيير مع ترجمة إنجليزية في المنصة.',
+    en: 'UNDP EQUANOMICS Pitch Sudan October 2026. Content and sequence preserved; English translated from the Arabic source.',
+    ar: 'عرض UNDP EQUANOMICS Pitch Sudan October 2026. حُفظ المحتوى والتسلسل، وترجم النص إلى الإنجليزية من المصدر العربي.',
   },
   sections,
 }

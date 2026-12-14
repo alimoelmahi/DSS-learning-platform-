@@ -408,7 +408,7 @@ function ModuleView({ language, module, section, mode, completed, progress, slid
         <h1>{section.title[language]}</h1>
         {section.body[language].map(paragraph => <p className="lead" key={paragraph}>{paragraph}</p>)}
 
-        {section.visual && <figure className={section.visual.file.startsWith('grb-slides/') ? 'lesson-visual original-slide' : 'lesson-visual'}><img src={`${import.meta.env.BASE_URL}${section.visual.file}`} alt={section.visual.alt[language]} loading="lazy" /><figcaption>{section.visual.caption[language]}</figcaption></figure>}
+        {section.visual && <figure className="lesson-visual"><img src={`${import.meta.env.BASE_URL}${section.visual.file}`} alt={section.visual.alt[language]} loading="lazy" /><figcaption>{section.visual.caption[language]}</figcaption></figure>}
 
         {section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p>{point}</p></div>)}</div>}
 

@@ -18,7 +18,7 @@ describe('training content integrity', () => {
         expect(section.title.en).toBeTruthy()
         expect(section.title.ar).toBeTruthy()
         expect(section.body.en.length).toBeGreaterThan(0)
-        expect(section.id.startsWith('grb-slide-') ? section.visual?.file : section.body.ar.length).toBeTruthy()
+        expect(section.body.ar.length).toBeGreaterThan(0)
       }
     }
   })
@@ -52,11 +52,13 @@ describe('training content integrity', () => {
     expect(grb?.title.ar).toContain('الموازنة المراعية للنوع الاجتماعي')
     const sourceText = JSON.stringify(grb)
     expect(sourceText).toContain('UNDP EQUANOMICS Pitch Sudan October 2026')
-    expect(sourceText).toContain('Original Arabic slides preserved')
+    expect(sourceText).toContain('UNDP EQUANOMICS Pitch Sudan October 2026')
     expect(sourceText).toContain('الزراعة والصحة')
     grb?.sections.forEach((section, index) => {
       expect(section.id).toBe(`grb-slide-${index + 1}`)
-      expect(section.visual?.file).toBe(`grb-slides/slide-${String(index + 1).padStart(2, '0')}.png`)
+      expect(section.visual).toBeUndefined()
+      expect(section.body.en.length).toBeGreaterThan(0)
+      if (index !== 1) expect(section.body.ar.length).toBeGreaterThan(0)
     })
   })
 

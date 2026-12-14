@@ -10,7 +10,7 @@ A static React and TypeScript Training of Trainers platform for the UNDP–UNITA
 - Onboarding module covering Area-Based Development, GIS, DSS, LRIP-DSS and the Kassala planning workflow.
 - Two workshop tracks: LRIP-DSS spatial planning and EQUANOMICS/Gender-Responsive Budgeting.
 - Four source-grounded LRIP-DSS practical modules: Community Baseline, Spatial Area Targeting, Hazard and Risk, and MCDA.
-- Faithful 51-slide EQUANOMICS/GRB track preserving the original Arabic slide sequence, visuals and flowcharts, with English translation.
+- Faithful 51-section EQUANOMICS/GRB track preserving the original Arabic content and sequence, rebuilt in the platform's native visual system with English translation.
 - Interactive Sudan-focused missions with scoring, immediate feedback and locally saved progress.
 - Searchable technical glossary with 36 bilingual terms, Kassala examples and learning links.
 - Participant mode, trainer mode, keyboard navigation, full-screen presentation and trainer notes.
@@ -73,7 +73,7 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for setup and troubleshooting.
 src/
   App.tsx           Application shell, navigation, learning modes, glossary and missions
   content.ts        Bilingual LRIP-DSS modules, sections, quizzes and UI copy
-  grbModule.ts      Separate EQUANOMICS and Gender-Responsive Budgeting track
+  grbSlidesModule.ts 51-section EQUANOMICS and Gender-Responsive Budgeting track
   glossary.ts       Bilingual technical glossary and reference links
   scenarios.ts      Source-grounded interactive planning missions
   content.test.ts   Content, parity, route-ID and glossary integrity tests

@@ -122,11 +122,11 @@
 
 **Verified source:** `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`.
 
-**Structure:** The platform follows all 51 source slides in their original order across the deck's five parts. Arabic displays the original rendered slide unchanged. English displays the same original slide with a faithful translation of its content above it. Native PowerPoint shapes, diagrams and flowcharts are preserved in each rendered slide image.
+**Structure:** The platform follows all 51 source slides in their original order across the deck's five parts. The source Arabic wording is presented directly in the platform, paired with faithful English translation, and formatted with the site's own typography, layouts, point grids and interactive callouts rather than PowerPoint artwork.
 
 The sequence covers public-policy and development context; fiscal policy and taxation; budget fundamentals, planning and the budget cycle; gender-responsive public budgeting; preparation steps, LRIP-DSS integration and the agriculture/health group exercise.
 
-**Group exercise safeguard:** The source deck requires participants to provide the actual 2026 agriculture and health sector budgets. The platform shows slide 42 and the final slide 51 unchanged and does not include or invent budget figures. Missing tables remain an unresolved data requirement until workshop organizers provide the source documents.
+**Group exercise safeguard:** The source deck requires participants to provide the actual 2026 agriculture and health sector budgets. Slides 42 and 51 retain that requirement without inventing budget figures. Missing tables remain an unresolved data requirement until workshop organizers provide the source documents.
 
 ## Capstone group exercise
 
