@@ -49,8 +49,8 @@ const courseOverviewBlocks: TotBlock[] = [
     ar: 'هيكل الدورة: تتضمن الورشة سبع وحدات تعلّم ضمن مسارين مترابطين: ست وحدات لـ LRIP-DSS (معلومات تمهيدية، وتوجيه للمنصة، وخط أساس مجتمعي، واستهداف مكاني، ومخاطر وأخطار، وتحليل القرار متعدد المعايير) إضافة إلى وحدة EQUANOMICS للموازنة المراعية للنوع الاجتماعي. وتضم المنصة أربعة تطبيقات جغرافية مكانية، و93 مجتمعاً في خط الأساس، وسبع مجموعات طبقات للاستهداف المكاني.',
   } },
   { type: 'paragraph', text: {
-    en: 'Concept Note agenda: three half-day sessions, 22–24 December 2026, 09:00–13:00 each day. The timetable below reproduces the CN session names and time slots; the 10:45–11:00 break is not learning time.',
-    ar: 'جدول المذكرة المفاهيمية: ثلاث جلسات نصف يومية، خلال 22–24 ديسمبر 2026، من 09:00 إلى 13:00 يومياً. يعيد الجدول أدناه إنتاج أسماء الجلسات والفترات الزمنية كما وردت في المذكرة؛ ولا تُحتسب استراحة 10:45–11:00 ضمن وقت التعلّم.',
+    en: 'Adapted Concept Note agenda: three half-day sessions, 22–24 December 2026, 09:00–13:00 each day. The time slots and breaks are retained; Day 3 Session 3 now uses the attached Gender-Responsive Budgeting case and Session 4 presents the integrated GRB/DSS outputs.',
+    ar: 'جدول مكيف من المذكرة المفاهيمية: ثلاث جلسات نصف يومية خلال 22–24 ديسمبر 2026، من 09:00 إلى 13:00 يومياً. حُفظت الفترات الزمنية والاستراحات؛ وتستخدم الجلسة الثالثة من اليوم الثالث الحالة المرفقة للموازنة المراعية، ثم تعرض الجلسة الرابعة مخرجات GRB وDSS المتكاملة.',
   } },
   { type: 'table', rows: {
     en: [
@@ -94,16 +94,16 @@ const courseOverviewBlocks: TotBlock[] = [
       ['Module 4', '09:00–10:00', 'Session 1 · Understanding and Working with Multiple Criteria Decision Analysis (MCDA) [LAB]'],
       ['Module 4 continued', '10:10–10:45', 'Session 2 · Understanding and Working with MCDA, continued [LAB]'],
       ['Break', '10:45–11:00', 'Break'],
-      ['Group exercise', '11:00–12:00', 'Session 3 · Utilizing DSS for Area Targeting [Group assignment]'],
-      ['Group presentations', '12:00–13:00', 'Session 4 · Presentation on Group Exercise [Group assignment]'],
+      ['GRB applied case', '11:00–12:00', 'Session 3 · Sudan Gender-Responsive Budgeting training case [Group workshop]'],
+      ['Integrated presentations', '12:00–13:00', 'Session 4 · Present the GRB redesign with DSS evidence and decision rationale [Group presentation]'],
     ],
     ar: [
       ['اليوم الثالث · 24 ديسمبر', 'الوقت', 'الجلسة'],
       ['الوحدة 4', '09:00–10:00', 'الجلسة 1 · فهم تحليل القرار متعدد المعايير (MCDA) والعمل به [مختبر عملي]'],
       ['متابعة الوحدة 4', '10:10–10:45', 'الجلسة 2 · متابعة فهم العمل باستخدام MCDA [مختبر عملي]'],
       ['استراحة', '10:45–11:00', 'استراحة'],
-      ['تمرين جماعي', '11:00–12:00', 'الجلسة 3 · استخدام نظام دعم القرار للاستهداف المكاني [تكليف جماعي]'],
-      ['العروض الجماعية', '12:00–13:00', 'الجلسة 4 · عرض التمرين الجماعي [تكليف جماعي]'],
+      ['حالة تطبيقية للموازنة المراعية', '11:00–12:00', 'الجلسة 3 · الحالة التدريبية للموازنة المراعية للنوع الاجتماعي في السودان [ورشة جماعية]'],
+      ['العروض المتكاملة', '12:00–13:00', 'الجلسة 4 · عرض إعادة تصميم الموازنة مع أدلة نظام دعم القرار ومبررات القرار [عرض جماعي]'],
     ],
   } },
   { type: 'paragraph', text: {

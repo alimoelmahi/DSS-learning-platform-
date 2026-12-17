@@ -1,6 +1,7 @@
 import type { CourseModule, Section } from './content'
 import { grbAlignedArabic } from './grbAlignedArabic'
 import { grbArabicSlides } from './grbArabicSlides'
+import { grbUseCaseSections } from './grbUseCase'
 
 type SlideText = {
   slide: number
@@ -120,6 +121,8 @@ const sections: Section[] = slideTexts.map(({ slide, arTitle, enTitle, enBody })
   }
 })
 
+const allSections = [...sections, ...grbUseCaseSections]
+
 export const grbModule: CourseModule = {
   id: 'grb', number: 'GRB', minutes: 300,
   title: {
@@ -128,8 +131,8 @@ export const grbModule: CourseModule = {
   },
   shortTitle: { en: 'EQUANOMICS and GRB', ar: 'اقتصاديات المساواة والموازنة المراعية للنوع الاجتماعي' },
   description: {
-    en: 'All 51 EQUANOMICS slides, presented in the same order with aligned English and Arabic summaries and the platform’s unified learning design.',
-    ar: 'جميع شرائح عرض اقتصاديات المساواة وعددها 51، معروضة بنفس الترتيب مع ملخصات عربية وإنجليزية متطابقة وبالهوية البصرية الموحدة للمنصة.',
+    en: 'All 51 EQUANOMICS source slides, followed by five bilingual sections for the Sudan gender-responsive budgeting training case.',
+    ar: 'جميع شرائح اقتصاديات المساواة المصدرية وعددها 51، يليها خمسة أقسام ثنائية اللغة للحالة التدريبية للموازنة المراعية للنوع الاجتماعي في السودان.',
   },
   outcomes: {
     en: ['Follow the original EQUANOMICS slide sequence.', 'Review public-policy, fiscal, budget and taxation foundations.', 'Understand the purpose and limits of Gender-Responsive Budgeting.', 'Connect GRB analysis and LRIP-DSS spatial evidence.'],
@@ -140,8 +143,8 @@ export const grbModule: CourseModule = {
     ar: 'إلمام أساسي بالبرامج والموازنات الحكومية؛ ولا تتطلب خبرة متخصصة في المالية العامة.',
   },
   source: {
-    en: 'UNDP EQUANOMICS Pitch Sudan October 2026. Original slide sequence is preserved; displayed English and Arabic summaries are aligned to the same points, with the original Arabic extraction retained in the repository.',
-    ar: 'عرض UNDP EQUANOMICS Pitch Sudan October 2026. حُفظ تسلسل الشرائح الأصلي، ووُحّدت النقاط المعروضة بالعربية والإنجليزية، مع الاحتفاظ بالاستخراج العربي الأصلي في المستودع.',
+    en: 'UNDP EQUANOMICS Pitch Sudan October 2026 plus حالة_تدريبية_موازنة_النوع_الاجتماعي_السودان.docx. The 51 original slides retain their order; the attached training case is added as five aligned bilingual practical sections.',
+    ar: 'عرض UNDP EQUANOMICS Pitch Sudan October 2026 إضافة إلى حالة_تدريبية_موازنة_النوع_الاجتماعي_السودان.docx. احتُفظ بترتيب الشرائح الأصلية وعددها 51، وأضيفت الحالة التدريبية في خمسة أقسام عملية عربية وإنجليزية متطابقة.',
   },
-  sections,
+  sections: allSections,
 }

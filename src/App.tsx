@@ -43,8 +43,8 @@ const timetableSlots: TimetableSlot[] = [
   { id: 'd2-s4', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '12:00–13:00', session: 4, title: { en: 'Module 3 · Risk interpretation and practice', ar: 'الوحدة 3 · تفسير المخاطر والتطبيق' }, ranges: [{ moduleId: 'risk', start: 6, end: 12 }] },
   { id: 'd3-s1', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Module 4 · Multiple Criteria Decision Analysis', ar: 'الوحدة 4 · تحليل القرار متعدد المعايير' }, ranges: [{ moduleId: 'mcda', start: 0, end: 4 }] },
   { id: 'd3-s2', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '10:10–10:45', session: 2, title: { en: 'Module 4 · MCDA model practice', ar: 'الوحدة 4 · تطبيق نموذج MCDA' }, ranges: [{ moduleId: 'mcda', start: 4, end: 8 }], breakAfter: true },
-  { id: 'd3-s3', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '11:00–12:00', session: 3, title: { en: 'Group exercise · DSS area targeting', ar: 'تمرين جماعي · الاستهداف المكاني بنظام دعم القرار' }, ranges: [{ moduleId: 'mcda', start: 8, end: 9 }] },
-  { id: 'd3-s4', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '12:00–13:00', session: 4, title: { en: 'Group presentations · decision rationale', ar: 'العروض الجماعية · مبررات القرار' }, ranges: [{ moduleId: 'mcda', start: 9, end: 10 }] },
+  { id: 'd3-s3', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '11:00–12:00', session: 3, title: { en: 'GRB applied case · Sudan gender-responsive budget workshop', ar: 'حالة تطبيقية للموازنة المراعية للنوع الاجتماعي في السودان' }, ranges: [{ moduleId: 'grb', start: 51, end: 55 }] },
+  { id: 'd3-s4', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '12:00–13:00', session: 4, title: { en: 'Integrated GRB and DSS group presentations', ar: 'العروض الجماعية المتكاملة للموازنة المراعية ونظام دعم القرار' }, ranges: [{ moduleId: 'grb', start: 55, end: 56 }] },
 ]
 
 const presenterSchedule = timetableSlots.flatMap(slot => slot.ranges.flatMap(range => {
@@ -873,7 +873,7 @@ function PresenterHub({ language, openModule, setTrainerMode, signOut }: {
           })}
         </section>)}
       </div>
-      <div className="presenter-library-heading"><h2>{language === 'ar' ? 'مكتبة المحتوى' : 'Content library'}</h2><p>{language === 'ar' ? 'استخدم الوحدات لفتح أي محتوى خارج التسلسل المباشر. مادة EQUANOMICS الكاملة متاحة كمرجع إضافي بعد جلسة مقدمة الموازنة المراعية للنوع الاجتماعي.' : 'Use the modules to open any content outside the live sequence. The full EQUANOMICS deck remains available as supplemental reference after the scheduled GRB introduction.'}</p></div>
+      <div className="presenter-library-heading"><h2>{language === 'ar' ? 'مكتبة المحتوى' : 'Content library'}</h2><p>{language === 'ar' ? 'استخدم الوحدات لفتح أي محتوى خارج التسلسل المباشر. تتضمن جلسة اليوم الثالث الحالة التدريبية المضافة، بينما تظل مادة EQUANOMICS الكاملة متاحة كمرجع إضافي.' : 'Use the modules to open any content outside the live sequence. The Day 3 session includes the attached training case, while the full EQUANOMICS deck remains available as supplemental reference.'}</p></div>
       <div className="presenter-module-list">
         {modules.map(module => <article className="presenter-module" key={module.id}>
           <div className="presenter-module-number">{module.number}</div>

@@ -10,7 +10,7 @@ A static React and TypeScript Training of Trainers platform for the UNDP–UNITA
 - Complete bilingual LRIP-DSS course content from `ToT_Course_Module_09122026.docx` and its Arabic source, including all paragraphs, lists, tables, figures, exercises and takeaways in original order.
 - Two workshop tracks: LRIP-DSS spatial planning and EQUANOMICS/Gender-Responsive Budgeting.
 - Four complete source-derived practical modules: Community Baseline, Spatial Area Targeting, Hazard and Risk, and MCDA.
-- Faithful 51-section EQUANOMICS/GRB track preserving the original Arabic content and sequence, rebuilt in the platform's native visual system with English translation.
+- 51-section EQUANOMICS/GRB source track with aligned English and Arabic summaries, plus five bilingual sections for the attached applied GRB training case.
 - Interactive Sudan-focused missions with scoring, immediate feedback and locally saved progress.
 - Searchable technical glossary with 36 bilingual terms, Kassala examples and learning links.
 - Participant mode, trainer mode, keyboard navigation, full-screen presentation and trainer notes.
@@ -73,7 +73,7 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for setup and troubleshooting.
 src/
   App.tsx           Application shell, navigation, learning modes, glossary and missions
   content.ts        Bilingual LRIP-DSS modules, sections, quizzes and UI copy
-  grbSlidesModule.ts 51-section EQUANOMICS and Gender-Responsive Budgeting track
+  grbSlidesModule.ts 56-section EQUANOMICS, Gender-Responsive Budgeting, and applied case track
   glossary.ts       Bilingual technical glossary and reference links
   scenarios.ts      Source-grounded interactive planning missions
   content.test.ts   Content, parity, route-ID and glossary integrity tests
@@ -109,6 +109,6 @@ Training-demo credentials from the manuals are not included in the public UI or 
 
 ## Known Content Limits
 
-- The supplied concept note refers to Gender-Responsive Budgeting but does not include a detailed GRB teaching activity.
+- The applied GRB session uses the attached hypothetical Sudan training case; its figures are not official budget observations and require adaptation to verified workshop data.
 - The final group exercise has no supplied grading rubric; the platform uses an evidence checklist rather than invented scores.
 - Live layer definitions, thresholds, class breaks, sources, periods, exclusions and legends require trainer confirmation before delivery.

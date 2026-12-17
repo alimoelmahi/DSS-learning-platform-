@@ -47,7 +47,7 @@ describe('training content integrity', () => {
   it('includes a separate bilingual EQUANOMICS and GRB workshop track', () => {
     const grb = modules.find(module => module.id === 'grb')
     expect(grb).toBeDefined()
-    expect(grb?.sections).toHaveLength(51)
+    expect(grb?.sections).toHaveLength(56)
     expect(grb?.title.en).toContain('Gender-Responsive Budgeting')
     expect(grb?.title.ar).toContain('الموازنة المراعية للنوع الاجتماعي')
     const sourceText = JSON.stringify(grb)
