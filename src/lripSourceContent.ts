@@ -114,98 +114,135 @@ const courseOverviewBlocks: TotBlock[] = [
 
 const abdIntroSections: Section[] = [
   {
-    id: 'abd-context',
-    eyebrow: { en: 'UNDP–UNOSAT LRIP-DSS · Part One', ar: 'LRIP-DSS من UNDP–UNOSAT · الجزء الأول' },
-    title: { en: 'Context', ar: 'السياق' },
+    id: 'gis-beginner-what-is-gis',
+    eyebrow: { en: 'Section 00 · GIS for beginners', ar: 'القسم 00 · نظم المعلومات الجغرافية للمبتدئين' },
+    title: { en: 'What Is GIS?', ar: 'ما هو نظام المعلومات الجغرافية؟' },
     body: {
-      en: ['Part One establishes why geographically connected communities should be understood together.'],
-      ar: ['يؤسس الجزء الأول سبب ضرورة فهم المجتمعات المترابطة جغرافياً كوحدة واحدة.'],
-    },
-  },
-  {
-    id: 'abd-premise',
-    eyebrow: { en: 'Part One · The premise', ar: 'الجزء الأول · الفرضية الأساسية' },
-    title: { en: 'The premise', ar: 'الفرضية الأساسية' },
-    body: {
-      en: ['Communities that sit close together tend to share the same shortages, the same risks and the same untapped possibilities.'],
-      ar: ['تميل المجتمعات المتجاورة جغرافياً إلى مشاركة الاحتياجات غير الملباة نفسها، والمخاطر نفسها، والفرص غير المستغلة نفسها.'],
-    },
-    points: {
       en: [
-        'Underserved populations and unmet basic needs',
-        'Similar livelihood systems and socio-economic characteristics',
-        'Common development constraints and risks',
-        'Shared environmental and infrastructure systems',
-        'Functional relationships with service centres, markets and transport corridors',
-        'Significant but unrealised development potential',
+        'GIS means Geographic Information System. A simple way to understand it is: a map connected to information tables.',
+        'The map answers “where?” and the connected data answer “what, how many, what condition and when?” GIS helps us put different kinds of location-based evidence on the same view.',
+        'You do not need to be a map specialist to begin. In this course, the first skill is to read a map, ask a clear planning question and check the evidence behind the pattern.',
       ],
       ar: [
-        'سكان لا يحصلون على خدمات كافية واحتياجات أساسية غير ملباة',
-        'نظم سبل عيش وخصائص اجتماعية واقتصادية متشابهة',
-        'قيود ومخاطر تنموية مشتركة',
-        'نظم بيئية وبنية تحتية مشتركة',
-        'علاقات وظيفية مع مراكز الخدمات والأسواق وممرات النقل',
-        'إمكانات تنموية مهمة غير مستغلة',
+        'تعني GIS نظام المعلومات الجغرافية. وأبسط طريقة لفهمه هي: خريطة مرتبطة بجداول معلومات.',
+        'تجيب الخريطة عن سؤال «أين؟»، بينما تجيب البيانات المرتبطة عن «ما الذي يوجد، وكم عدده، وما حالته، ومتى؟». يساعد GIS على عرض أنواع مختلفة من الأدلة المرتبطة بالموقع في واجهة واحدة.',
+        'لا تحتاج إلى أن تكون متخصصاً في الخرائط لتبدأ. المهارة الأولى في هذه الدورة هي قراءة الخريطة، وطرح سؤال تخطيطي واضح، والتحقق من الأدلة خلف النمط.',
       ],
     },
-    visual: {
-      file: 'abd-intro-media/slide-03-the-premise.png',
-      files: { en: 'abd-intro-media/slide-03-the-premise.png' },
-      sourceSlide: true,
-      alt: {
-        en: 'Original UNDP–UNOSAT slide showing geographically connected communities, shared needs, services, markets, infrastructure and unrealised development potential.',
-        ar: 'المحتوى النصي المكافئ لفرضية المجتمعات المترابطة والاحتياجات المشتركة.',
-      },
-      caption: {
-        en: 'Original source slide 3: The premise. UNDP-UNOSAT_LRIP-DSS.pptx.',
-        ar: 'عرض مترجم ومتوافق مع الشريحة الأصلية رقم 3.',
-      },
-    },
-  },
-  {
-    id: 'abd-needs-and-budgets',
-    eyebrow: { en: 'Part One · The planning problem', ar: 'الجزء الأول · مشكلة التخطيط' },
-    title: { en: 'Needs Come Together. Budgets Come Apart.', ar: 'تلتقي الاحتياجات، بينما تتفرق الموازنات.' },
-    body: {
-      en: ['A family short of a clinic is usually also short of clean water and a road to travel on. Sector budgets treat those as three problems in three places.'],
-      ar: ['غالباً ما تعاني الأسرة التي تفتقر إلى عيادة من نقص المياه النظيفة والطريق الذي يمكنها السفر عبره أيضاً. أما موازنات القطاعات فتعامل هذه الاحتياجات كثلاث مشكلات في ثلاثة مسارات منفصلة.'],
-    },
     points: {
-      en: ['One territory', 'One connected set of needs', 'Separate sector budgets', 'A coordination problem'],
-      ar: ['إقليم واحد', 'مجموعة احتياجات مترابطة', 'موازنات قطاعية منفصلة', 'مشكلة في التنسيق'],
+      en: ['Map: where things are', 'Table: what the features mean', 'Layers: different evidence shown together', 'Question: what planning issue are we trying to understand?'],
+      ar: ['الخريطة: أين تقع الأشياء', 'الجدول: ماذا تعني الظواهر', 'الطبقات: عرض أدلة مختلفة معاً', 'السؤال: ما القضية التخطيطية التي نحاول فهمها؟'],
     },
   },
   {
-    id: 'abd-part-two',
-    eyebrow: { en: 'UNDP–UNOSAT LRIP-DSS · Part Two', ar: 'LRIP-DSS من UNDP–UNOSAT · الجزء الثاني' },
-    title: { en: 'Area-Based Development', ar: 'التنمية القائمة على المناطق' },
+    id: 'gis-beginner-data-forms',
+    eyebrow: { en: 'Section 00 · GIS building blocks', ar: 'القسم 00 · اللبنات الأساسية لنظم المعلومات الجغرافية' },
+    title: { en: 'How GIS Represents Information', ar: 'كيف تمثل نظم المعلومات الجغرافية المعلومات؟' },
     body: {
-      en: ['Part Two introduces the area-based approach as a geographic framework for integrated programming.'],
-      ar: ['يقدم الجزء الثاني النهج القائم على المناطق بوصفه إطاراً جغرافياً للبرمجة المتكاملة.'],
-    },
-  },
-  {
-    id: 'abd-definition',
-    eyebrow: { en: 'Part Two · Definition and principles', ar: 'الجزء الثاني · التعريف والمبادئ' },
-    title: { en: 'What Is Area-Based Development (ABD)?', ar: 'ما هي التنمية القائمة على المناطق؟' },
-    body: {
-      en: ['ABD provides a geographic framework for integrated programming, enhancing efficiency and impact in supporting engagement in crisis, recovery and local development processes.'],
-      ar: ['توفر التنمية القائمة على المناطق إطاراً جغرافياً للبرمجة المتكاملة، بما يعزز الكفاءة والأثر عند دعم المشاركة في عمليات الأزمات والتعافي والتنمية المحلية.'],
+      en: [
+        'GIS uses four familiar forms. Points mark specific locations, lines follow routes, areas show boundaries, and grids or images describe a value across a surface.',
+        'Each feature also has attributes: a health facility point may include its name, sector, status and capacity; a community point may be linked to population and service information.',
+      ],
+      ar: [
+        'تستخدم نظم المعلومات الجغرافية أربعة أشكال مألوفة. تمثل النقاط مواقع محددة، وتتبع الخطوط المسارات، وتوضح المساحات الحدود، وتصف الشبكات أو الصور قيمة ممتدة على سطح.',
+        'ولكل ظاهرة بيانات وصفية: قد تتضمن نقطة مرفق صحي اسمه وقطاعه وحالته وسعته، وقد ترتبط نقطة المجتمع بالسكان ومعلومات الخدمات.',
+      ],
     },
     matrix: {
-      columns: { en: ['Principle', 'Meaning'], ar: ['المبدأ', 'المعنى'] },
+      columns: { en: ['GIS form', 'Kassala example', 'Useful question'], ar: ['الشكل في GIS', 'مثال من كسلا', 'سؤال مفيد'] },
       rows: {
         en: [
-          ['Area-based', 'Evidence-based analysis identifies the development challenges inside a defined geographic area, addressed as a whole.'],
-          ['Integrated', 'Joint programming across sectors and institutions. Working together minimises duplication, gaps and cost.'],
-          ['Inclusion and participation', 'Local actors take part in assessment, design, implementation and monitoring. It promotes gender equality.'],
-          ['Adaptive', 'Feedback loops collect updated data, allowing adjustment in real time as conditions evolve.'],
+          ['Point', 'Community, school, clinic or water point', 'Where is it, and what is recorded there?'],
+          ['Line', 'Road or route', 'How can people move between locations?'],
+          ['Area', 'Locality or administrative boundary', 'Which places fall inside the planning area?'],
+          ['Grid / image', 'Flood susceptibility or population surface', 'Which locations fall in higher or lower classes?'],
         ],
         ar: [
-          ['قائم على المنطقة', 'يحدد التحليل المبني على الأدلة تحديات التنمية داخل منطقة جغرافية محددة ويعالجها كوحدة واحدة.'],
-          ['متكامل', 'برمجة مشتركة بين القطاعات والمؤسسات. والعمل المشترك يقلل الازدواج والفجوات والتكلفة.'],
-          ['الشمول والمشاركة', 'تشارك الجهات المحلية في التقييم والتصميم والتنفيذ والمتابعة، بما يعزز المساواة بين الجنسين.'],
-          ['متكيّف', 'تجمع حلقات التغذية الراجعة بيانات محدثة تتيح التعديل الفوري مع تغير الظروف.'],
+          ['نقطة', 'مجتمع أو مدرسة أو عيادة أو نقطة مياه', 'أين تقع، وما المعلومات المسجلة عنها؟'],
+          ['خط', 'طريق أو مسار', 'كيف يمكن للناس التنقل بين المواقع؟'],
+          ['مساحة', 'محلية أو حد إداري', 'أي الأماكن تقع داخل منطقة التخطيط؟'],
+          ['شبكة / صورة', 'قابلية الفيضانات أو سطح سكاني', 'أي المواقع تقع في فئات أعلى أو أقل؟'],
+        ],
+      },
+    },
+  },
+  {
+    id: 'gis-beginner-kassala-map',
+    eyebrow: { en: 'Section 00 · Kassala demo', ar: 'القسم 00 · نموذج كسلا' },
+    title: { en: 'How GIS Organises the Kassala Case', ar: 'كيف ينظم GIS حالة كسلا؟' },
+    body: {
+      en: [
+        'The Kassala platform starts from a shared reference: 93 baseline communities in Reifi Kassala. Each community can be read through demographic and sector information, then compared with mapped service and risk evidence.',
+        'The tools connect four planning questions: who lives where, which services exist, what places are difficult to reach, and what risks or vulnerabilities overlap with those conditions.',
+      ],
+      ar: [
+        'تنطلق منصة كسلا من مرجع مشترك: 93 مجتمعاً في خط الأساس لريفي كسلا. ويمكن قراءة كل مجتمع من خلال معلومات ديمغرافية وقطاعية، ثم مقارنته بأدلة الخدمات والمخاطر المرسومة.',
+        'تربط الأدوات أربعة أسئلة تخطيطية: من يعيش وأين، وما الخدمات الموجودة، وما الأماكن الصعبة الوصول، وما المخاطر أو أوجه الضعف التي تتداخل مع تلك الظروف.',
+      ],
+    },
+    points: {
+      en: ['Community Baseline: who and what is there?', 'Spatial Targeting: where are services hard to reach?', 'Risk Hotspot: where do hazard and vulnerability overlap?', 'MCDA: which intervention options compare best?'],
+      ar: ['خط الأساس المجتمعي: من يوجد وما الموجود؟', 'الاستهداف المكاني: أين يصعب الوصول إلى الخدمات؟', 'بؤر المخاطر: أين تتداخل الأخطار والضعف؟', 'MCDA: أي خيارات التدخل أفضل عند المقارنة؟'],
+    },
+  },
+  {
+    id: 'gis-beginner-service-gap',
+    eyebrow: { en: 'Section 00 · Guided Kassala example', ar: 'القسم 00 · مثال كسلا الموجه' },
+    title: { en: 'Beginner Case: Find a Possible Service Gap', ar: 'حالة للمبتدئين: اكتشاف فجوة خدمة محتملة' },
+    body: {
+      en: [
+        'Use the live Kassala application for the actual observations. The course page defines the workflow but does not invent a community name, population or travel time.',
+        'A possible service gap appears when a location has demand but lies outside the accessible area of a functioning service. That map result is a question for verification, not a final project decision.',
+      ],
+      ar: [
+        'استخدم تطبيق كسلا الحي للاستخلاص الفعلي. تحدد صفحة الدورة سير العمل ولا تختلق اسم مجتمع أو عدد سكان أو زمن سفر.',
+        'تظهر فجوة خدمة محتملة عندما يوجد طلب في موقع لكنه يقع خارج منطقة الوصول إلى خدمة عاملة. نتيجة الخريطة سؤال يحتاج إلى تحقق، وليست قرار مشروع نهائياً.',
+      ],
+    },
+    steps: {
+      en: [
+        'Open a community profile and note the relevant population or need.',
+        'Turn on the matching functioning service and accessibility layers.',
+        'Compare the community location with the reachable service area.',
+        'Record the live layer values, dates and definitions shown by the tool.',
+        'State one possible interpretation, one limitation and one field-verification action.'],
+      ar: [
+        'افتح ملف مجتمع وسجل السكان أو الحاجة ذات الصلة.',
+        'فعّل طبقة الخدمة العاملة وطبقة إمكانية الوصول المطابقتين.',
+        'قارن موقع المجتمع مع نطاق الوصول إلى الخدمة.',
+        'سجل قيم الطبقات الحية وتواريخها وتعريفاتها كما يعرضها النظام.',
+        'اذكر تفسيراً محتملاً وقيداً واحداً وإجراء تحقق ميداني واحداً.'],
+    },
+    dss: 'community',
+  },
+  {
+    id: 'gis-beginner-to-decision',
+    eyebrow: { en: 'Section 00 · From map to decision', ar: 'القسم 00 · من الخريطة إلى القرار' },
+    title: { en: 'How GIS Supports a Planning Decision', ar: 'كيف تدعم GIS قرار التخطيط؟' },
+    body: {
+      en: [
+        'GIS supports decisions by making evidence visible and comparable. It helps screen conditions, define the geographic scope, compare options and later monitor whether conditions change.',
+        'GIS does not replace local knowledge, consultation, site visits, legal checks or professional judgement. A responsible result always includes the source, date, assumption and limitation behind the map.',
+      ],
+      ar: [
+        'تدعم GIS القرارات بجعل الأدلة مرئية وقابلة للمقارنة. فهي تساعد على فحص الظروف، وتحديد النطاق الجغرافي، ومقارنة الخيارات، ثم متابعة تغير الظروف لاحقاً.',
+        'لا تستبدل GIS المعرفة المحلية أو المشاورات أو الزيارات الميدانية أو التحقق القانوني أو الحكم المهني. ويجب أن تتضمن النتيجة المسؤولة المصدر والتاريخ والافتراض والحدود التي تقف خلف الخريطة.',
+      ],
+    },
+    matrix: {
+      columns: { en: ['Planning step', 'Beginner question', 'What GIS contributes'], ar: ['خطوة التخطيط', 'سؤال المبتدئ', 'ما الذي تضيفه GIS'] },
+      rows: {
+        en: [
+          ['Assess', 'What is happening, and where?', 'A shared view of communities, services, access and hazards.'],
+          ['Prioritize', 'Which locations deserve closer comparison?', 'Visible patterns and traceable layer selections.'],
+          ['Decide', 'Which option should be considered, and why?', 'Comparable scenarios and explicit assumptions.'],
+          ['Verify and monitor', 'What must be checked, and has the condition changed?', 'A repeatable evidence base for field verification and review.'],
+        ],
+        ar: [
+          ['التقييم', 'ماذا يحدث، وأين؟', 'عرض مشترك للمجتمعات والخدمات والوصول والمخاطر.'],
+          ['الترتيب', 'أي المواقع تستحق مقارنة أدق؟', 'أنماط مرئية واختيارات طبقات قابلة للتتبع.'],
+          ['القرار', 'أي خيار ينبغي النظر فيه، ولماذا؟', 'سيناريوهات قابلة للمقارنة وافتراضات صريحة.'],
+          ['التحقق والمتابعة', 'ما الذي يجب التحقق منه، وهل تغير الوضع؟', 'قاعدة أدلة قابلة للتكرار للتحقق الميداني والمراجعة.'],
         ],
       },
     },
@@ -460,10 +497,10 @@ export const lripSourceModules: CourseModule[] = moduleConfigs.map(config => ({
   required: config.required,
   source: {
     en: config.id === 'platform'
-      ? 'ToT_Course_Module_09122026.docx plus the original ABD and GIS introduction from UNDP-UNOSAT_LRIP-DSS.pptx, slides 2–12.'
+      ? 'ToT_Course_Module_09122026.docx, the verified GIS glossary and Kassala platform definitions, followed by source ABD/GIS material from UNDP-UNOSAT_LRIP-DSS.pptx.'
       : 'ToT_Course_Module_09122026.docx. Course text, tables, figures, exercises and key takeaways are reproduced in source order.',
     ar: config.id === 'platform'
-      ? 'الملف ToT_Course_Module_09122026_AR.docx إضافة إلى مقدمة التنمية القائمة على المناطق ودور GIS من عرض UNDP-UNOSAT_LRIP-DSS، الشرائح 2–12.'
+      ? 'الملف ToT_Course_Module_09122026_AR.docx، ومفاهيم GIS المراجعة وتعريفات منصة كسلا، يليها محتوى مرجعي للتنمية القائمة على المناطق وGIS من عرض UNDP-UNOSAT_LRIP-DSS.'
       : 'الملف ToT_Course_Module_09122026_AR.docx. أُعيد عرض نص الدورة والجداول والأشكال والتمارين والنقاط الرئيسية بترتيب المصدر.',
   },
   sections: createSections(config),

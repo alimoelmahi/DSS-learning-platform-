@@ -8,7 +8,7 @@ A static React and TypeScript Training of Trainers platform for the UNDP–UNITA
 
 - Bilingual English and Arabic interface with persisted language choice and full RTL support.
 - Complete bilingual LRIP-DSS course content from `ToT_Course_Module_09122026.docx` and its Arabic source, including all paragraphs, lists, tables, figures, exercises and takeaways in original order.
-- The original ABD and GIS introduction from `UNDP-UNOSAT_LRIP-DSS.pptx` slides 2–12, restored in source order before Kassala platform orientation.
+- A coherent beginner GIS pathway at the start of Section 00, using the verified Kassala platform case and followed by source ABD/GIS reference material from `UNDP-UNOSAT_LRIP-DSS.pptx`.
 - Two workshop tracks: LRIP-DSS spatial planning and EQUANOMICS/Gender-Responsive Budgeting.
 - Four complete source-derived practical modules: Community Baseline, Spatial Area Targeting, Hazard and Risk, and MCDA.
 - 51-section EQUANOMICS/GRB source track with aligned English and Arabic summaries, plus five bilingual sections for the attached applied GRB training case.

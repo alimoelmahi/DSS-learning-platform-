@@ -31,7 +31,7 @@ The LRIP-DSS track is reproduced from `ToT_Course_Module_09122026.docx` and `ToT
 
 ### 0. Introduction: GIS and the Kassala Pilot Platform
 
-**ABD and GIS introduction:** Slides 2–12 from `UNDP-UNOSAT_LRIP-DSS.pptx` are restored in source order. The sequence covers the premise, connected needs versus separated budgets, the definition and four principles of Area-Based Development, the potential benefits, and the five-slide Role of GIS in ABD sequence. English and Arabic use matching body, point and matrix structures.
+**Section 00 beginner GIS pathway:** The first five lessons form one coherent beginner sequence: what GIS is, how GIS represents data, how the Kassala platform organizes the evidence, a guided live service-gap case, and how GIS supports a planning decision. The later slides retain source ABD/GIS material from `UNDP-UNOSAT_LRIP-DSS.pptx` as supporting reference.
 
 **Source sections:** Overview, Layout of the Landing Page, The Four Applications & the Story Map, How the Applications Work Together, Reading the Data Responsibly, Landing Page: YOUR TURN, and Key Takeaways.
 
