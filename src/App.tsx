@@ -746,21 +746,48 @@ function ServiceGapIllustration() {
 }
 
 function GisLayerIllustration() {
-  const stages = [
-    { number: '01', name: 'أين يعيش الأشخاص', detail: 'أين يعيش السكان وما عددهم؟', tone: 'people' },
-    { number: '02', name: 'مدى وصول الخدمة', detail: 'كم المسافة التي يستطيع الشخص قطعها للوصول إلى أقرب مرفق خلال ساعة باتباع الطرق الفعلية؟', tone: 'services' },
-    { number: '03', name: 'الفجوة', detail: 'المستوطنات الواقعة خارج نطاق الساعة هي القائمة التي يحتاجها المخطط.', tone: 'risk' },
+  const dots = [
+    [12, 25], [18, 42], [26, 16], [31, 34], [44, 54], [49, 20],
+    [58, 37], [63, 62], [72, 26], [76, 48], [86, 18], [90, 64],
   ]
+  const serviceDots = [[12, 28], [20, 48], [29, 18], [38, 62], [48, 34], [55, 72], [70, 24], [82, 55], [88, 18]]
+  const gapDots = dots.map(([left, top]) => [left, top] as [number, number])
 
   return <figure className="gis-layer-chart gis-gap-chart" aria-labelledby="gis-layer-title">
     <figcaption id="gis-layer-title">أين توجد الحاجة؟ وما مدى وصول الخدمات؟</figcaption>
     <p className="gis-layer-question">أين يعيش الأشخاص الذين يحتاجون إلى الخدمة؟ وما مدى وصولها إليهم؟ لا يمكن الإجابة عن السؤال الثاني إلا باستخدام الخريطة.</p>
-    <div className="gis-layer-stack">
-      <div className="gis-layer-label"><span>الخطوات</span><strong>نفس السؤال في ثلاثة عُرضات مكانية</strong></div>
-      {stages.map(stage => <div className={`gis-map-layer layer-${stage.tone}`} key={stage.number}>
-        <span>{stage.number}</span><div><strong>{stage.name}</strong><small>{stage.detail}</small></div>
-      </div>)}
-      <div className="gis-layer-result"><span>النتيجة</span><strong>21 من أصل 26 مستوطنة تقع خارج نطاق الوصول خلال ساعة</strong></div>
+    <div className="gis-map-compare-grid" dir="rtl">
+      <div className="gis-map-panel">
+        <h3><span>01.</span> أين يعيش الأشخاص</h3>
+        <div className="gis-map-canvas gis-map-demand">
+          {dots.map(([left, top], index) => <span className="gis-map-dot gis-map-dot-demand" style={{ left: `${left}%`, top: `${top}%` }} key={index} />)}
+        </div>
+      </div>
+      <div className="gis-map-panel">
+        <h3><span>02.</span> مدى وصول الخدمة</h3>
+        <div className="gis-map-canvas gis-map-supply">
+          {serviceDots.map(([left, top], index) => <span className="gis-map-dot gis-map-dot-supply" style={{ left: `${left}%`, top: `${top}%` }} key={index} />)}
+          <span className="gis-service-ring gis-service-ring-outer" />
+          <span className="gis-service-ring gis-service-ring-inner" />
+          <span className="gis-service-facility" aria-hidden="true"><i /></span>
+          <span className="gis-access-label">ساعة واحدة بالطريق</span>
+        </div>
+      </div>
+      <div className="gis-map-panel">
+        <h3><span>03.</span> الفجوة</h3>
+        <div className="gis-map-canvas gis-map-gap">
+          {gapDots.map(([left, top], index) => <span className="gis-map-dot gis-map-dot-gap" style={{ left: `${left}%`, top: `${top}%` }} key={index} />)}
+          <span className="gis-service-ring gis-service-ring-outer" />
+          <span className="gis-service-ring gis-service-ring-inner" />
+          <span className="gis-service-facility" aria-hidden="true"><i /></span>
+        </div>
+        <strong className="gis-gap-count">21 من أصل 26 مستوطنة تقع خارج نطاق الساعة</strong>
+      </div>
+    </div>
+    <div className="gis-gap-cards" dir="rtl">
+      <div className="gis-gap-card"><strong>الطلب</strong><p>أين يعيش السكان وما عددهم؟</p></div>
+      <div className="gis-gap-card"><strong>العرض</strong><p>ما مدى وصول الشخص إلى أقرب مرفق عامل خلال ساعة باتباع الطرق الفعلية؟</p></div>
+      <div className="gis-gap-card gis-gap-card-highlight"><strong>الفجوة</strong><p>المستوطنات الواقعة خارج النطاق هي قائمة الاحتياجات التي يحتاج المخطط إلى مراجعتها.</p></div>
     </div>
   </figure>
 }
