@@ -20,6 +20,8 @@ export type Section = {
   note?: Record<Language, string>
   visual?: {
     file: string
+    files?: Partial<Record<Language, string>>
+    sourceSlide?: boolean
     alt: Record<Language, string>
     caption: Record<Language, string>
   }

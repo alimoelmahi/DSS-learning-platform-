@@ -112,6 +112,133 @@ const courseOverviewBlocks: TotBlock[] = [
   } },
 ]
 
+const abdIntroSections: Section[] = [
+  {
+    id: 'abd-context',
+    eyebrow: { en: 'UNDP–UNOSAT LRIP-DSS · Part One', ar: 'LRIP-DSS من UNDP–UNOSAT · الجزء الأول' },
+    title: { en: 'Context', ar: 'السياق' },
+    body: {
+      en: ['Part One establishes why geographically connected communities should be understood together.'],
+      ar: ['يؤسس الجزء الأول سبب ضرورة فهم المجتمعات المترابطة جغرافياً كوحدة واحدة.'],
+    },
+  },
+  {
+    id: 'abd-premise',
+    eyebrow: { en: 'Part One · The premise', ar: 'الجزء الأول · الفرضية الأساسية' },
+    title: { en: 'The premise', ar: 'الفرضية الأساسية' },
+    body: {
+      en: ['Communities that sit close together tend to share the same shortages, the same risks and the same untapped possibilities.'],
+      ar: ['تميل المجتمعات المتجاورة جغرافياً إلى مشاركة الاحتياجات غير الملباة نفسها، والمخاطر نفسها، والفرص غير المستغلة نفسها.'],
+    },
+    points: {
+      en: [
+        'Underserved populations and unmet basic needs',
+        'Similar livelihood systems and socio-economic characteristics',
+        'Common development constraints and risks',
+        'Shared environmental and infrastructure systems',
+        'Functional relationships with service centres, markets and transport corridors',
+        'Significant but unrealised development potential',
+      ],
+      ar: [
+        'سكان لا يحصلون على خدمات كافية واحتياجات أساسية غير ملباة',
+        'نظم سبل عيش وخصائص اجتماعية واقتصادية متشابهة',
+        'قيود ومخاطر تنموية مشتركة',
+        'نظم بيئية وبنية تحتية مشتركة',
+        'علاقات وظيفية مع مراكز الخدمات والأسواق وممرات النقل',
+        'إمكانات تنموية مهمة غير مستغلة',
+      ],
+    },
+    visual: {
+      file: 'abd-intro-media/slide-03-the-premise.png',
+      files: { en: 'abd-intro-media/slide-03-the-premise.png' },
+      sourceSlide: true,
+      alt: {
+        en: 'Original UNDP–UNOSAT slide showing geographically connected communities, shared needs, services, markets, infrastructure and unrealised development potential.',
+        ar: 'المحتوى النصي المكافئ لفرضية المجتمعات المترابطة والاحتياجات المشتركة.',
+      },
+      caption: {
+        en: 'Original source slide 3: The premise. UNDP-UNOSAT_LRIP-DSS.pptx.',
+        ar: 'عرض مترجم ومتوافق مع الشريحة الأصلية رقم 3.',
+      },
+    },
+  },
+  {
+    id: 'abd-needs-and-budgets',
+    eyebrow: { en: 'Part One · The planning problem', ar: 'الجزء الأول · مشكلة التخطيط' },
+    title: { en: 'Needs Come Together. Budgets Come Apart.', ar: 'تلتقي الاحتياجات، بينما تتفرق الموازنات.' },
+    body: {
+      en: ['A family short of a clinic is usually also short of clean water and a road to travel on. Sector budgets treat those as three problems in three places.'],
+      ar: ['غالباً ما تعاني الأسرة التي تفتقر إلى عيادة من نقص المياه النظيفة والطريق الذي يمكنها السفر عبره أيضاً. أما موازنات القطاعات فتعامل هذه الاحتياجات كثلاث مشكلات في ثلاثة مسارات منفصلة.'],
+    },
+    points: {
+      en: ['One territory', 'One connected set of needs', 'Separate sector budgets', 'A coordination problem'],
+      ar: ['إقليم واحد', 'مجموعة احتياجات مترابطة', 'موازنات قطاعية منفصلة', 'مشكلة في التنسيق'],
+    },
+  },
+  {
+    id: 'abd-part-two',
+    eyebrow: { en: 'UNDP–UNOSAT LRIP-DSS · Part Two', ar: 'LRIP-DSS من UNDP–UNOSAT · الجزء الثاني' },
+    title: { en: 'Area-Based Development', ar: 'التنمية القائمة على المناطق' },
+    body: {
+      en: ['Part Two introduces the area-based approach as a geographic framework for integrated programming.'],
+      ar: ['يقدم الجزء الثاني النهج القائم على المناطق بوصفه إطاراً جغرافياً للبرمجة المتكاملة.'],
+    },
+  },
+  {
+    id: 'abd-definition',
+    eyebrow: { en: 'Part Two · Definition and principles', ar: 'الجزء الثاني · التعريف والمبادئ' },
+    title: { en: 'What Is Area-Based Development (ABD)?', ar: 'ما هي التنمية القائمة على المناطق؟' },
+    body: {
+      en: ['ABD provides a geographic framework for integrated programming, enhancing efficiency and impact in supporting engagement in crisis, recovery and local development processes.'],
+      ar: ['توفر التنمية القائمة على المناطق إطاراً جغرافياً للبرمجة المتكاملة، بما يعزز الكفاءة والأثر عند دعم المشاركة في عمليات الأزمات والتعافي والتنمية المحلية.'],
+    },
+    matrix: {
+      columns: { en: ['Principle', 'Meaning'], ar: ['المبدأ', 'المعنى'] },
+      rows: {
+        en: [
+          ['Area-based', 'Evidence-based analysis identifies the development challenges inside a defined geographic area, addressed as a whole.'],
+          ['Integrated', 'Joint programming across sectors and institutions. Working together minimises duplication, gaps and cost.'],
+          ['Inclusion and participation', 'Local actors take part in assessment, design, implementation and monitoring. It promotes gender equality.'],
+          ['Adaptive', 'Feedback loops collect updated data, allowing adjustment in real time as conditions evolve.'],
+        ],
+        ar: [
+          ['قائم على المنطقة', 'يحدد التحليل المبني على الأدلة تحديات التنمية داخل منطقة جغرافية محددة ويعالجها كوحدة واحدة.'],
+          ['متكامل', 'برمجة مشتركة بين القطاعات والمؤسسات. والعمل المشترك يقلل الازدواج والفجوات والتكلفة.'],
+          ['الشمول والمشاركة', 'تشارك الجهات المحلية في التقييم والتصميم والتنفيذ والمتابعة، بما يعزز المساواة بين الجنسين.'],
+          ['متكيّف', 'تجمع حلقات التغذية الراجعة بيانات محدثة تتيح التعديل الفوري مع تغير الظروف.'],
+        ],
+      },
+    },
+  },
+  {
+    id: 'abd-potential',
+    eyebrow: { en: 'Part Two · Potential benefits', ar: 'الجزء الثاني · الفوائد المحتملة' },
+    title: { en: 'What Is the Potential?', ar: 'ما الإمكانات المتاحة؟' },
+    body: {
+      en: ['A shared geographic frame can make planning and resource allocation more focused, coordinated and defensible.'],
+      ar: ['يمكن للإطار الجغرافي المشترك أن يجعل التخطيط وتخصيص الموارد أكثر تركيزاً وتنسيقاً وقابلية للدفاع.'],
+    },
+    points: {
+      en: [
+        'Focused, efficient allocation: clear geographic scope enables focused effort and resource allocation.',
+        'Lower transaction costs: coordination and joint initiatives reduce the cost of working separately.',
+        'Less duplication: working together reduces gaps, underserved needs and duplicated effort.',
+        'Territorial budget visibility: local revenues and expenditure can be compared across neighbouring areas.',
+        'Defensible allocations: criteria and weights are recorded and can be re-run when priorities change.',
+        'Measurable follow-through: the evidence base that justified an allocation also evaluates whether it worked.',
+      ],
+      ar: [
+        'تخصيص مركز وفعال: يتيح النطاق الجغرافي الواضح تركيز الجهود والموارد.',
+        'خفض تكاليف المعاملات: يقلل التنسيق والمبادرات المشتركة كلفة العمل المنفصل.',
+        'تقليل الازدواج: يخفض العمل المشترك الفجوات والاحتياجات غير المخدومة والجهد المكرر.',
+        'وضوح الموازنة الإقليمية: يمكن مقارنة الإيرادات والإنفاق المحلي عبر المناطق المتجاورة.',
+        'تخصيصات قابلة للدفاع: تسجل المعايير والأوزان ويمكن إعادة تشغيلها عند تغير الأولويات.',
+        'متابعة قابلة للقياس: تقيم قاعدة الأدلة نفسها التي بررت التخصيص ما إذا كان قد حقق أثره.',
+      ],
+    },
+  },
+]
+
 const gisIntroSections: Section[] = [
   {
     id: 'gis-introduction',
@@ -258,7 +385,7 @@ const createSections = (config: ModuleConfig): Section[] => {
       ...(config.dss && (isExercise || offset === 0) ? { dss: dssTargets[config.dss] } : {}),
     }
   })
-  return config.id === 'platform' ? [...gisIntroSections, ...sourceSections] : sourceSections
+  return config.id === 'platform' ? [...abdIntroSections, ...gisIntroSections, ...sourceSections] : sourceSections
 }
 
 const moduleConfigs: ModuleConfig[] = [
@@ -333,10 +460,10 @@ export const lripSourceModules: CourseModule[] = moduleConfigs.map(config => ({
   required: config.required,
   source: {
     en: config.id === 'platform'
-      ? 'ToT_Course_Module_09122026.docx plus the original five-slide Role of GIS in ABD sequence from UNDP-UNOSAT_LRIP-DSS.pptx, slides 8–12.'
+      ? 'ToT_Course_Module_09122026.docx plus the original ABD and GIS introduction from UNDP-UNOSAT_LRIP-DSS.pptx, slides 2–12.'
       : 'ToT_Course_Module_09122026.docx. Course text, tables, figures, exercises and key takeaways are reproduced in source order.',
     ar: config.id === 'platform'
-      ? 'الملف ToT_Course_Module_09122026_AR.docx إضافة إلى تسلسل دور GIS في التنمية القائمة على المناطق المكون من خمس شرائح من عرض UNDP-UNOSAT_LRIP-DSS، الشرائح 8–12.'
+      ? 'الملف ToT_Course_Module_09122026_AR.docx إضافة إلى مقدمة التنمية القائمة على المناطق ودور GIS من عرض UNDP-UNOSAT_LRIP-DSS، الشرائح 2–12.'
       : 'الملف ToT_Course_Module_09122026_AR.docx. أُعيد عرض نص الدورة والجداول والأشكال والتمارين والنقاط الرئيسية بترتيب المصدر.',
   },
   sections: createSections(config),

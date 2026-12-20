@@ -65,23 +65,32 @@ describe('training content integrity', () => {
 
   it('preserves the complete bilingual LRIP-DSS ToT course material', () => {
     const lripModules = modules.filter(module => module.id !== 'grb')
-    expect(lripModules.map(module => module.sections.length)).toEqual([3, 12, 9, 8, 12, 10])
-    expect(lripModules.flatMap(module => module.sections)).toHaveLength(54)
-    expect(lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5).map(section => section.id)).toEqual([
+    expect(lripModules.map(module => module.sections.length)).toEqual([3, 18, 9, 8, 12, 10])
+    expect(lripModules.flatMap(module => module.sections)).toHaveLength(60)
+    expect(lripModules.find(module => module.id === 'platform')?.sections.slice(0, 11).map(section => section.id)).toEqual([
+      'abd-context',
+      'abd-premise',
+      'abd-needs-and-budgets',
+      'abd-part-two',
+      'abd-definition',
+      'abd-potential',
       'gis-introduction',
       'gis-data-and-layers',
       'gis-map-reading',
       'gis-beginner-walkthrough',
       'gis-role-in-abd',
     ])
-    const gisSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5) ?? []
-    for (const section of gisSections) {
+    const platformIntroSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 11) ?? []
+    const premise = platformIntroSections.find(section => section.id === 'abd-premise')
+    expect(premise?.visual?.files?.en).toBe('abd-intro-media/slide-03-the-premise.png')
+    expect(premise?.visual?.files?.ar).toBeUndefined()
+    for (const section of platformIntroSections) {
       expect(section.body.ar.length, `${section.id} body alignment`).toBe(section.body.en.length)
       expect(section.points?.ar.length ?? 0, `${section.id} points alignment`).toBe(section.points?.en.length ?? 0)
       expect(section.matrix?.rows.ar.length ?? 0, `${section.id} matrix alignment`).toBe(section.matrix?.rows.en.length ?? 0)
     }
     for (const section of lripModules.flatMap(module => module.sections)) {
-      if (!section.id.startsWith('gis-')) {
+      if (!section.id.startsWith('gis-') && !section.id.startsWith('abd-')) {
         expect(section.blocks).toBeDefined()
         expect(section.blocks!.length).toBeGreaterThan(0)
       }
