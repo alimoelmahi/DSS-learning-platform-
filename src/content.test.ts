@@ -76,15 +76,31 @@ describe('training content integrity', () => {
     ])
     const platformIntroSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5) ?? []
     const serviceGapCase = platformIntroSections.find(section => section.id === 'gis-beginner-service-gap')
-    expect(serviceGapCase?.visual?.files?.en).toBe('gis-intro-media/slide-20-service-gap-hotspot.png')
-    expect(serviceGapCase?.visual?.files?.ar).toBeUndefined()
+    expect(serviceGapCase?.visual).toBeUndefined()
     for (const section of platformIntroSections) {
-      if (section.id !== 'gis-beginner-service-gap') expect(section.visual, `${section.id} native beginner layout`).toBeUndefined()
-      else expect(section.visual?.files?.en).toBe('gis-intro-media/slide-20-service-gap-hotspot.png')
       expect(section.body.ar.length, `${section.id} body alignment`).toBe(section.body.en.length)
       expect(section.points?.ar.length ?? 0, `${section.id} points alignment`).toBe(section.points?.en.length ?? 0)
-      expect(section.matrix?.rows.ar.length ?? 0, `${section.id} matrix alignment`).toBe(section.matrix?.rows.en.length ?? 0)
+      expect(section.matrix?.columns.ar.length ?? 0, `${section.id} matrix columns alignment`).toBe(section.matrix?.columns.en.length ?? 0)
+      expect(section.matrix?.rows.ar.length ?? 0, `${section.id} matrix rows alignment`).toBe(section.matrix?.rows.en.length ?? 0)
+      expect(section.steps?.ar.length ?? 0, `${section.id} steps alignment`).toBe(section.steps?.en.length ?? 0)
+      expect(section.visual, `${section.id} must not use language-only visuals`).toBeUndefined()
     }
+    const firstFiveIds = lripModules.find(module => module.id === 'platform')?.sections
+      .slice(0, 5)
+      .map(section => section.id)
+    expect(firstFiveIds).toEqual([
+      'gis-beginner-what-is-gis',
+      'gis-beginner-data-forms',
+      'gis-beginner-kassala-map',
+      'gis-beginner-service-gap',
+      'gis-beginner-to-decision',
+    ])
+    expect(platformIntroSections.map(section => section.points?.en.length ?? 0)).toEqual([4, 0, 4, 0, 0])
+    expect(platformIntroSections.map(section => section.points?.ar.length ?? 0)).toEqual([4, 0, 4, 0, 0])
+    expect(platformIntroSections.map(section => section.matrix?.rows.en.length ?? 0)).toEqual([0, 4, 0, 0, 4])
+    expect(platformIntroSections.map(section => section.matrix?.rows.ar.length ?? 0)).toEqual([0, 4, 0, 0, 4])
+    expect(platformIntroSections.map(section => section.steps?.en.length ?? 0)).toEqual([0, 0, 0, 5, 0])
+    expect(platformIntroSections.map(section => section.steps?.ar.length ?? 0)).toEqual([0, 0, 0, 5, 0])
     for (const section of lripModules.flatMap(module => module.sections)) {
       if (!section.id.startsWith('gis-') && !section.id.startsWith('abd-')) {
         expect(section.blocks).toBeDefined()

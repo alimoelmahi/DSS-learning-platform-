@@ -168,16 +168,16 @@ const abdIntroSections: Section[] = [
   },
   {
     id: 'gis-beginner-kassala-map',
-    eyebrow: { en: 'Section 00 · Kassala demo', ar: 'القسم 00 · نموذج كسلا' },
+    eyebrow: { en: 'Section 00 · Kassala demo', ar: 'القسم 00 · مثال كسلا' },
     title: { en: 'How GIS Organises the Kassala Case', ar: 'كيف تنظم نظم المعلومات الجغرافية حالة كسلا؟' },
     body: {
       en: [
         'The Kassala platform starts from a shared reference: 93 baseline communities in Reifi Kassala. Each community can be read through demographic and sector information, then compared with mapped service and risk evidence.',
-        'The tools connect four planning questions: who lives where, which services exist, what places are difficult to reach, and what risks or vulnerabilities overlap with those conditions.',
+        'The tools connect four planning questions: who lives where, which services exist, which places are difficult to reach, and where risks or vulnerabilities overlap with those conditions.',
       ],
       ar: [
-        'تنطلق منصة كسلا من مرجع مشترك يضم 93 مجتمعاً في خط الأساس لريفي كسلا. يمكن قراءة كل مجتمع من خلال المعلومات الديمغرافية والقطاعية، ثم مقارنة موقعه مع أدلة الخدمات والمخاطر.',
-        'وتربط الأدوات أربعة أسئلة واضحة: من يعيش وأين؟ ما الخدمات الموجودة؟ أين يصعب الوصول؟ وأين تتداخل المخاطر أو أوجه الضعف مع تلك الظروف؟',
+        'تنطلق منصة كسلا من مرجع مشترك يضم 93 مجتمعاً في خط الأساس بمدينة ريفي كسلا. يمكن قراءة كل مجتمع من خلال المعلومات الديموغرافية والقطاعية، ثم مقارنته بأدلة الخدمات والمخاطر المرسومة مكانياً.',
+        'وتربط الأدوات أربعة أسئلة تخطيطية: من يعيش وأين؟ ما الخدمات المتاحة؟ أين يصعب الوصول إلى الخدمات؟ وأين تتداخل المخاطر أو أوجه الضعف مع هذه الظروف؟',
       ],
     },
     points: {
@@ -187,7 +187,7 @@ const abdIntroSections: Section[] = [
   },
   {
     id: 'gis-beginner-service-gap',
-    eyebrow: { en: 'Section 00 · Guided Kassala example', ar: 'القسم 00 · مثال كسلا الموجه' },
+    eyebrow: { en: 'Section 00 · Guided Kassala example', ar: 'القسم 00 · مثال موجه من كسلا' },
     title: { en: 'Beginner Case: Find a Possible Service Gap', ar: 'حالة للمبتدئين: اكتشاف فجوة خدمة محتملة' },
     body: {
       en: [
@@ -195,8 +195,8 @@ const abdIntroSections: Section[] = [
         'A possible service gap appears when a location has demand but lies outside the accessible area of a functioning service. That map result is a question for verification, not a final project decision.',
       ],
       ar: [
-        'استخدم تطبيق كسلا الحي للاستخلاص الفعلي. تحدد صفحة الدورة سير العمل ولا تختلق اسم مجتمع أو عدد سكان أو زمن سفر.',
-        'تظهر فجوة خدمة محتملة عندما يوجد طلب في موقع لكنه يقع خارج منطقة الوصول إلى خدمة عاملة. نتيجة الخريطة سؤال يحتاج إلى تحقق، وليست قرار مشروع نهائياً.',
+        'استخدم تطبيق كسلا الحي لاستخلاص الملاحظات الفعلية. يوضح هذا القسم خطوات العمل، ولا يختلق أسماء مجتمعات أو أعداد سكان أو أزمنة وصول.',
+        'تظهر فجوة خدمة محتملة عندما يوجد طلب في موقع يقع خارج منطقة الوصول إلى خدمة عاملة. وما يعرضه البرنامج يمثل حاجة للتحقق الميداني، ولا يمثل قراراً نهائياً لتنفيذ مشروع.',
       ],
     },
     steps: {
@@ -212,18 +212,6 @@ const abdIntroSections: Section[] = [
         'قارن موقع المجتمع مع نطاق الوصول إلى الخدمة.',
         'سجل قيم الطبقات الحية وتواريخها وتعريفاتها كما يعرضها النظام.',
         'اذكر تفسيراً محتملاً وقيداً واحداً وإجراء تحقق ميداني واحداً.'],
-    },
-    visual: {
-      file: 'gis-intro-media/slide-20-service-gap-hotspot.png',
-      files: { en: 'gis-intro-media/slide-20-service-gap-hotspot.png' },
-      alt: {
-        en: 'Original training screenshot of the Kassala Service Gap Hotspot combining a demand layer and a supply layer into a bivariate map.',
-        ar: 'مرجع مرئي من مادة التدريب يوضح أداة فجوات الخدمات في منصة كسلا.',
-      },
-      caption: {
-        en: 'Original training screenshot: the Service Gap Hotspot combines demand and supply layers. Live labels, dates and class definitions must be confirmed in the application.',
-        ar: 'تعرض مادة التدريب الأصلية دمج طبقتي الطلب والعرض. يجب تأكيد التسميات والتواريخ والفئات الحية داخل التطبيق.',
-      },
     },
     dss: 'community',
   },
