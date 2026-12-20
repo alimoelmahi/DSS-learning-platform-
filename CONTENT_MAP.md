@@ -6,8 +6,9 @@
 2. `ToT_Course_Module_09122026.docx`
 3. `ToT_Course_Module_09122026_AR.docx`
 4. `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`
-5. Live Kassala pilot landing page: https://unosat-rm.cern.ch/apps/SDN/Kassala/
-6. UNDP Design System: https://design.undp.org/
+5. `UNDP-UNOSAT_LRIP-DSS.pptx`
+6. Live Kassala pilot landing page: https://unosat-rm.cern.ch/apps/SDN/Kassala/
+7. UNDP Design System: https://design.undp.org/
 
 ## Workshop frame
 
@@ -28,7 +29,9 @@ The LRIP-DSS track is reproduced from `ToT_Course_Module_09122026.docx` and `ToT
 
 **DSS context:** The exact source frames the LRIP-DSS/GR-DSS initiative, Eastern Sudan context, participant skills, practical tools and post-training use of the manual.
 
-### 0. Introduction: The Kassala Pilot Platform
+### 0. Introduction: GIS and the Kassala Pilot Platform
+
+**GIS foundations:** What Is a Geographic Information System?, From Spatial Data to Map Layers, and The Role of GIS in Area-Based Development. These slides combine the “Role of GIS in ABD” and Assess / Design / Implement material from `UNDP-UNOSAT_LRIP-DSS.pptx` with the verified GIS, geospatial data, map layer, overlay and coordinate-reference definitions in the platform glossary.
 
 **Source sections:** Overview, Layout of the Landing Page, The Four Applications & the Story Map, How the Applications Work Together, Reading the Data Responsibly, Landing Page: YOUR TURN, and Key Takeaways.
 

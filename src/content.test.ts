@@ -65,11 +65,18 @@ describe('training content integrity', () => {
 
   it('preserves the complete bilingual LRIP-DSS ToT course material', () => {
     const lripModules = modules.filter(module => module.id !== 'grb')
-    expect(lripModules.map(module => module.sections.length)).toEqual([3, 7, 9, 8, 12, 10])
-    expect(lripModules.flatMap(module => module.sections)).toHaveLength(49)
+    expect(lripModules.map(module => module.sections.length)).toEqual([3, 10, 9, 8, 12, 10])
+    expect(lripModules.flatMap(module => module.sections)).toHaveLength(52)
+    expect(lripModules.find(module => module.id === 'platform')?.sections.slice(0, 3).map(section => section.id)).toEqual([
+      'gis-introduction',
+      'gis-data-and-layers',
+      'gis-role-in-abd',
+    ])
     for (const section of lripModules.flatMap(module => module.sections)) {
-      expect(section.blocks).toBeDefined()
-      expect(section.blocks!.length).toBeGreaterThan(0)
+      if (!section.id.startsWith('gis-')) {
+        expect(section.blocks).toBeDefined()
+        expect(section.blocks!.length).toBeGreaterThan(0)
+      }
       expect(section.body.en.length).toBeGreaterThan(0)
       expect(section.body.ar.length).toBeGreaterThan(0)
     }

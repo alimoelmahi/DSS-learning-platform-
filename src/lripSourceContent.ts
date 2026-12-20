@@ -112,6 +112,95 @@ const courseOverviewBlocks: TotBlock[] = [
   } },
 ]
 
+const gisIntroSections: Section[] = [
+  {
+    id: 'gis-introduction',
+    eyebrow: { en: 'GIS foundations', ar: 'أساسيات نظم المعلومات الجغرافية' },
+    title: { en: 'What Is a Geographic Information System?', ar: 'ما هو نظام المعلومات الجغرافية؟' },
+    body: {
+      en: [
+        'A Geographic Information System (GIS) stores, displays and analyses information connected to a location. It places related data layers on the same map so planners can examine spatial relationships.',
+        'In the Kassala DSS, GIS brings communities, population, service facilities, roads, travel-time access, hazards and vulnerability into one planning environment.',
+        'The map is not the decision. It is a structured way to ask where needs, services and risks overlap, and to test the assumptions behind a planning choice.',
+      ],
+      ar: [
+        'نظام المعلومات الجغرافية (GIS) تقنية لتخزين المعلومات المرتبطة بموقع وعرضها وتحليلها. يضع طبقات البيانات ذات الصلة على الخريطة نفسها كي يتمكن المخططون من فحص العلاقات المكانية.',
+        'في نظام دعم القرار لكسلا، يجمع GIS بيانات المجتمعات والسكان والمرافق والطرق وزمن الوصول والأخطار والضعف في بيئة تخطيط واحدة.',
+        'الخريطة ليست القرار. هي طريقة منظمة للسؤال عن الأماكن التي تتداخل فيها الاحتياجات والخدمات والمخاطر، ولاختبار الافتراضات التي تقف خلف خيار التخطيط.',
+      ],
+    },
+    points: {
+      en: ['Location: where is each feature?', 'Attributes: what information is attached to it?', 'Relationships: what is near, overlapping, connected or outside reach?', 'Decision: what should be checked, compared or prioritized?'],
+      ar: ['الموقع: أين تقع كل ظاهرة؟', 'البيانات الوصفية: ما المعلومات المرتبطة بها؟', 'العلاقات: ما القريب أو المتداخل أو المتصل أو خارج نطاق الوصول؟', 'القرار: ما الذي ينبغي التحقق منه أو مقارنته أو ترتيب أولوياته؟'],
+    },
+  },
+  {
+    id: 'gis-data-and-layers',
+    eyebrow: { en: 'GIS foundations', ar: 'أساسيات نظم المعلومات الجغرافية' },
+    title: { en: 'From Spatial Data to Map Layers', ar: 'من البيانات المكانية إلى طبقات الخريطة' },
+    body: {
+      en: [
+        'Geospatial data represent real-world information as points, lines, areas, images or grid cells. Each dataset needs a coordinate reference system and a known date, source, definition and limitation.',
+        'A map layer is one thematic dataset displayed over a shared base map. For example, schools and health facilities are points, roads are lines, localities are areas, and flood susceptibility can be represented by grid cells.',
+        'Overlay compares two or more spatial layers. It helps identify service gaps or overlapping risks, but the result depends on data quality, classification choices and the question being asked.',
+      ],
+      ar: [
+        'تمثل البيانات الجغرافية المكانية معلومات العالم الحقيقي كنقاط أو خطوط أو مساحات أو صور أو خلايا شبكية. وتحتاج كل مجموعة بيانات إلى نظام إحداثيات مرجعي معروف، وإلى تاريخ ومصدر وتعريف وحدود واضحة.',
+        'طبقة الخريطة هي مجموعة بيانات موضوعية واحدة تُعرض فوق خريطة أساس مشتركة. فالمرافق الصحية والمدارس نقاط، والطرق خطوط، والمحليات مساحات، ويمكن تمثيل قابلية الفيضانات في شبكة من الخلايا.',
+        'التراكب هو مقارنة طبقتين مكانيتين أو أكثر. وهو يساعد على تحديد فجوات الخدمات أو تداخل المخاطر، لكن النتيجة تعتمد على جودة البيانات وخيارات التصنيف والسؤال المطروح.',
+      ],
+    },
+    matrix: {
+      columns: { en: ['Spatial form', 'Kassala example', 'Planning question'], ar: ['الشكل المكاني', 'مثال من كسلا', 'سؤال التخطيط'] },
+      rows: {
+        en: [
+          ['Point', 'Health facility, school, water point or community location', 'Where is the feature, and what is known about it?'],
+          ['Line', 'Road or route', 'How are places connected, and what routes are available?'],
+          ['Area', 'Locality or administrative boundary', 'Which population and services fall within the planning area?'],
+          ['Raster / grid', 'Flood susceptibility or another continuous surface', 'Which locations fall in higher or lower hazard classes?'],
+        ],
+        ar: [
+          ['نقطة', 'مرفق صحي أو مدرسة أو نقطة مياه أو موقع مجتمع', 'أين تقع الظاهرة وما المعلومات المعروفة عنها؟'],
+          ['خط', 'طريق أو مسار', 'كيف ترتبط الأماكن وما المسارات المتاحة؟'],
+          ['مساحة', 'محلية أو حد إداري', 'أي السكان والخدمات تقع ضمن منطقة التخطيط؟'],
+          ['نقطية / شبكة', 'قابلية الفيضانات أو سطح مكاني متصل آخر', 'أي المواقع تقع في فئات أخطار أعلى أو أقل؟'],
+        ],
+      },
+    },
+  },
+  {
+    id: 'gis-role-in-abd',
+    eyebrow: { en: 'GIS and area-based development', ar: 'نظم المعلومات الجغرافية والتنمية القائمة على المناطق' },
+    title: { en: 'The Role of GIS in Area-Based Development', ar: 'دور نظم المعلومات الجغرافية في التنمية القائمة على المناطق' },
+    body: {
+      en: [
+        'The LRIP-DSS material uses GIS to help confirm or challenge assumptions arising from staff experience and local knowledge. It does not replace local knowledge or consultation; it provides a visible evidence base for discussing them.',
+        'GIS supports the same planning cycle at three stages: assess the context, design and compare options, then implement and monitor progress.',
+      ],
+      ar: [
+        'تستخدم مواد LRIP-DSS نظم المعلومات الجغرافية للمساعدة في تأكيد الافتراضات الناتجة عن خبرة الموظفين والمعرفة المحلية أو تحديها. وهي لا تستبدل المعرفة المحلية أو التشاور، بل توفر قاعدة أدلة مرئية لمناقشتها.',
+        'تدعم نظم المعلومات الجغرافية دورة التخطيط نفسها في ثلاث مراحل: تقييم السياق، وتصميم البدائل ومقارنتها، ثم التنفيذ ومتابعة التقدم.',
+      ],
+    },
+    matrix: {
+      columns: { en: ['Planning stage', 'Spatial question', 'GIS use in this training'], ar: ['مرحلة التخطيط', 'السؤال المكاني', 'استخدام GIS في هذا التدريب'] },
+      rows: {
+        en: [
+          ['Assess', 'What borders, communities, services, resources, hazards and vulnerabilities shape the area?', 'Combine layers, screen hotspots and verify the local context.'],
+          ['Design', 'Which intervention or area should be prioritized, and under which criteria and weights?', 'Use spatial targeting and MCDA to compare transparent scenarios.'],
+          ['Implement', 'Are the priority, service gap and risk patterns changing?', 'Re-run the same layers and indicators to monitor progress and adjust the response.'],
+        ],
+        ar: [
+          ['التقييم', 'ما الحدود والمجتمعات والخدمات والموارد والأخطار وأوجه الضعف التي تشكل المنطقة؟', 'دمج الطبقات، وفحص البؤر، والتحقق من السياق المحلي.'],
+          ['التصميم', 'أي تدخل أو منطقة ينبغي ترتيب أولوياتها، وبأي معايير وأوزان؟', 'استخدام الاستهداف المكاني وتحليل MCDA لمقارنة سيناريوهات شفافة.'],
+          ['التنفيذ', 'هل تتغير أنماط الأولوية وفجوات الخدمات والمخاطر؟', 'إعادة تشغيل الطبقات والمؤشرات نفسها لمتابعة التقدم وتعديل الاستجابة.'],
+        ],
+      },
+    },
+    dss: 'landing',
+  },
+]
+
 const courseGoalBlocks: TotBlock[] = [
   { type: 'paragraph', text: {
     en: 'By the end of the three-day workshop, participants are expected to achieve the following outcomes:',
@@ -147,7 +236,8 @@ const courseGoalBlocks: TotBlock[] = [
   } },
 ]
 
-const createSections = (config: ModuleConfig): Section[] => totCourseSections
+const createSections = (config: ModuleConfig): Section[] => {
+  const sourceSections = totCourseSections
   .slice(config.sectionStart, config.sectionEnd)
   .map((source, offset) => {
     const index = config.sectionStart + offset
@@ -169,6 +259,8 @@ const createSections = (config: ModuleConfig): Section[] => totCourseSections
       ...(config.dss && (isExercise || offset === 0) ? { dss: dssTargets[config.dss] } : {}),
     }
   })
+  return config.id === 'platform' ? [...gisIntroSections, ...sourceSections] : sourceSections
+}
 
 const moduleConfigs: ModuleConfig[] = [
   {
@@ -241,8 +333,12 @@ export const lripSourceModules: CourseModule[] = moduleConfigs.map(config => ({
   },
   required: config.required,
   source: {
-    en: 'ToT_Course_Module_09122026.docx. Course text, tables, figures, exercises and key takeaways are reproduced in source order.',
-    ar: 'الملف ToT_Course_Module_09122026_AR.docx. أُعيد عرض نص الدورة والجداول والأشكال والتمارين والنقاط الرئيسية بترتيب المصدر.',
+    en: config.id === 'platform'
+      ? 'ToT_Course_Module_09122026.docx plus the GIS role material in UNDP-UNOSAT_LRIP-DSS.pptx and the verified GIS glossary definitions.'
+      : 'ToT_Course_Module_09122026.docx. Course text, tables, figures, exercises and key takeaways are reproduced in source order.',
+    ar: config.id === 'platform'
+      ? 'الملف ToT_Course_Module_09122026_AR.docx إضافة إلى مواد دور GIS في عرض UNDP-UNOSAT_LRIP-DSS وتعريفات المصطلحات الجغرافية المراجعة.'
+      : 'الملف ToT_Course_Module_09122026_AR.docx. أُعيد عرض نص الدورة والجداول والأشكال والتمارين والنقاط الرئيسية بترتيب المصدر.',
   },
   sections: createSections(config),
 }))
