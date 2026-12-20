@@ -75,15 +75,24 @@ describe('training content integrity', () => {
       'gis-beginner-to-decision',
     ])
     const platformIntroSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5) ?? []
+    const kassalaCase = platformIntroSections.find(section => section.id === 'gis-beginner-kassala-map')
     const serviceGapCase = platformIntroSections.find(section => section.id === 'gis-beginner-service-gap')
-    expect(serviceGapCase?.visual).toBeUndefined()
+    expect(kassalaCase?.visual?.files?.en).toBe('gis-intro-media/slide-10-demand-supply-gap.png')
+    expect(kassalaCase?.visual?.files?.ar).toBeUndefined()
+    expect(serviceGapCase?.visual?.files?.en).toBe('gis-intro-media/slide-20-service-gap-hotspot.png')
+    expect(serviceGapCase?.visual?.files?.ar).toBeUndefined()
     for (const section of platformIntroSections) {
       expect(section.body.ar.length, `${section.id} body alignment`).toBe(section.body.en.length)
       expect(section.points?.ar.length ?? 0, `${section.id} points alignment`).toBe(section.points?.en.length ?? 0)
       expect(section.matrix?.columns.ar.length ?? 0, `${section.id} matrix columns alignment`).toBe(section.matrix?.columns.en.length ?? 0)
       expect(section.matrix?.rows.ar.length ?? 0, `${section.id} matrix rows alignment`).toBe(section.matrix?.rows.en.length ?? 0)
       expect(section.steps?.ar.length ?? 0, `${section.id} steps alignment`).toBe(section.steps?.en.length ?? 0)
-      expect(section.visual, `${section.id} must not use language-only visuals`).toBeUndefined()
+      if (section.id === 'gis-beginner-kassala-map' || section.id === 'gis-beginner-service-gap') {
+        expect(section.visual?.files?.en, `${section.id} English source visual`).toBeTruthy()
+        expect(section.visual?.files?.ar, `${section.id} Arabic native equivalent`).toBeUndefined()
+      } else {
+        expect(section.visual, `${section.id} native beginner layout`).toBeUndefined()
+      }
     }
     const firstFiveIds = lripModules.find(module => module.id === 'platform')?.sections
       .slice(0, 5)

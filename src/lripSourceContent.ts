@@ -184,6 +184,18 @@ const abdIntroSections: Section[] = [
       en: ['Community Baseline: who and what is there?', 'Spatial Targeting: where are services hard to reach?', 'Risk Hotspot: where do hazard and vulnerability overlap?', 'MCDA: which intervention options compare best?'],
       ar: ['خط الأساس المجتمعي: من يوجد وما الموجود؟', 'الاستهداف المكاني: أين يصعب الوصول إلى الخدمات؟', 'بؤر المخاطر: أين تتداخل الأخطار والضعف؟', 'MCDA: أي خيارات التدخل أفضل عند المقارنة؟'],
     },
+    visual: {
+      file: 'gis-intro-media/slide-10-demand-supply-gap.png',
+      files: { en: 'gis-intro-media/slide-10-demand-supply-gap.png' },
+      alt: {
+        en: 'Original English training diagram showing demand points, a service-access catchment, and settlements outside the one-hour reach.',
+        ar: 'المخطط العربي المكافئ يوضح طبقة الطلب ونطاق الوصول وإخلاء الفجوة الخدمية.',
+      },
+      caption: {
+        en: 'Original training visual: map demand, add service supply, then read the remaining service-access gap.',
+        ar: 'نسخة عربية مكافئة: عرض الطلب، ثم العرض الخدمي، ثم قراءة فجوة الوصول المتبقية.',
+      },
+    },
   },
   {
     id: 'gis-beginner-service-gap',
@@ -212,6 +224,18 @@ const abdIntroSections: Section[] = [
         'قارن موقع المجتمع مع نطاق الوصول إلى الخدمة.',
         'سجل قيم الطبقات الحية وتواريخها وتعريفاتها كما يعرضها النظام.',
         'اذكر تفسيراً محتملاً وقيداً واحداً وإجراء تحقق ميداني واحداً.'],
+    },
+    visual: {
+      file: 'gis-intro-media/slide-20-service-gap-hotspot.png',
+      files: { en: 'gis-intro-media/slide-20-service-gap-hotspot.png' },
+      alt: {
+        en: 'Original English training screenshot of the Kassala Service Gap Hotspot combining demand and supply into a bivariate map.',
+        ar: 'المخطط العربي المكافئ يوضح دمج الطلب والعرض ضمن خطوات قراءة فجوة الخدمة.',
+      },
+      caption: {
+        en: 'Original training screenshot: the Service Gap Hotspot combines demand and supply layers. Confirm live labels and definitions in the application.',
+        ar: 'نسخة عربية مكافئة: دمج طبقتي الطلب والعرض مع التأكيد على القيم والتعريفات الحية في التطبيق.',
+      },
     },
     dss: 'community',
   },

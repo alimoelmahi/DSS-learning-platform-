@@ -651,8 +651,8 @@ function ModuleView({ language, module, section: sourceSection, mode, completed,
 
         {!isSourceVisualSlide && section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p><EditorialEmphasis text={point} /></p></div>)}</div>}
 
-        {section.id === 'gis-beginner-kassala-map' && <GisLayerIllustration language={language} />}
-        {section.id === 'gis-beginner-service-gap' && <ServiceGapIllustration language={language} />}
+        {section.id === 'gis-beginner-kassala-map' && language === 'ar' && <GisLayerIllustration />}
+        {section.id === 'gis-beginner-service-gap' && language === 'ar' && <ServiceGapIllustration />}
 
         {scenarios[section.id] && <ScenarioExercise key={section.id} sectionId={section.id} scenario={scenarios[section.id]} language={language} />}
         {section.steps && !scenarios[section.id] && <div className="exercise-panel"><div className="panel-label"><Target size={19} />{t.exercise}</div><ol>{section.steps[language].map((step, index) => <li key={step}><span>{index + 1}</span><p><EditorialEmphasis text={step} /></p></li>)}</ol></div>}
@@ -727,72 +727,39 @@ function PresenterContentEditor({ section, language, existing, onClose, onSave, 
   </div>
 }
 
-function ServiceGapIllustration({ language }: { language: Language }) {
-  const copy = language === 'ar'
-    ? {
-        title: 'كيف تدمج أداة فجوات الخدمات طبقتي الطلب والعرض',
-        stages: [
-          ['اختيار طبقة الطلب', 'مثال: السكان أو الفئات السكانية التي تحتاج إلى خدمة'],
-          ['اختيار طبقة العرض', 'مثال: نطاق الوصول إلى مرفق عامل بحسب زمن السفر'],
-          ['دمج الطلب والعرض', 'تصنف الخريطة كل موقع وفق الطلب والوصول معاً'],
-          ['قراءة النتيجة', 'التصنيف يوجه إلى تحقق أعمق ولا يمثل قراراً نهائياً بمفرده'],
-        ],
-      }
-    : {
-        title: 'How the Service Gap tool combines demand and supply',
-        stages: [
-          ['Choose the demand layer', 'Example: population or population groups needing a service'],
-          ['Choose the supply layer', 'Example: access to a functioning facility by travel time'],
-          ['Combine demand and supply', 'The map classifies each location by demand and access together'],
-          ['Read the result', 'The output guides deeper verification; it is not a final decision'],
-        ],
-      }
+function ServiceGapIllustration() {
+  const stages = [
+    ['اختيار طبقة الطلب', 'مثال: السكان أو الفئات السكانية التي تحتاج إلى خدمة'],
+    ['اختيار طبقة العرض', 'مثال: نطاق الوصول إلى مرفق عامل بحسب زمن السفر'],
+    ['دمج الطلب والعرض', 'تصنف الخريطة كل موقع وفق الطلب والوصول معاً'],
+    ['قراءة النتيجة', 'التصنيف يوجه إلى تحقق أعمق ولا يمثل قراراً نهائياً بمفرده'],
+  ]
 
   return <figure className="service-gap-ar" aria-labelledby="service-gap-ar-title">
-    <figcaption id="service-gap-ar-title">{copy.title}</figcaption>
+    <figcaption id="service-gap-ar-title">كيف تدمج أداة فجوات الخدمات طبقتي الطلب والعرض</figcaption>
     <div className="service-gap-ar-grid">
-      {copy.stages.map(([name, detail], index) => <div className={index === 3 ? 'service-gap-ar-result' : ''} key={name}>
+      {stages.map(([name, detail], index) => <div className={index === 3 ? 'service-gap-ar-result' : ''} key={name}>
         <span>{String(index + 1).padStart(2, '0')}</span><strong>{name}</strong><p>{detail}</p>
       </div>)}
     </div>
   </figure>
 }
 
-function GisLayerIllustration({ language }: { language: Language }) {
-  const copy = language === 'ar'
-    ? {
-        title: 'كيف تبني طبقات الطلب والعرض خريطة فجوة الخدمة',
-        label: 'الخطوات',
-        labelTitle: 'نفس السؤال في ثلاثة عروض',
-        stages: [
-          { number: '01', name: 'الطلب', detail: 'أين يعيش السكان وما حاجاتهم؟', tone: 'people' },
-          { number: '02', name: 'العرض', detail: 'ما المرفق العامل ونطاق الوصول إليه؟', tone: 'services' },
-          { number: '03', name: 'الفجوة', detail: 'أين يظل الطلب من دون وصول كافٍ؟', tone: 'risk' },
-        ],
-        resultLabel: 'النتيجة',
-        resultTitle: 'قائمة بالمستوطنات التي تحتاج إلى تحقق مكاني وخدمي أدق',
-      }
-    : {
-        title: 'How demand and supply layers build a service-gap map',
-        label: 'STEPS',
-        labelTitle: 'The same question in three views',
-        stages: [
-          { number: '01', name: 'Demand', detail: 'Where do people live, and what do they need?', tone: 'people' },
-          { number: '02', name: 'Supply', detail: 'Which functioning facility and access area are available?', tone: 'services' },
-          { number: '03', name: 'Gap', detail: 'Where does demand remain without adequate access?', tone: 'risk' },
-        ],
-        resultLabel: 'RESULT',
-        resultTitle: 'A list of settlements needing closer spatial and service verification',
-      }
+function GisLayerIllustration() {
+  const stages = [
+    { number: '01', name: 'الطلب', detail: 'أين يعيش السكان وما حاجاتهم؟', tone: 'people' },
+    { number: '02', name: 'العرض', detail: 'ما المرفق العامل ونطاق الوصول إليه؟', tone: 'services' },
+    { number: '03', name: 'الفجوة', detail: 'أين يظل الطلب من دون وصول كافٍ؟', tone: 'risk' },
+  ]
 
   return <figure className="gis-layer-chart gis-gap-chart" aria-labelledby="gis-layer-title">
-    <figcaption id="gis-layer-title">{copy.title}</figcaption>
+    <figcaption id="gis-layer-title">كيف تبني طبقات الطلب والعرض خريطة فجوة الخدمة</figcaption>
     <div className="gis-layer-stack">
-      <div className="gis-layer-label"><span>{copy.label}</span><strong>{copy.labelTitle}</strong></div>
-      {copy.stages.map(stage => <div className={`gis-map-layer layer-${stage.tone}`} key={stage.number}>
+      <div className="gis-layer-label"><span>الخطوات</span><strong>نفس السؤال في ثلاثة عروض</strong></div>
+      {stages.map(stage => <div className={`gis-map-layer layer-${stage.tone}`} key={stage.number}>
         <span>{stage.number}</span><div><strong>{stage.name}</strong><small>{stage.detail}</small></div>
       </div>)}
-      <div className="gis-layer-result"><span>{copy.resultLabel}</span><strong>{copy.resultTitle}</strong></div>
+      <div className="gis-layer-result"><span>النتيجة</span><strong>قائمة بالمستوطنات التي تحتاج إلى تحقق مكاني وخدمي أدق</strong></div>
     </div>
   </figure>
 }
