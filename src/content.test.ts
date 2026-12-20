@@ -77,6 +77,24 @@ describe('training content integrity', () => {
     const platformIntroSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5) ?? []
     const kassalaCase = platformIntroSections.find(section => section.id === 'gis-beginner-kassala-map')
     const serviceGapCase = platformIntroSections.find(section => section.id === 'gis-beginner-service-gap')
+    expect(kassalaCase?.title).toEqual({
+      en: 'How GIS Organises the Kassala Case',
+      ar: 'كيف تنظم نظم المعلومات الجغرافية حالة كسلا؟',
+    })
+    expect(kassalaCase?.body).toEqual({
+      en: [
+        'The Kassala platform starts from a shared reference: 93 baseline communities in Reifi Kassala. Each community can be read through demographic and sector information, then compared with mapped service and risk evidence.',
+        'The tools connect four planning questions: who lives where, which services exist, which places are difficult to reach, and where risks or vulnerabilities overlap with those conditions.',
+      ],
+      ar: [
+        'تنطلق منصة كسلا من مرجع مشترك يضم 93 مجتمعاً في خط الأساس بمحلية ريفي كسلا. يمكن قراءة كل مجتمع من خلال المعلومات الديموغرافية والقطاعية، ثم مقارنته بأدلة الخدمات والمخاطر المرسومة مكانياً.',
+        'وتربط الأدوات أربعة أسئلة تخطيطية: من يعيش وأين؟ ما الخدمات المتاحة؟ أين يصعب الوصول إلى الخدمات؟ وأين تتداخل المخاطر أو أوجه الضعف مع هذه الظروف؟',
+      ],
+    })
+    expect(kassalaCase?.points).toEqual({
+      en: ['Community Baseline: who and what is there?', 'Spatial Targeting: where are services hard to reach?', 'Risk Hotspot: where do hazard and vulnerability overlap?', 'MCDA: which intervention options compare best?'],
+      ar: ['خط الأساس المجتمعي: من يوجد وما الموجود؟', 'الاستهداف المكاني: أين يصعب الوصول إلى الخدمات؟', 'بؤر المخاطر: أين تتداخل الأخطار والضعف؟', 'MCDA: أي خيارات التدخل أفضل عند المقارنة؟'],
+    })
     expect(kassalaCase?.visual?.files?.en).toBe('gis-intro-media/slide-10-demand-supply-gap.png')
     expect(kassalaCase?.visual?.files?.ar).toBeUndefined()
     expect(serviceGapCase?.visual?.files?.en).toBe('gis-intro-media/slide-20-service-gap-hotspot.png')

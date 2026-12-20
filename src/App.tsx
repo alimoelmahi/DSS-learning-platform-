@@ -747,19 +747,20 @@ function ServiceGapIllustration() {
 
 function GisLayerIllustration() {
   const stages = [
-    { number: '01', name: 'الطلب', detail: 'أين يعيش السكان وما حاجاتهم؟', tone: 'people' },
-    { number: '02', name: 'العرض', detail: 'ما المرفق العامل ونطاق الوصول إليه؟', tone: 'services' },
-    { number: '03', name: 'الفجوة', detail: 'أين يظل الطلب من دون وصول كافٍ؟', tone: 'risk' },
+    { number: '01', name: 'أين يعيش الأشخاص', detail: 'أين يعيش السكان وما عددهم؟', tone: 'people' },
+    { number: '02', name: 'مدى وصول الخدمة', detail: 'كم المسافة التي يستطيع الشخص قطعها للوصول إلى أقرب مرفق خلال ساعة باتباع الطرق الفعلية؟', tone: 'services' },
+    { number: '03', name: 'الفجوة', detail: 'المستوطنات الواقعة خارج نطاق الساعة هي القائمة التي يحتاجها المخطط.', tone: 'risk' },
   ]
 
   return <figure className="gis-layer-chart gis-gap-chart" aria-labelledby="gis-layer-title">
-    <figcaption id="gis-layer-title">كيف تبني طبقات الطلب والعرض خريطة فجوة الخدمة</figcaption>
+    <figcaption id="gis-layer-title">أين توجد الحاجة؟ وما مدى وصول الخدمات؟</figcaption>
+    <p className="gis-layer-question">أين يعيش الأشخاص الذين يحتاجون إلى الخدمة؟ وما مدى وصولها إليهم؟ لا يمكن الإجابة عن السؤال الثاني إلا باستخدام الخريطة.</p>
     <div className="gis-layer-stack">
-      <div className="gis-layer-label"><span>الخطوات</span><strong>نفس السؤال في ثلاثة عروض</strong></div>
+      <div className="gis-layer-label"><span>الخطوات</span><strong>نفس السؤال في ثلاثة عُرضات مكانية</strong></div>
       {stages.map(stage => <div className={`gis-map-layer layer-${stage.tone}`} key={stage.number}>
         <span>{stage.number}</span><div><strong>{stage.name}</strong><small>{stage.detail}</small></div>
       </div>)}
-      <div className="gis-layer-result"><span>النتيجة</span><strong>قائمة بالمستوطنات التي تحتاج إلى تحقق مكاني وخدمي أدق</strong></div>
+      <div className="gis-layer-result"><span>النتيجة</span><strong>21 من أصل 26 مستوطنة تقع خارج نطاق الوصول خلال ساعة</strong></div>
     </div>
   </figure>
 }

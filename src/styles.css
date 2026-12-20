@@ -253,7 +253,8 @@ footer .text-button { color: white; }
 .term-emphasis { color: #0069a6; font-weight: 800; background: #eef6f9; box-shadow: inset 0 -2px 0 rgba(255, 184, 28, .45); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 2px; unicode-bidi: plaintext; }
 :root[dir='rtl'] .term-emphasis.term-latin { margin-inline: 2px; direction: ltr; unicode-bidi: isolate; }
 .gis-layer-chart { margin: 34px 0; padding: 26px; border: 1px solid #cbd7db; background: #edf4f5; }
-.gis-layer-chart figcaption { margin: 0 0 20px; color: #173d4c; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+.gis-layer-chart figcaption { margin: 0 0 8px; color: #173d4c; font-size: 13px; font-weight: 800; }
+.gis-layer-question { margin: 0 0 20px; color: #52666f; font-size: 11px; line-height: 1.7; }
 .gis-layer-stack { display: grid; grid-template-columns: minmax(180px, .55fr) minmax(0, 1.45fr); gap: 1px 18px; background: transparent; }
 .gis-layer-label { grid-column: 1; grid-row: 1 / 7; align-self: center; padding: 22px; border-inline-start: 5px solid var(--cyan); background: white; }
 .gis-layer-label span, .gis-layer-result > span { display: block; color: var(--blue); font-size: 10px; font-weight: 800; text-transform: uppercase; }
