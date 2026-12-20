@@ -271,23 +271,30 @@ footer .text-button { color: white; }
 .gis-layer-result { grid-column: 2; margin-top: 10px; padding: 18px; background: #142b36; color: white; border-inline-start: 5px solid var(--gold); }
 .gis-layer-result > span { color: #8bd7e4; }
 .gis-layer-result > strong { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; }
-:root[dir='rtl'] .gis-map-layer { text-align: right; direction: rtl; }
-:root[dir='rtl'] .gis-map-layer strong, :root[dir='rtl'] .gis-map-layer small { text-align: right; unicode-bidi: plaintext; }
-:root[dir='rtl'] .lesson-body { text-align: right; }
-:root[dir='rtl'] .lesson-body .editorial-copy > .lead { line-height: 1.95; text-align: right; }
-:root[dir='rtl'] .lesson-body .undp-bullet-list li { line-height: 1.9; text-align: right; }
-:root[dir='rtl'] .editorial-lesson h1 { max-width: 100%; text-align: right; line-height: 1.3; text-wrap: pretty; }
-:root[dir='rtl'] .editorial-lesson .eyebrow { justify-content: flex-start; text-align: right; }
+:root[dir='rtl'] .gis-map-layer { text-align: start; }
+:root[dir='rtl'] .lesson-body .editorial-copy > .lead { line-height: 1.95; }
+:root[dir='rtl'] .lesson-body .undp-bullet-list li { line-height: 1.9; }
+:root[dir='rtl'] .gis-intro-lesson h1 { max-width: none; width: 100%; margin-inline: 0; text-align: right; line-height: 1.35; text-wrap: balance; }
+:root[dir='rtl'] .gis-intro-lesson .eyebrow { display: block; text-align: right; }
+:root[dir='rtl'] .gis-intro-lesson .lesson-body { text-align: right; }
+:root[dir='rtl'] .gis-intro-lesson .editorial-copy, :root[dir='rtl'] .gis-intro-lesson .lead, :root[dir='rtl'] .gis-intro-lesson .undp-bullet-list, :root[dir='rtl'] .gis-intro-lesson .point-grid, :root[dir='rtl'] .gis-intro-lesson .grb-matrix, :root[dir='rtl'] .gis-intro-lesson .exercise-panel { direction: rtl; text-align: right; }
+:root[dir='rtl'] .gis-intro-lesson .point-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root[dir='rtl'] .gis-intro-lesson .point-grid > div { grid-template-columns: 1fr 42px; text-align: right; }
+:root[dir='rtl'] .gis-intro-lesson .point-grid > div > span { grid-column: 2; grid-row: 1; }
+:root[dir='rtl'] .gis-intro-lesson .point-grid > div > p { grid-column: 1; grid-row: 1; }
+:root[dir='rtl'] .gis-intro-lesson .grb-matrix-head, :root[dir='rtl'] .gis-intro-lesson .grb-matrix-row { direction: rtl; }
+:root[dir='rtl'] .gis-intro-lesson .grb-matrix p, :root[dir='rtl'] .gis-intro-lesson .grb-matrix strong { text-align: right; }
+:root[dir='rtl'] .gis-intro-lesson .exercise-panel li { grid-template-columns: 1fr 38px; text-align: right; }
+:root[dir='rtl'] .gis-intro-lesson .exercise-panel li::before { grid-column: 2; grid-row: 1; }
+:root[dir='rtl'] .gis-intro-lesson .exercise-panel li > p { grid-column: 1; grid-row: 1; }
 .service-gap-ar { margin: 34px 0; padding: 26px; background: #edf5f7; border: 1px solid #cbd7db; }
-.service-gap-ar figcaption { margin-bottom: 20px; color: #173d4c; font-size: 13px; font-weight: 800; text-align: start; }
-.service-gap-ar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; direction: ltr; text-align: start; }
-.service-gap-ar-grid > div { min-height: 150px; padding: 20px; background: white; border-top: 4px solid var(--cyan); text-align: start; }
-:root[dir='rtl'] .service-gap-ar figcaption, :root[dir='rtl'] .service-gap-ar-grid, :root[dir='rtl'] .service-gap-ar-grid > div { direction: rtl; text-align: right; }
-.service-gap-ar-grid > div > span { display: inline-grid; width: 34px; height: 34px; place-items: center; background: var(--blue); color: white; font-size: 10px; font-weight: 800; margin-inline-start: 2px; }
+.service-gap-ar figcaption { margin-bottom: 20px; color: #173d4c; font-size: 13px; font-weight: 800; text-align: right; }
+.service-gap-ar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; direction: rtl; }
+.service-gap-ar-grid > div { min-height: 150px; padding: 20px; background: white; border-top: 4px solid var(--cyan); text-align: right; }
+.service-gap-ar-grid > div > span { display: inline-grid; width: 34px; height: 34px; place-items: center; background: var(--blue); color: white; font-size: 10px; font-weight: 800; }
 .service-gap-ar-grid strong { display: block; margin-top: 13px; color: #173d4c; font-size: 15px; }
 .service-gap-ar-grid p { margin: 8px 0 0; color: #52666f; font-size: 12px; line-height: 1.7; }
 .service-gap-ar-grid .service-gap-ar-result { border-top-color: var(--gold); background: #fff8e4; }
-:root[dir='rtl'] .grb-matrix-head strong, :root[dir='rtl'] .grb-matrix-row p { text-align: right; }
 .training-layer-visual { width: min(1160px, calc(100vw - 80px)); margin-inline: calc(50% - min(580px, (100vw - 80px) / 2)); padding: 0; }
 .training-layer-visual img { width: 100%; max-height: none; object-fit: contain; }
 .training-layer-visual figcaption { padding: 0 14px 12px; }
@@ -646,6 +653,8 @@ footer .text-button { color: white; }
   .service-gap-ar { padding: 18px; }
   .service-gap-ar-grid { grid-template-columns: 1fr; }
   .gis-layer-stack { grid-template-columns: 1fr; }
+  :root[dir='rtl'] .gis-intro-lesson .point-grid { grid-template-columns: 1fr; }
+  :root[dir='rtl'] .gis-intro-lesson .grb-matrix-row { direction: rtl; }
   .gis-layer-label, .gis-map-layer, .gis-layer-result { grid-column: 1; grid-row: auto; }
   .gis-map-layer { min-height: 72px; }
   .presenter-login { padding: 36px 24px 28px; }

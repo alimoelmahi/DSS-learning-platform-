@@ -614,7 +614,7 @@ function ModuleView({ language, module, section: sourceSection, mode, completed,
       </div>
     </aside>}
 
-    <article className={`${fullscreen ? 'lesson lesson-fullscreen' : 'lesson'} editorial-lesson${module.id === 'grb' ? ' grb-lesson' : ' lrip-lesson'}`}>
+    <article className={`${fullscreen ? 'lesson lesson-fullscreen' : 'lesson'} editorial-lesson${module.id === 'grb' ? ' grb-lesson' : ' lrip-lesson'}${module.id === 'platform' ? ' gis-intro-lesson' : ''}`}>
       <div className="lesson-topline">
         <span>{module.number} / {isTrainer ? `${slideIndex + 1} / ${slideTotal}` : `${sectionIndex + 1} / ${module.sections.length}`}</span>
         <div>{isTrainer && <button className="icon-button" onClick={() => setContentEditing(true)} title={language === 'ar' ? 'تعديل محتوى الشريحة' : 'Edit slide content'}><Pencil /></button>}{isTrainer && <button className="icon-button" onClick={() => setTrainerNotes(!trainerNotes)} title={trainerNotes ? t.hideNotes : t.showNotes}><FileQuestion /></button>}{isTrainer && <button className="icon-button" onClick={() => {
