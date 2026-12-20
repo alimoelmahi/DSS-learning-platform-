@@ -75,8 +75,12 @@ describe('training content integrity', () => {
       'gis-beginner-to-decision',
     ])
     const platformIntroSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5) ?? []
+    const serviceGapCase = platformIntroSections.find(section => section.id === 'gis-beginner-service-gap')
+    expect(serviceGapCase?.visual?.files?.en).toBe('gis-intro-media/slide-20-service-gap-hotspot.png')
+    expect(serviceGapCase?.visual?.files?.ar).toBeUndefined()
     for (const section of platformIntroSections) {
-      expect(section.visual, `${section.id} native beginner layout`).toBeUndefined()
+      if (section.id !== 'gis-beginner-service-gap') expect(section.visual, `${section.id} native beginner layout`).toBeUndefined()
+      else expect(section.visual?.files?.en).toBe('gis-intro-media/slide-20-service-gap-hotspot.png')
       expect(section.body.ar.length, `${section.id} body alignment`).toBe(section.body.en.length)
       expect(section.points?.ar.length ?? 0, `${section.id} points alignment`).toBe(section.points?.en.length ?? 0)
       expect(section.matrix?.rows.ar.length ?? 0, `${section.id} matrix alignment`).toBe(section.matrix?.rows.en.length ?? 0)

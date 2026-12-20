@@ -24,6 +24,8 @@ The UNDP logo asset in `public/undp-logo.svg` is the official UNDP mark obtained
 
 The LRIP-DSS track reproduces the text, tables, exercises and 36 embedded figures from `ToT_Course_Module_09122026.docx` and its Arabic source. The embedded figures are stored in `public/tot-course-media/` and remain adjacent to their original source captions in the lesson sequence. The source DOCX files are private project documents and are not republished.
 
+`public/gis-intro-media/slide-10-demand-supply-gap.png` and `slide-20-service-gap-hotspot.png` are exported from project-owned `UNDP-UNOSAT_LRIP-DSS.pptx`. They are displayed in English mode, while Arabic uses translated native text and chart components to preserve readable RTL alignment.
+
 The EQUANOMICS/GRB track preserves the Arabic content and 51-item sequence from `UNDP EQUANOMICS Pitch Sudan October 2026.pptx`, paired with English translation. It is rendered entirely with the platform's native learning components; original PowerPoint slide artwork is not published in the site bundle.
 
 Confirm redistribution rights with the project owner before wider reuse beyond this training product.

@@ -727,6 +727,11 @@ function PresenterContentEditor({ section, language, existing, onClose, onSave, 
 }
 
 function GisLayerIllustration({ language }: { language: Language }) {
+  if (language === 'en') return <figure className="lesson-visual training-layer-visual">
+    <img src={`${import.meta.env.BASE_URL}gis-intro-media/slide-10-demand-supply-gap.png`} alt="Original training diagram showing demand points, a service-access catchment, and settlements outside the one-hour reach" loading="lazy" />
+    <figcaption>Original training visual: map demand, add service supply, then read the remaining service-access gap.</figcaption>
+  </figure>
+
   const layers = language === 'ar'
     ? [
         { number: '05', name: 'الأخطار والضعف', detail: 'الفيضان والنزوح وهشاشة الأوضاع', tone: 'risk' },

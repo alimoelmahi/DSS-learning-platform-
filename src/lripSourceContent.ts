@@ -213,6 +213,18 @@ const abdIntroSections: Section[] = [
         'سجل قيم الطبقات الحية وتواريخها وتعريفاتها كما يعرضها النظام.',
         'اذكر تفسيراً محتملاً وقيداً واحداً وإجراء تحقق ميداني واحداً.'],
     },
+    visual: {
+      file: 'gis-intro-media/slide-20-service-gap-hotspot.png',
+      files: { en: 'gis-intro-media/slide-20-service-gap-hotspot.png' },
+      alt: {
+        en: 'Original training screenshot of the Kassala Service Gap Hotspot combining a demand layer and a supply layer into a bivariate map.',
+        ar: 'مرجع مرئي من مادة التدريب يوضح أداة فجوات الخدمات في منصة كسلا.',
+      },
+      caption: {
+        en: 'Original training screenshot: the Service Gap Hotspot combines demand and supply layers. Live labels, dates and class definitions must be confirmed in the application.',
+        ar: 'تعرض مادة التدريب الأصلية دمج طبقتي الطلب والعرض. يجب تأكيد التسميات والتواريخ والفئات الحية داخل التطبيق.',
+      },
+    },
     dss: 'community',
   },
   {

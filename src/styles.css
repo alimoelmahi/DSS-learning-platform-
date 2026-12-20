@@ -274,6 +274,11 @@ footer .text-button { color: white; }
 :root[dir='rtl'] .gis-map-layer { text-align: start; }
 :root[dir='rtl'] .lesson-body .editorial-copy > .lead { line-height: 1.95; }
 :root[dir='rtl'] .lesson-body .undp-bullet-list li { line-height: 1.9; }
+:root[dir='rtl'] .editorial-lesson h1 { max-width: 100%; text-align: right; line-height: 1.28; text-wrap: balance; }
+:root[dir='rtl'] .editorial-lesson .eyebrow { justify-content: flex-start; text-align: right; }
+.training-layer-visual { width: min(1160px, calc(100vw - 80px)); margin-inline: calc(50% - min(580px, (100vw - 80px) / 2)); padding: 0; }
+.training-layer-visual img { width: 100%; max-height: none; object-fit: contain; }
+.training-layer-visual figcaption { padding: 0 14px 12px; }
 .editorial-lesson .point-grid { gap: 12px; border: 0; margin-top: 32px; }
 .editorial-lesson .point-grid > div { min-height: 116px; padding: 22px 20px; grid-template-columns: 42px 1fr; gap: 16px; border: 1px solid #d5dfe2; border-top: 4px solid var(--blue); background: white; box-shadow: 0 7px 20px rgba(20, 51, 65, .06); }
 .editorial-lesson .point-grid > div:nth-child(3n + 2) { border-top-color: var(--gold); }
