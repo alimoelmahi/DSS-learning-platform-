@@ -124,9 +124,9 @@ const abdIntroSections: Section[] = [
         'You do not need to be a map specialist to begin. In this course, the first skill is to read a map, ask a clear planning question and check the evidence behind the pattern.',
       ],
       ar: [
-        'تعني GIS نظام المعلومات الجغرافية. وأبسط طريقة لفهمه هي: خريطة مرتبطة بجداول معلومات.',
-        'تجيب الخريطة عن سؤال «أين؟»، بينما تجيب البيانات المرتبطة عن «ما الذي يوجد، وكم عدده، وما حالته، ومتى؟». يساعد GIS على عرض أنواع مختلفة من الأدلة المرتبطة بالموقع في واجهة واحدة.',
-        'لا تحتاج إلى أن تكون متخصصاً في الخرائط لتبدأ. المهارة الأولى في هذه الدورة هي قراءة الخريطة، وطرح سؤال تخطيطي واضح، والتحقق من الأدلة خلف النمط.',
+        'يقصد بـ GIS نظام المعلومات الجغرافية. ويمكن فهمه ببساطة بوصفه خريطةً مرتبطة بجداول من المعلومات.',
+        'توضح الخريطة أين تقع الظاهرة، بينما توضح البيانات المرتبطة بها ماهيتها وعددها وحالتها وتاريخها. يسمح GIS بعرض أدلة مكانية مختلفة معاً في واجهة واحدة.',
+        'لا تحتاج إلى أن تكون متخصصاً في الخرائط للبدء. في هذه الدورة، نتعلم أولاً كيف نقرأ الخريطة، ونطرح سؤالاً تخطيطياً واضحاً، ونراجع الأدلة وراء النمط الظاهر.',
       ],
     },
     points: {
@@ -144,8 +144,8 @@ const abdIntroSections: Section[] = [
         'Each feature also has attributes: a health facility point may include its name, sector, status and capacity; a community point may be linked to population and service information.',
       ],
       ar: [
-        'تستخدم نظم المعلومات الجغرافية أربعة أشكال مألوفة. تمثل النقاط مواقع محددة، وتتبع الخطوط المسارات، وتوضح المساحات الحدود، وتصف الشبكات أو الصور قيمة ممتدة على سطح.',
-        'ولكل ظاهرة بيانات وصفية: قد تتضمن نقطة مرفق صحي اسمه وقطاعه وحالته وسعته، وقد ترتبط نقطة المجتمع بالسكان ومعلومات الخدمات.',
+        'تمثل نظم المعلومات الجغرافية المعلومات بأربعة أشكال مألوفة: نقطة لموقع محدد، وخط لمسار، ومساحة لحدود منطقة، وشبكة أو صورة لقيمة ممتدة على سطح.',
+        'لكل ظاهرة أيضاً بيانات وصفية. فقد تتضمن نقطة المرفق الصحي اسم المرفق وقطاعه وحالته وسعته، بينما قد ترتبط نقطة المجتمع بالسكان ومعلومات الخدمات.',
       ],
     },
     matrix: {
@@ -169,15 +169,15 @@ const abdIntroSections: Section[] = [
   {
     id: 'gis-beginner-kassala-map',
     eyebrow: { en: 'Section 00 · Kassala demo', ar: 'القسم 00 · نموذج كسلا' },
-    title: { en: 'How GIS Organises the Kassala Case', ar: 'كيف ينظم GIS حالة كسلا؟' },
+    title: { en: 'How GIS Organises the Kassala Case', ar: 'كيف تنظم نظم المعلومات الجغرافية حالة كسلا؟' },
     body: {
       en: [
         'The Kassala platform starts from a shared reference: 93 baseline communities in Reifi Kassala. Each community can be read through demographic and sector information, then compared with mapped service and risk evidence.',
         'The tools connect four planning questions: who lives where, which services exist, what places are difficult to reach, and what risks or vulnerabilities overlap with those conditions.',
       ],
       ar: [
-        'تنطلق منصة كسلا من مرجع مشترك: 93 مجتمعاً في خط الأساس لريفي كسلا. ويمكن قراءة كل مجتمع من خلال معلومات ديمغرافية وقطاعية، ثم مقارنته بأدلة الخدمات والمخاطر المرسومة.',
-        'تربط الأدوات أربعة أسئلة تخطيطية: من يعيش وأين، وما الخدمات الموجودة، وما الأماكن الصعبة الوصول، وما المخاطر أو أوجه الضعف التي تتداخل مع تلك الظروف.',
+        'تنطلق منصة كسلا من مرجع مشترك يضم 93 مجتمعاً في خط الأساس لريفي كسلا. يمكن قراءة كل مجتمع من خلال المعلومات الديمغرافية والقطاعية، ثم مقارنة موقعه مع أدلة الخدمات والمخاطر.',
+        'وتربط الأدوات أربعة أسئلة واضحة: من يعيش وأين؟ ما الخدمات الموجودة؟ أين يصعب الوصول؟ وأين تتداخل المخاطر أو أوجه الضعف مع تلك الظروف؟',
       ],
     },
     points: {

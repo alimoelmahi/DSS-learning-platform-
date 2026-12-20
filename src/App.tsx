@@ -140,7 +140,8 @@ function EditorialEmphasis({ text }: { text: string }) {
   const parts = text.split(editorialTermPattern)
   return <>{parts.map((part, index) => {
     const isTerm = editorialTerms.some(term => term.toLocaleLowerCase() === part.toLocaleLowerCase())
-    return isTerm ? <strong className="term-emphasis" key={`${part}-${index}`}>{part}</strong> : part
+    const isLatinTerm = /^[A-Za-z0-9][A-Za-z0-9 /-]*$/u.test(part)
+    return isTerm ? <strong className={isLatinTerm ? 'term-emphasis term-latin' : 'term-emphasis'} dir={isLatinTerm ? 'ltr' : undefined} key={`${part}-${index}`}>{part}</strong> : part
   })}</>
 }
 
@@ -650,6 +651,8 @@ function ModuleView({ language, module, section: sourceSection, mode, completed,
 
         {!isSourceVisualSlide && section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p><EditorialEmphasis text={point} /></p></div>)}</div>}
 
+        {section.id === 'gis-beginner-kassala-map' && <GisLayerIllustration language={language} />}
+
         {scenarios[section.id] && <ScenarioExercise key={section.id} sectionId={section.id} scenario={scenarios[section.id]} language={language} />}
         {section.steps && !scenarios[section.id] && <div className="exercise-panel"><div className="panel-label"><Target size={19} />{t.exercise}</div><ol>{section.steps[language].map((step, index) => <li key={step}><span>{index + 1}</span><p><EditorialEmphasis text={step} /></p></li>)}</ol></div>}
 
@@ -721,6 +724,35 @@ function PresenterContentEditor({ section, language, existing, onClose, onSave, 
       </div>
     </section>
   </div>
+}
+
+function GisLayerIllustration({ language }: { language: Language }) {
+  const layers = language === 'ar'
+    ? [
+        { number: '05', name: 'الأخطار والضعف', detail: 'الفيضان والنزوح وهشاشة الأوضاع', tone: 'risk' },
+        { number: '04', name: 'الطرق وزمن السفر', detail: 'ما المسار الذي يمكن استخدامه؟', tone: 'route' },
+        { number: '03', name: 'المرافق والخدمات', detail: 'الصحة والتعليم والمياه', tone: 'services' },
+        { number: '02', name: 'المجتمعات والسكان', detail: 'أين يعيش الناس وما احتياجاتهم؟', tone: 'people' },
+        { number: '01', name: 'خريطة الأساس', detail: 'الحدود والطرق والمرجع الجغرافي', tone: 'base' },
+      ]
+    : [
+        { number: '05', name: 'Hazard and vulnerability', detail: 'Flood, displacement and fragility', tone: 'risk' },
+        { number: '04', name: 'Roads and travel time', detail: 'Which route can people actually use?', tone: 'route' },
+        { number: '03', name: 'Facilities and services', detail: 'Health, education and water', tone: 'services' },
+        { number: '02', name: 'Communities and population', detail: 'Where people live and what they need', tone: 'people' },
+        { number: '01', name: 'Base map', detail: 'Boundaries, roads and geographic reference', tone: 'base' },
+      ]
+
+  return <figure className="gis-layer-chart" aria-labelledby="gis-layer-title">
+    <figcaption id="gis-layer-title">{language === 'ar' ? 'كيف تتكون الخريطة من الطبقات' : 'How map layers build the final view'}</figcaption>
+    <div className="gis-layer-stack">
+      <div className="gis-layer-label"><span>{language === 'ar' ? 'الطبقات' : 'Layers'}</span><strong>{language === 'ar' ? 'خريطة واحدة قابلة للقراءة' : 'One readable planning view'}</strong></div>
+      {layers.map(layer => <div className={`gis-map-layer layer-${layer.tone}`} key={layer.number}>
+        <span>{layer.number}</span><div><strong>{layer.name}</strong><small>{layer.detail}</small></div>
+      </div>)}
+      <div className="gis-layer-result"><span>{language === 'ar' ? 'النتيجة' : 'Result'}</span><strong>{language === 'ar' ? 'نرى أين تتداخل الحاجة والخدمة والوصول والمخاطر' : 'See where need, service, access and risk overlap'}</strong></div>
+    </div>
+  </figure>
 }
 
 function PresenterScheduleBar({ context, language }: { context: NonNullable<ReturnType<typeof getScheduleContext>>; language: Language }) {
