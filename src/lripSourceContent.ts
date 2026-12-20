@@ -115,157 +115,86 @@ const courseOverviewBlocks: TotBlock[] = [
 const gisIntroSections: Section[] = [
   {
     id: 'gis-introduction',
-    eyebrow: { en: 'GIS foundations', ar: 'أساسيات نظم المعلومات الجغرافية' },
-    title: { en: 'What Is a Geographic Information System?', ar: 'ما هو نظام المعلومات الجغرافية؟' },
+    eyebrow: { en: 'Part Three · UNDP–UNOSAT LRIP-DSS', ar: 'الجزء الثالث · LRIP-DSS من UNDP–UNOSAT' },
+    title: { en: 'Role of GIS in Area-Based Development', ar: 'دور نظم المعلومات الجغرافية في التنمية القائمة على المناطق' },
     body: {
-      en: [
-        'Think of GIS as a map plus a spreadsheet. The map shows where something is; the linked data table tells us what it is, who or how many it represents, when the information was recorded and where the source came from.',
-        'A Geographic Information System (GIS) stores, displays and analyses information connected to a location. It places related data layers on the same map so planners can examine patterns and relationships that may be difficult to see in a list or table alone.',
-        'In the Kassala DSS, GIS can bring communities, population, functioning service facilities, roads, travel-time access, hazards and vulnerability into one planning view. A beginner does not need to create a map from scratch to use it; the first skill is to read a map carefully.',
-        'The map is not the decision. It helps ask: where is the need, where is the service, what lies between them, and what evidence is missing? Local knowledge, consultation and field verification are still required.',
-      ],
-      ar: [
-        'تخيّل GIS كخريطة مرتبطة بجدول بيانات. تُظهر الخريطة أين تقع الظاهرة، ويبين الجدول المرتبط ما هي، ومن تمثل وكم يبلغ عددها، ومتى سُجلت المعلومة ومن أي مصدر جاءت.',
-        'نظام المعلومات الجغرافية (GIS) تقنية لتخزين المعلومات المرتبطة بموقع وعرضها وتحليلها. يضع طبقات البيانات ذات الصلة على الخريطة نفسها كي يفحص المخططون أنماطاً وعلاقات يصعب رؤيتها في قائمة أو جدول منفرد.',
-        'في نظام دعم القرار لكسلا، يمكن لـ GIS جمع بيانات المجتمعات والسكان والمرافق العاملة والطرق وزمن الوصول والأخطار والضعف في عرض تخطيطي واحد. لا يحتاج المبتدئ إلى إنشاء خريطة من الصفر؛ فالمهارة الأولى هي قراءة الخريطة بعناية.',
-        'الخريطة ليست القرار. تساعدنا على السؤال: أين توجد الحاجة، وأين توجد الخدمة، وما الذي يقع بينهما، وما الأدلة المفقودة؟ وتظل المعرفة المحلية والمشاورة والتحقق الميداني ضرورية.',
-      ],
-    },
-    points: {
-      en: ['Location: where is each feature?', 'Attributes: what information is attached to it?', 'Relationships: what is near, overlapping, connected or outside reach?', 'Decision: what should be checked, compared or prioritized?', 'Limits: what is the date, source, accuracy or missing information?'],
-      ar: ['الموقع: أين تقع كل ظاهرة؟', 'البيانات الوصفية: ما المعلومات المرتبطة بها؟', 'العلاقات: ما القريب أو المتداخل أو المتصل أو خارج نطاق الوصول؟', 'القرار: ما الذي ينبغي التحقق منه أو مقارنته أو ترتيب أولوياته؟', 'الحدود: ما التاريخ والمصدر والدقة والمعلومات المفقودة؟'],
-    },
-    steps: {
-      en: ['Choose one familiar place, such as a school or health facility.', 'Write one location fact, one attribute fact and one planning question about it.', 'Say what evidence you would verify before making a decision.'],
-      ar: ['اختر مكاناً مألوفاً، مثل مدرسة أو مرفق صحي.', 'اكتب حقيقة عن الموقع وحقيقة وصفية وسؤال تخطيط واحداً يتعلق به.', 'اذكر الأدلة التي تتحقق منها قبل اتخاذ القرار.'],
+      en: ['Part Three introduces the role of Geographic Information Systems (GIS) in area-based development.'],
+      ar: ['يقدم الجزء الثالث دور نظم المعلومات الجغرافية في التنمية القائمة على المناطق.'],
     },
   },
   {
     id: 'gis-data-and-layers',
-    eyebrow: { en: 'GIS foundations', ar: 'أساسيات نظم المعلومات الجغرافية' },
-    title: { en: 'From Spatial Data to Map Layers', ar: 'من البيانات المكانية إلى طبقات الخريطة' },
+    eyebrow: { en: 'Role of GIS · Development planning', ar: 'دور GIS · التخطيط التنموي' },
+    title: { en: 'Development Planning and Location!', ar: 'التخطيط التنموي والموقع!' },
     body: {
-      en: [
-        'GIS uses different shapes to represent different kinds of real-world information. A point marks a precise place, a line represents something that follows a route, an area represents a boundary, and a grid or image covers a surface with many small values.',
-        'A coordinate reference system tells the software where those shapes sit on Earth. Beginners do not need to configure it, but they should recognize that distance and location calculations depend on consistent coordinates and projection.',
-        'A map layer is one topic placed over a base map. Turning on communities adds the places; turning on health facilities adds the service points; turning on travel-time access shows the area that can reach a service under a stated threshold.',
-        'Each layer must be read with its date, source, definition and limitations. A map can display a value accurately while still representing old or incomplete evidence.',
-      ],
-      ar: [
-        'يستخدم GIS أشكالاً مختلفة لتمثيل معلومات العالم الحقيقي. تحدد النقطة مكاناً دقيقاً، ويمثل الخط شيئاً يسير على مسار، وتمثل المساحة حداً، وتغطي الشبكة أو الصورة سطحاً ذا قيم صغيرة متعددة.',
-        'يوضح نظام الإحداثيات المرجعي للبرنامج مكان تلك الأشكال على الأرض. لا يحتاج المبتدئ إلى ضبطه بنفسه، لكنه ينبغي أن يدرك أن حساب المسافة والموقع يعتمد على اتساق الإحداثيات والإسقاط.',
-        'طبقة الخريطة هي موضوع واحد يوضع فوق خريطة الأساس. إظهار المجتمعات يضيف الأماكن، وإظهار المرافق الصحية يضيف نقاط الخدمات، وإظهار نطاق زمن السفر يوضح المنطقة التي يمكنها الوصول إلى الخدمة ضمن عتبة معلنة.',
-        'يجب قراءة كل طبقة مع تاريخها ومصدرها وتعريفها وحدودها. فقد تعرض الخريطة قيمة بصورة صحيحة، لكنها تظل تمثل بيانات قديمة أو ناقصة.',
-      ],
+      en: ['Location changes what planners can see. The same development decision looks different when hazard information is added to the map.'],
+      ar: ['يغير الموقع ما يستطيع المخطط رؤيته. يبدو قرار التنمية نفسه مختلفاً عند إضافة معلومات الخطر إلى الخريطة.'],
     },
-    matrix: {
-      columns: { en: ['Spatial form', 'Kassala example', 'Planning question'], ar: ['الشكل المكاني', 'مثال من كسلا', 'سؤال التخطيط'] },
-      rows: {
-        en: [
-          ['Point', 'Health facility, school, water point or community location', 'Where is the feature, and what is known about it?'],
-          ['Line', 'Road or route', 'How are places connected, and what routes are available?'],
-          ['Area', 'Locality or administrative boundary', 'Which population and services fall within the planning area?'],
-          ['Raster / grid', 'Flood susceptibility or another continuous surface', 'Which locations fall in higher or lower hazard classes?'],
-        ],
-        ar: [
-          ['نقطة', 'مرفق صحي أو مدرسة أو نقطة مياه أو موقع مجتمع', 'أين تقع الظاهرة وما المعلومات المعروفة عنها؟'],
-          ['خط', 'طريق أو مسار', 'كيف ترتبط الأماكن وما المسارات المتاحة؟'],
-          ['مساحة', 'محلية أو حد إداري', 'أي السكان والخدمات تقع ضمن منطقة التخطيط؟'],
-          ['نقطية / شبكة', 'قابلية الفيضانات أو سطح مكاني متصل آخر', 'أي المواقع تقع في فئات أخطار أعلى أو أقل؟'],
-        ],
-      },
-    },
-    steps: {
-      en: ['Start with the base map and locate the locality or community.', 'Switch on one point layer and one area or route layer.', 'Click a feature to read its attributes before making an interpretation.', 'Write the layer date, source and one limitation.'],
-      ar: ['ابدأ بخريطة الأساس وحدد المحلية أو المجتمع.', 'فعّل طبقة نقاط واحدة وطبقة مساحة أو مسار واحدة.', 'انقر على ظاهرة لقراءة بياناتها الوصفية قبل تفسيرها.', 'اكتب تاريخ الطبقة ومصدرها وقيداً واحداً لها.'],
+    points: {
+      en: ['Plan without a flood-susceptibility map', 'Plan with a flood-susceptibility map'],
+      ar: ['التخطيط دون خريطة لقابلية الفيضانات', 'التخطيط مع خريطة لقابلية الفيضانات'],
     },
   },
   {
     id: 'gis-map-reading',
-    eyebrow: { en: 'GIS foundations · Reading a map', ar: 'أساسيات GIS · قراءة الخريطة' },
-    title: { en: 'How to Read Any DSS Map', ar: 'كيف تقرأ أي خريطة في نظام دعم القرار؟' },
+    eyebrow: { en: 'Role of GIS · Demand and supply', ar: 'دور GIS · الطلب والعرض' },
+    title: { en: 'Where Is the Need? How Far Do Services Reach?', ar: 'أين توجد الحاجة؟ وإلى أي مدى تصل الخدمات؟' },
     body: {
-      en: [
-        'Begin with the legend, not the colors you prefer. The legend explains what each symbol, color and class means. A dark color is not automatically “bad”; it may mean higher value, lower access or simply a different category.',
-        'Check the selected layers and filters before reading the pattern. Ask what is visible, what is hidden, which indicator is selected and whether the current map compares one layer or combines several.',
-        'Read the scale and location controls next. Zooming in can reveal a local pattern, while zooming out can show whether the pattern is unusual across the wider locality. A nearby straight-line distance is not the same as travel time along a usable route.',
-        'Finally, open a feature. Compare the popup or profile with the map symbol, and record the source, date, definition and limits before drawing a planning conclusion.',
-      ],
-      ar: [
-        'ابدأ بمفتاح الخريطة، لا بالألوان التي تفضلها. يوضح المفتاح معنى كل رمز ولون وفئة. اللون الداكن لا يعني تلقائياً «سيئاً»؛ فقد يعني قيمة أعلى أو وصولاً أقل أو مجرد فئة مختلفة.',
-        'تحقق من الطبقات والمرشحات المختارة قبل قراءة النمط. اسأل: ما الظاهر، وما المخفي، وأي مؤشر محدد، وهل تقارن الخريطة طبقة واحدة أم تجمع طبقات عدة.',
-        'راجع بعد ذلك المقياس وأدوات الموقع. قد يكشف التكبير نمطاً محلياً، بينما يوضح التصغير ما إذا كان ذلك النمط مختلفاً في سائر المحلية. والمسافة القريبة بخط مستقيم ليست زمن السفر عبر مسار قابل للاستخدام.',
-        'أخيراً، افتح الظاهرة. قارن النافذة أو الملف التعريفي بالرمز على الخريطة، وسجل المصدر والتاريخ والتعريف والحدود قبل استخلاص نتيجة تخطيطية.',
-      ],
+      en: ['Where are the people who need the service, and how far does the service reach them? The second question can only be answered on a map.'],
+      ar: ['أين يعيش الأشخاص المحتاجون إلى الخدمة، وإلى أي مدى تصل الخدمة إليهم؟ لا يمكن الإجابة على السؤال الثاني إلا من خلال الخريطة.'],
     },
     points: {
-      en: ['1. Legend: what does each color or symbol mean?', '2. Layers: which evidence is switched on?', '3. Scale: local detail or broad pattern?', '4. Feature: what attributes appear when selected?', '5. Limits: what cannot be concluded?'],
-      ar: ['1. المفتاح: ما معنى كل لون أو رمز؟', '2. الطبقات: ما الأدلة المفعلة؟', '3. المقياس: تفصيل محلي أم نمط عام؟', '4. الظاهرة: ما البيانات التي تظهر عند تحديدها؟', '5. الحدود: ما الذي لا يمكن استنتاجه؟'],
-    },
-    quiz: {
-      question: { en: 'You see a dark map area. What should you check first?', ar: 'تظهر منطقة داكنة على الخريطة. ما أول شيء تتحقق منه؟' },
-      options: {
-        en: ['Assume it is the highest-priority area', 'Read the legend and selected layer definition', 'Choose a new color immediately', 'Use the color without checking the source'],
-        ar: ['اعتبرها أعلى منطقة أولوية مباشرة', 'اقرأ مفتاح الخريطة وتعريف الطبقة المختارة', 'غيّر اللون فوراً', 'استخدم اللون دون مراجعة المصدر'],
-      },
-      correct: 1,
-      feedback: { en: 'The legend and layer definition explain what the color represents. Color alone does not identify priority or risk.', ar: 'يشرح مفتاح الخريطة وتعريف الطبقة معنى اللون. اللون وحده لا يحدد الأولوية أو الخطر.' },
+      en: ['Demand: where people live, and how many of them there are.', 'Supply: how far a person can travel to the nearest facility in an hour, following real roads.', 'The gap: the settlements left outside. This is the list a planner needs.'],
+      ar: ['الطلب: أين يعيش الناس وكم عددهم.', 'العرض: إلى أي مدى يستطيع الشخص السفر للوصول إلى أقرب مرفق خلال ساعة عبر الطرق الفعلية.', 'الفجوة: المستوطنات المتبقية خارج نطاق الخدمة. هذه هي القائمة التي يحتاجها المخطط.'],
     },
   },
   {
     id: 'gis-beginner-walkthrough',
-    eyebrow: { en: 'GIS foundations · Guided example', ar: 'أساسيات GIS · مثال موجه' },
-    title: { en: 'Beginner Walk-through: Find a Possible Service Gap', ar: 'شرح للمبتدئين: كيف تكتشف فجوة خدمة محتملة؟' },
+    eyebrow: { en: 'Role of GIS · Multiple needs', ar: 'دور GIS · الاحتياجات المتعددة' },
+    title: { en: 'What If There Is More Than One Need?', ar: 'ماذا لو وُجد أكثر من احتياج؟' },
     body: {
       en: [
-        'Use a simple sequence: locate the community, identify the people with a need, find the relevant functioning facility, compare access, then verify the gap. Do not jump from a red or dark color directly to a project decision.',
-        'For example, a community may have school-age children but lie outside the reachable area of a functioning school. This is a possible service-access gap, not proof that a new school is the right or most feasible response.',
-        'Before proposing action, check whether the facility status is current, whether roads or seasonal access are represented, and whether population and community consultation support the map pattern.',
+        'A settlement out of reach of a clinic is usually out of reach of a market and a school as well. Each service draws its own catchment, and the catchments do not line up.',
+        'GIS lets planners compare several service-access patterns on the same geographic area instead of treating each sector need as an unrelated problem.',
       ],
       ar: [
-        'استخدم تسلسلاً بسيطاً: حدد المجتمع، وحدد الأشخاص الذين لديهم حاجة، واعثر على المرفق العامل ذي الصلة، وقارن إمكانية الوصول، ثم تحقق من الفجوة. لا تنتقل مباشرة من اللون الأحمر أو الداكن إلى قرار مشروع.',
-        'مثلاً، قد يضم مجتمع أطفالاً في سن المدرسة لكنه يقع خارج نطاق الوصول إلى مدرسة عاملة. هذه فجوة محتملة في الوصول إلى الخدمة، وليست دليلاً على أن إنشاء مدرسة جديدة هو الاستجابة الصحيحة أو الأكثر قابلية للتنفيذ.',
-        'قبل اقتراح الإجراء، تحقق من حداثة حالة المرفق، وهل تمثل الطرق والوصول الموسمي، وهل تدعم بيانات السكان والمشاورات المجتمعية النمط الظاهر على الخريطة.',
+        'عادةً ما تكون المستوطنة الواقعة خارج نطاق الوصول إلى عيادة خارج نطاق الوصول إلى السوق والمدرسة أيضاً. ويرسم كل قطاع نطاق وصول مختلفاً، ولا تتطابق هذه النطاقات.',
+        'يتيح GIS للمخططين مقارنة أنماط وصول لعدة خدمات في المنطقة الجغرافية نفسها بدلاً من معالجة احتياج كل قطاع كمشكلة منفصلة لا ترتبط بغيرها.',
       ],
     },
-    steps: {
-      en: ['Open the Community Baseline and select a community.', 'Open the relevant demand or population information.', 'Turn on the functioning service and accessibility layer.', 'Compare the service location and reachable area with the community.', 'Record one possible interpretation, one missing fact and one verification action.'],
-      ar: ['افتح خط الأساس المجتمعي وحدد مجتمعاً.', 'افتح معلومات الطلب أو السكان ذات الصلة.', 'فعّل طبقة الخدمة العاملة وطبقة إمكانية الوصول.', 'قارن موقع الخدمة ونطاق الوصول بالمجتمع.', 'سجل تفسيراً محتملاً وحقيقة مفقودة وإجراء تحقق واحداً.'],
+    points: {
+      en: ['Clinic catchment', 'Market catchment', 'School catchment', 'Combined view of connected needs'],
+      ar: ['نطاق الوصول إلى العيادة', 'نطاق الوصول إلى السوق', 'نطاق الوصول إلى المدرسة', 'عرض مشترك للاحتياجات المترابطة'],
     },
-    dss: 'community',
   },
   {
     id: 'gis-role-in-abd',
     eyebrow: { en: 'GIS and area-based development', ar: 'نظم المعلومات الجغرافية والتنمية القائمة على المناطق' },
-    title: { en: 'The Role of GIS in Area-Based Development', ar: 'دور نظم المعلومات الجغرافية في التنمية القائمة على المناطق' },
+    title: { en: 'Where Geospatial Information Changes the Work', ar: 'المجالات التي تغير فيها المعلومات الجغرافية المكانية العمل' },
     body: {
       en: [
-        'The LRIP-DSS material uses GIS to help confirm or challenge assumptions arising from staff experience and local knowledge. It does not replace local knowledge or consultation; it provides a visible evidence base for discussing them.',
-        'GIS supports the same planning cycle at three stages: assess the context, design and compare options, then implement and monitor progress.',
+        'Leverage digital tools to confirm or challenge biases that may arise from the experience and knowledge of staff or local actors. This reduces the risk of perpetuating detrimental patterns and employs digital tools such as GIS.',
+        'GIS changes the work across the full planning cycle: from understanding the context, to comparing a portfolio of options, to monitoring and adjustment after implementation.',
       ],
       ar: [
-        'تستخدم مواد LRIP-DSS نظم المعلومات الجغرافية للمساعدة في تأكيد الافتراضات الناتجة عن خبرة الموظفين والمعرفة المحلية أو تحديها. وهي لا تستبدل المعرفة المحلية أو التشاور، بل توفر قاعدة أدلة مرئية لمناقشتها.',
-        'تدعم نظم المعلومات الجغرافية دورة التخطيط نفسها في ثلاث مراحل: تقييم السياق، وتصميم البدائل ومقارنتها، ثم التنفيذ ومتابعة التقدم.',
+        'استخدم الأدوات الرقمية لتأكيد أو تحدي التحيزات التي قد تنشأ من خبرة ومعرفة الموظفين أو الجهات المحلية. ويساعد ذلك على تقليل خطر استمرار الأنماط الضارة، ويستخدم أدوات رقمية مثل نظم المعلومات الجغرافية.',
+        'يغير GIS العمل عبر دورة التخطيط كاملة: من فهم السياق، إلى مقارنة حافظة من الخيارات، ثم المتابعة والتعديل بعد التنفيذ.',
       ],
     },
     matrix: {
-      columns: { en: ['Planning stage', 'Spatial question', 'GIS use in this training'], ar: ['مرحلة التخطيط', 'السؤال المكاني', 'استخدام GIS في هذا التدريب'] },
+      columns: { en: ['Stage', 'Action', 'GIS contribution'], ar: ['المرحلة', 'الإجراء', 'مساهمة GIS'] },
       rows: {
         en: [
-          ['Assess', 'What borders, communities, services, resources, hazards and vulnerabilities shape the area?', 'Combine layers, screen hotspots and verify the local context.'],
-          ['Design', 'Which intervention or area should be prioritized, and under which criteria and weights?', 'Use spatial targeting and MCDA to compare transparent scenarios.'],
-          ['Implement', 'Are the priority, service gap and risk patterns changing?', 'Re-run the same layers and indicators to monitor progress and adjust the response.'],
+          ['Assess · Understand the context', 'Use a detailed map to identify borders, ecosystems, resources, stakeholder locations, infrastructure and connectivity. Incorporate multiple layers of available data.', 'Hotspot screening across hazard, displacement, vulnerability and service-access layers.'],
+          ['Design · Choose and bundle', 'Define the geographical scope and design the portfolio, testing assumptions against the evidence base.', 'Multi-criteria analysis and the area-targeting tool: criteria and weights are explicit, and scenarios are comparable.'],
+          ['Implement · Track and adjust', 'Set up a monitoring system for continuous assessment of progress and identification of areas needing adjustment.', 'The same layers are re-run: the baseline that justified the spend also evaluates it.'],
         ],
         ar: [
-          ['التقييم', 'ما الحدود والمجتمعات والخدمات والموارد والأخطار وأوجه الضعف التي تشكل المنطقة؟', 'دمج الطبقات، وفحص البؤر، والتحقق من السياق المحلي.'],
-          ['التصميم', 'أي تدخل أو منطقة ينبغي ترتيب أولوياتها، وبأي معايير وأوزان؟', 'استخدام الاستهداف المكاني وتحليل MCDA لمقارنة سيناريوهات شفافة.'],
-          ['التنفيذ', 'هل تتغير أنماط الأولوية وفجوات الخدمات والمخاطر؟', 'إعادة تشغيل الطبقات والمؤشرات نفسها لمتابعة التقدم وتعديل الاستجابة.'],
+          ['التقييم · فهم السياق', 'استخدام خريطة تفصيلية للمنطقة لتحديد الحدود والنظم البيئية والموارد ومواقع الجهات المعنية والبنية التحتية والاتصال. ودمج طبقات متعددة من البيانات المتاحة.', 'فحص البؤر عبر طبقات الخطر والنزوح والضعف والوصول إلى الخدمات.'],
+          ['التصميم · الاختيار والتجميع', 'تحديد النطاق الجغرافي وتصميم الحافظة، مع اختبار الافتراضات مقابل قاعدة الأدلة.', 'تحليل القرار متعدد المعايير وأداة الاستهداف المكاني: تكون المعايير والأوزان واضحة وتصبح السيناريوهات قابلة للمقارنة.'],
+          ['التنفيذ · المتابعة والتعديل', 'إنشاء نظام متابعة يتيح التقييم المستمر للتقدم وتحديد المجالات التي تحتاج إلى تعديل.', 'إعادة تشغيل الطبقات نفسها: خط الأساس الذي برر الإنفاق يُستخدم أيضاً لتقييمه.'],
         ],
       },
-    },
-    steps: {
-      en: ['Before opening a map: state the planning question.', 'While reading the map: name the layers, indicators and visible limitation.', 'Before recommending action: say what local consultation or field verification is still needed.'],
-      ar: ['قبل فتح الخريطة: حدد سؤال التخطيط.', 'أثناء قراءة الخريطة: سمّ الطبقات والمؤشرات والقيد الظاهر.', 'قبل التوصية بالإجراء: اذكر المشاورات المحلية أو التحقق الميداني الذي لا يزال مطلوباً.'],
     },
     dss: 'landing',
   },
@@ -404,10 +333,10 @@ export const lripSourceModules: CourseModule[] = moduleConfigs.map(config => ({
   required: config.required,
   source: {
     en: config.id === 'platform'
-      ? 'ToT_Course_Module_09122026.docx plus the GIS role material in UNDP-UNOSAT_LRIP-DSS.pptx and the verified GIS glossary definitions.'
+      ? 'ToT_Course_Module_09122026.docx plus the original five-slide Role of GIS in ABD sequence from UNDP-UNOSAT_LRIP-DSS.pptx, slides 8–12.'
       : 'ToT_Course_Module_09122026.docx. Course text, tables, figures, exercises and key takeaways are reproduced in source order.',
     ar: config.id === 'platform'
-      ? 'الملف ToT_Course_Module_09122026_AR.docx إضافة إلى مواد دور GIS في عرض UNDP-UNOSAT_LRIP-DSS وتعريفات المصطلحات الجغرافية المراجعة.'
+      ? 'الملف ToT_Course_Module_09122026_AR.docx إضافة إلى تسلسل دور GIS في التنمية القائمة على المناطق المكون من خمس شرائح من عرض UNDP-UNOSAT_LRIP-DSS، الشرائح 8–12.'
       : 'الملف ToT_Course_Module_09122026_AR.docx. أُعيد عرض نص الدورة والجداول والأشكال والتمارين والنقاط الرئيسية بترتيب المصدر.',
   },
   sections: createSections(config),

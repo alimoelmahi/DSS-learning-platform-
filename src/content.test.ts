@@ -74,6 +74,12 @@ describe('training content integrity', () => {
       'gis-beginner-walkthrough',
       'gis-role-in-abd',
     ])
+    const gisSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5) ?? []
+    for (const section of gisSections) {
+      expect(section.body.ar.length, `${section.id} body alignment`).toBe(section.body.en.length)
+      expect(section.points?.ar.length ?? 0, `${section.id} points alignment`).toBe(section.points?.en.length ?? 0)
+      expect(section.matrix?.rows.ar.length ?? 0, `${section.id} matrix alignment`).toBe(section.matrix?.rows.en.length ?? 0)
+    }
     for (const section of lripModules.flatMap(module => module.sections)) {
       if (!section.id.startsWith('gis-')) {
         expect(section.blocks).toBeDefined()

@@ -31,7 +31,7 @@ The LRIP-DSS track is reproduced from `ToT_Course_Module_09122026.docx` and `ToT
 
 ### 0. Introduction: GIS and the Kassala Pilot Platform
 
-**GIS foundations:** What Is a Geographic Information System?, From Spatial Data to Map Layers, How to Read Any DSS Map, Beginner Walk-through: Find a Possible Service Gap, and The Role of GIS in Area-Based Development. These bilingual beginner slides combine plain-language explanations, a map-reading quiz and guided live-DSS exercise with the “Role of GIS in ABD” and Assess / Design / Implement material from `UNDP-UNOSAT_LRIP-DSS.pptx` and the verified geospatial glossary.
+**GIS introduction:** The five-slide sequence from `UNDP-UNOSAT_LRIP-DSS.pptx` slides 8–12 is restored in order: Role of GIS in Area-Based Development; Development Planning and Location; Where Is the Need? How Far Do Services Reach?; What If There Is More Than One Need?; and Where Geospatial Information Changes the Work. English and Arabic use matching body, point and matrix structures.
 
 **Source sections:** Overview, Layout of the Landing Page, The Four Applications & the Story Map, How the Applications Work Together, Reading the Data Responsibly, Landing Page: YOUR TURN, and Key Takeaways.
 

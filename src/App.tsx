@@ -33,7 +33,7 @@ type TimetableSlot = {
 }
 
 const timetableSlots: TimetableSlot[] = [
-  { id: 'd1-s1', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Opening, beginner GIS foundations and platform orientation', ar: 'الافتتاح وأساسيات GIS للمبتدئين والتوجيه للمنصة' }, ranges: [{ moduleId: 'foundations', start: 0, end: 3 }, { moduleId: 'platform', start: 0, end: 12 }] },
+  { id: 'd1-s1', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Opening, Role of GIS in ABD and platform orientation', ar: 'الافتتاح ودور GIS في التنمية القائمة على المناطق والتوجيه للمنصة' }, ranges: [{ moduleId: 'foundations', start: 0, end: 3 }, { moduleId: 'platform', start: 0, end: 12 }] },
   { id: 'd1-s2', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '10:10–10:45', session: 2, title: { en: 'Introduction to Gender-Responsive Budgeting', ar: 'مقدمة إلى الموازنة المراعية للنوع الاجتماعي' }, ranges: [{ moduleId: 'grb', start: 29, end: 37 }], breakAfter: true },
   { id: 'd1-s3', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '11:00–12:00', session: 3, title: { en: 'Module 1 · Community Baseline Information System', ar: 'الوحدة 1 · نظام معلومات خط الأساس المجتمعي' }, ranges: [{ moduleId: 'community', start: 0, end: 5 }] },
   { id: 'd1-s4', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '12:00–13:00', session: 4, title: { en: 'Module 1 · Guided practice', ar: 'الوحدة 1 · التطبيق الموجه' }, ranges: [{ moduleId: 'community', start: 5, end: 9 }] },
@@ -625,7 +625,7 @@ function ModuleView({ language, module, section: sourceSection, mode, completed,
       <div className="lesson-body">
         <span className="eyebrow">{section.eyebrow[language]}</span>
         <h1>{section.title[language]}</h1>
-        {!section.matrix && (section.blocks
+        {(section.blocks
           ? <SourceBlocks blocks={section.blocks} language={language} />
           : <div className="lesson-copy editorial-copy">
               {section.body[language].map((paragraph, index) => {
