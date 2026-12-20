@@ -119,19 +119,25 @@ const gisIntroSections: Section[] = [
     title: { en: 'What Is a Geographic Information System?', ar: 'ما هو نظام المعلومات الجغرافية؟' },
     body: {
       en: [
-        'A Geographic Information System (GIS) stores, displays and analyses information connected to a location. It places related data layers on the same map so planners can examine spatial relationships.',
-        'In the Kassala DSS, GIS brings communities, population, service facilities, roads, travel-time access, hazards and vulnerability into one planning environment.',
-        'The map is not the decision. It is a structured way to ask where needs, services and risks overlap, and to test the assumptions behind a planning choice.',
+        'Think of GIS as a map plus a spreadsheet. The map shows where something is; the linked data table tells us what it is, who or how many it represents, when the information was recorded and where the source came from.',
+        'A Geographic Information System (GIS) stores, displays and analyses information connected to a location. It places related data layers on the same map so planners can examine patterns and relationships that may be difficult to see in a list or table alone.',
+        'In the Kassala DSS, GIS can bring communities, population, functioning service facilities, roads, travel-time access, hazards and vulnerability into one planning view. A beginner does not need to create a map from scratch to use it; the first skill is to read a map carefully.',
+        'The map is not the decision. It helps ask: where is the need, where is the service, what lies between them, and what evidence is missing? Local knowledge, consultation and field verification are still required.',
       ],
       ar: [
-        'نظام المعلومات الجغرافية (GIS) تقنية لتخزين المعلومات المرتبطة بموقع وعرضها وتحليلها. يضع طبقات البيانات ذات الصلة على الخريطة نفسها كي يتمكن المخططون من فحص العلاقات المكانية.',
-        'في نظام دعم القرار لكسلا، يجمع GIS بيانات المجتمعات والسكان والمرافق والطرق وزمن الوصول والأخطار والضعف في بيئة تخطيط واحدة.',
-        'الخريطة ليست القرار. هي طريقة منظمة للسؤال عن الأماكن التي تتداخل فيها الاحتياجات والخدمات والمخاطر، ولاختبار الافتراضات التي تقف خلف خيار التخطيط.',
+        'تخيّل GIS كخريطة مرتبطة بجدول بيانات. تُظهر الخريطة أين تقع الظاهرة، ويبين الجدول المرتبط ما هي، ومن تمثل وكم يبلغ عددها، ومتى سُجلت المعلومة ومن أي مصدر جاءت.',
+        'نظام المعلومات الجغرافية (GIS) تقنية لتخزين المعلومات المرتبطة بموقع وعرضها وتحليلها. يضع طبقات البيانات ذات الصلة على الخريطة نفسها كي يفحص المخططون أنماطاً وعلاقات يصعب رؤيتها في قائمة أو جدول منفرد.',
+        'في نظام دعم القرار لكسلا، يمكن لـ GIS جمع بيانات المجتمعات والسكان والمرافق العاملة والطرق وزمن الوصول والأخطار والضعف في عرض تخطيطي واحد. لا يحتاج المبتدئ إلى إنشاء خريطة من الصفر؛ فالمهارة الأولى هي قراءة الخريطة بعناية.',
+        'الخريطة ليست القرار. تساعدنا على السؤال: أين توجد الحاجة، وأين توجد الخدمة، وما الذي يقع بينهما، وما الأدلة المفقودة؟ وتظل المعرفة المحلية والمشاورة والتحقق الميداني ضرورية.',
       ],
     },
     points: {
-      en: ['Location: where is each feature?', 'Attributes: what information is attached to it?', 'Relationships: what is near, overlapping, connected or outside reach?', 'Decision: what should be checked, compared or prioritized?'],
-      ar: ['الموقع: أين تقع كل ظاهرة؟', 'البيانات الوصفية: ما المعلومات المرتبطة بها؟', 'العلاقات: ما القريب أو المتداخل أو المتصل أو خارج نطاق الوصول؟', 'القرار: ما الذي ينبغي التحقق منه أو مقارنته أو ترتيب أولوياته؟'],
+      en: ['Location: where is each feature?', 'Attributes: what information is attached to it?', 'Relationships: what is near, overlapping, connected or outside reach?', 'Decision: what should be checked, compared or prioritized?', 'Limits: what is the date, source, accuracy or missing information?'],
+      ar: ['الموقع: أين تقع كل ظاهرة؟', 'البيانات الوصفية: ما المعلومات المرتبطة بها؟', 'العلاقات: ما القريب أو المتداخل أو المتصل أو خارج نطاق الوصول؟', 'القرار: ما الذي ينبغي التحقق منه أو مقارنته أو ترتيب أولوياته؟', 'الحدود: ما التاريخ والمصدر والدقة والمعلومات المفقودة؟'],
+    },
+    steps: {
+      en: ['Choose one familiar place, such as a school or health facility.', 'Write one location fact, one attribute fact and one planning question about it.', 'Say what evidence you would verify before making a decision.'],
+      ar: ['اختر مكاناً مألوفاً، مثل مدرسة أو مرفق صحي.', 'اكتب حقيقة عن الموقع وحقيقة وصفية وسؤال تخطيط واحداً يتعلق به.', 'اذكر الأدلة التي تتحقق منها قبل اتخاذ القرار.'],
     },
   },
   {
@@ -140,14 +146,16 @@ const gisIntroSections: Section[] = [
     title: { en: 'From Spatial Data to Map Layers', ar: 'من البيانات المكانية إلى طبقات الخريطة' },
     body: {
       en: [
-        'Geospatial data represent real-world information as points, lines, areas, images or grid cells. Each dataset needs a coordinate reference system and a known date, source, definition and limitation.',
-        'A map layer is one thematic dataset displayed over a shared base map. For example, schools and health facilities are points, roads are lines, localities are areas, and flood susceptibility can be represented by grid cells.',
-        'Overlay compares two or more spatial layers. It helps identify service gaps or overlapping risks, but the result depends on data quality, classification choices and the question being asked.',
+        'GIS uses different shapes to represent different kinds of real-world information. A point marks a precise place, a line represents something that follows a route, an area represents a boundary, and a grid or image covers a surface with many small values.',
+        'A coordinate reference system tells the software where those shapes sit on Earth. Beginners do not need to configure it, but they should recognize that distance and location calculations depend on consistent coordinates and projection.',
+        'A map layer is one topic placed over a base map. Turning on communities adds the places; turning on health facilities adds the service points; turning on travel-time access shows the area that can reach a service under a stated threshold.',
+        'Each layer must be read with its date, source, definition and limitations. A map can display a value accurately while still representing old or incomplete evidence.',
       ],
       ar: [
-        'تمثل البيانات الجغرافية المكانية معلومات العالم الحقيقي كنقاط أو خطوط أو مساحات أو صور أو خلايا شبكية. وتحتاج كل مجموعة بيانات إلى نظام إحداثيات مرجعي معروف، وإلى تاريخ ومصدر وتعريف وحدود واضحة.',
-        'طبقة الخريطة هي مجموعة بيانات موضوعية واحدة تُعرض فوق خريطة أساس مشتركة. فالمرافق الصحية والمدارس نقاط، والطرق خطوط، والمحليات مساحات، ويمكن تمثيل قابلية الفيضانات في شبكة من الخلايا.',
-        'التراكب هو مقارنة طبقتين مكانيتين أو أكثر. وهو يساعد على تحديد فجوات الخدمات أو تداخل المخاطر، لكن النتيجة تعتمد على جودة البيانات وخيارات التصنيف والسؤال المطروح.',
+        'يستخدم GIS أشكالاً مختلفة لتمثيل معلومات العالم الحقيقي. تحدد النقطة مكاناً دقيقاً، ويمثل الخط شيئاً يسير على مسار، وتمثل المساحة حداً، وتغطي الشبكة أو الصورة سطحاً ذا قيم صغيرة متعددة.',
+        'يوضح نظام الإحداثيات المرجعي للبرنامج مكان تلك الأشكال على الأرض. لا يحتاج المبتدئ إلى ضبطه بنفسه، لكنه ينبغي أن يدرك أن حساب المسافة والموقع يعتمد على اتساق الإحداثيات والإسقاط.',
+        'طبقة الخريطة هي موضوع واحد يوضع فوق خريطة الأساس. إظهار المجتمعات يضيف الأماكن، وإظهار المرافق الصحية يضيف نقاط الخدمات، وإظهار نطاق زمن السفر يوضح المنطقة التي يمكنها الوصول إلى الخدمة ضمن عتبة معلنة.',
+        'يجب قراءة كل طبقة مع تاريخها ومصدرها وتعريفها وحدودها. فقد تعرض الخريطة قيمة بصورة صحيحة، لكنها تظل تمثل بيانات قديمة أو ناقصة.',
       ],
     },
     matrix: {
@@ -167,6 +175,64 @@ const gisIntroSections: Section[] = [
         ],
       },
     },
+    steps: {
+      en: ['Start with the base map and locate the locality or community.', 'Switch on one point layer and one area or route layer.', 'Click a feature to read its attributes before making an interpretation.', 'Write the layer date, source and one limitation.'],
+      ar: ['ابدأ بخريطة الأساس وحدد المحلية أو المجتمع.', 'فعّل طبقة نقاط واحدة وطبقة مساحة أو مسار واحدة.', 'انقر على ظاهرة لقراءة بياناتها الوصفية قبل تفسيرها.', 'اكتب تاريخ الطبقة ومصدرها وقيداً واحداً لها.'],
+    },
+  },
+  {
+    id: 'gis-map-reading',
+    eyebrow: { en: 'GIS foundations · Reading a map', ar: 'أساسيات GIS · قراءة الخريطة' },
+    title: { en: 'How to Read Any DSS Map', ar: 'كيف تقرأ أي خريطة في نظام دعم القرار؟' },
+    body: {
+      en: [
+        'Begin with the legend, not the colors you prefer. The legend explains what each symbol, color and class means. A dark color is not automatically “bad”; it may mean higher value, lower access or simply a different category.',
+        'Check the selected layers and filters before reading the pattern. Ask what is visible, what is hidden, which indicator is selected and whether the current map compares one layer or combines several.',
+        'Read the scale and location controls next. Zooming in can reveal a local pattern, while zooming out can show whether the pattern is unusual across the wider locality. A nearby straight-line distance is not the same as travel time along a usable route.',
+        'Finally, open a feature. Compare the popup or profile with the map symbol, and record the source, date, definition and limits before drawing a planning conclusion.',
+      ],
+      ar: [
+        'ابدأ بمفتاح الخريطة، لا بالألوان التي تفضلها. يوضح المفتاح معنى كل رمز ولون وفئة. اللون الداكن لا يعني تلقائياً «سيئاً»؛ فقد يعني قيمة أعلى أو وصولاً أقل أو مجرد فئة مختلفة.',
+        'تحقق من الطبقات والمرشحات المختارة قبل قراءة النمط. اسأل: ما الظاهر، وما المخفي، وأي مؤشر محدد، وهل تقارن الخريطة طبقة واحدة أم تجمع طبقات عدة.',
+        'راجع بعد ذلك المقياس وأدوات الموقع. قد يكشف التكبير نمطاً محلياً، بينما يوضح التصغير ما إذا كان ذلك النمط مختلفاً في سائر المحلية. والمسافة القريبة بخط مستقيم ليست زمن السفر عبر مسار قابل للاستخدام.',
+        'أخيراً، افتح الظاهرة. قارن النافذة أو الملف التعريفي بالرمز على الخريطة، وسجل المصدر والتاريخ والتعريف والحدود قبل استخلاص نتيجة تخطيطية.',
+      ],
+    },
+    points: {
+      en: ['1. Legend: what does each color or symbol mean?', '2. Layers: which evidence is switched on?', '3. Scale: local detail or broad pattern?', '4. Feature: what attributes appear when selected?', '5. Limits: what cannot be concluded?'],
+      ar: ['1. المفتاح: ما معنى كل لون أو رمز؟', '2. الطبقات: ما الأدلة المفعلة؟', '3. المقياس: تفصيل محلي أم نمط عام؟', '4. الظاهرة: ما البيانات التي تظهر عند تحديدها؟', '5. الحدود: ما الذي لا يمكن استنتاجه؟'],
+    },
+    quiz: {
+      question: { en: 'You see a dark map area. What should you check first?', ar: 'تظهر منطقة داكنة على الخريطة. ما أول شيء تتحقق منه؟' },
+      options: {
+        en: ['Assume it is the highest-priority area', 'Read the legend and selected layer definition', 'Choose a new color immediately', 'Use the color without checking the source'],
+        ar: ['اعتبرها أعلى منطقة أولوية مباشرة', 'اقرأ مفتاح الخريطة وتعريف الطبقة المختارة', 'غيّر اللون فوراً', 'استخدم اللون دون مراجعة المصدر'],
+      },
+      correct: 1,
+      feedback: { en: 'The legend and layer definition explain what the color represents. Color alone does not identify priority or risk.', ar: 'يشرح مفتاح الخريطة وتعريف الطبقة معنى اللون. اللون وحده لا يحدد الأولوية أو الخطر.' },
+    },
+  },
+  {
+    id: 'gis-beginner-walkthrough',
+    eyebrow: { en: 'GIS foundations · Guided example', ar: 'أساسيات GIS · مثال موجه' },
+    title: { en: 'Beginner Walk-through: Find a Possible Service Gap', ar: 'شرح للمبتدئين: كيف تكتشف فجوة خدمة محتملة؟' },
+    body: {
+      en: [
+        'Use a simple sequence: locate the community, identify the people with a need, find the relevant functioning facility, compare access, then verify the gap. Do not jump from a red or dark color directly to a project decision.',
+        'For example, a community may have school-age children but lie outside the reachable area of a functioning school. This is a possible service-access gap, not proof that a new school is the right or most feasible response.',
+        'Before proposing action, check whether the facility status is current, whether roads or seasonal access are represented, and whether population and community consultation support the map pattern.',
+      ],
+      ar: [
+        'استخدم تسلسلاً بسيطاً: حدد المجتمع، وحدد الأشخاص الذين لديهم حاجة، واعثر على المرفق العامل ذي الصلة، وقارن إمكانية الوصول، ثم تحقق من الفجوة. لا تنتقل مباشرة من اللون الأحمر أو الداكن إلى قرار مشروع.',
+        'مثلاً، قد يضم مجتمع أطفالاً في سن المدرسة لكنه يقع خارج نطاق الوصول إلى مدرسة عاملة. هذه فجوة محتملة في الوصول إلى الخدمة، وليست دليلاً على أن إنشاء مدرسة جديدة هو الاستجابة الصحيحة أو الأكثر قابلية للتنفيذ.',
+        'قبل اقتراح الإجراء، تحقق من حداثة حالة المرفق، وهل تمثل الطرق والوصول الموسمي، وهل تدعم بيانات السكان والمشاورات المجتمعية النمط الظاهر على الخريطة.',
+      ],
+    },
+    steps: {
+      en: ['Open the Community Baseline and select a community.', 'Open the relevant demand or population information.', 'Turn on the functioning service and accessibility layer.', 'Compare the service location and reachable area with the community.', 'Record one possible interpretation, one missing fact and one verification action.'],
+      ar: ['افتح خط الأساس المجتمعي وحدد مجتمعاً.', 'افتح معلومات الطلب أو السكان ذات الصلة.', 'فعّل طبقة الخدمة العاملة وطبقة إمكانية الوصول.', 'قارن موقع الخدمة ونطاق الوصول بالمجتمع.', 'سجل تفسيراً محتملاً وحقيقة مفقودة وإجراء تحقق واحداً.'],
+    },
+    dss: 'community',
   },
   {
     id: 'gis-role-in-abd',
@@ -196,6 +262,10 @@ const gisIntroSections: Section[] = [
           ['التنفيذ', 'هل تتغير أنماط الأولوية وفجوات الخدمات والمخاطر؟', 'إعادة تشغيل الطبقات والمؤشرات نفسها لمتابعة التقدم وتعديل الاستجابة.'],
         ],
       },
+    },
+    steps: {
+      en: ['Before opening a map: state the planning question.', 'While reading the map: name the layers, indicators and visible limitation.', 'Before recommending action: say what local consultation or field verification is still needed.'],
+      ar: ['قبل فتح الخريطة: حدد سؤال التخطيط.', 'أثناء قراءة الخريطة: سمّ الطبقات والمؤشرات والقيد الظاهر.', 'قبل التوصية بالإجراء: اذكر المشاورات المحلية أو التحقق الميداني الذي لا يزال مطلوباً.'],
     },
     dss: 'landing',
   },
