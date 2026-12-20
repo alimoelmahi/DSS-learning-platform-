@@ -652,6 +652,7 @@ function ModuleView({ language, module, section: sourceSection, mode, completed,
         {!isSourceVisualSlide && section.points && <div className="point-grid">{section.points[language].map((point, index) => <div key={point}><span>{String(index + 1).padStart(2, '0')}</span><p><EditorialEmphasis text={point} /></p></div>)}</div>}
 
         {section.id === 'gis-beginner-kassala-map' && <GisLayerIllustration language={language} />}
+        {section.id === 'gis-beginner-service-gap' && language === 'ar' && <ServiceGapArabicIllustration />}
 
         {scenarios[section.id] && <ScenarioExercise key={section.id} sectionId={section.id} scenario={scenarios[section.id]} language={language} />}
         {section.steps && !scenarios[section.id] && <div className="exercise-panel"><div className="panel-label"><Target size={19} />{t.exercise}</div><ol>{section.steps[language].map((step, index) => <li key={step}><span>{index + 1}</span><p><EditorialEmphasis text={step} /></p></li>)}</ol></div>}
@@ -726,36 +727,38 @@ function PresenterContentEditor({ section, language, existing, onClose, onSave, 
   </div>
 }
 
+function ServiceGapArabicIllustration() {
+  return <figure className="service-gap-ar" aria-labelledby="service-gap-ar-title">
+    <figcaption id="service-gap-ar-title">كيف تدمج أداة فجوات الخدمات طبقتي الطلب والعرض</figcaption>
+    <div className="service-gap-ar-grid">
+      <div><span>01</span><strong>اختيار طبقة الطلب</strong><p>مثال: السكان أو فئة من الفئات السكانية التي تحتاج إلى خدمة.</p></div>
+      <div><span>02</span><strong>اختيار طبقة العرض</strong><p>مثال: نطاق الوصول إلى مرفق عامل بحسب زمن السفر.</p></div>
+      <div><span>03</span><strong>دمج الطلب والعرض</strong><p>تنتج الأداة خريطة تصنف كل موقع وفق الطلب والوصول معاً.</p></div>
+      <div className="service-gap-ar-result"><span>04</span><strong>قراءة النتيجة</strong><p>الخلية ذات الطلب الأعلى والوصول الأقل توجه إلى تحقق أعمق، ولا تمثل قراراً نهائياً بمفردها.</p></div>
+    </div>
+  </figure>
+}
+
 function GisLayerIllustration({ language }: { language: Language }) {
   if (language === 'en') return <figure className="lesson-visual training-layer-visual">
     <img src={`${import.meta.env.BASE_URL}gis-intro-media/slide-10-demand-supply-gap.png`} alt="Original training diagram showing demand points, a service-access catchment, and settlements outside the one-hour reach" loading="lazy" />
     <figcaption>Original training visual: map demand, add service supply, then read the remaining service-access gap.</figcaption>
   </figure>
 
-  const layers = language === 'ar'
-    ? [
-        { number: '05', name: 'الأخطار والضعف', detail: 'الفيضان والنزوح وهشاشة الأوضاع', tone: 'risk' },
-        { number: '04', name: 'الطرق وزمن السفر', detail: 'ما المسار الذي يمكن استخدامه؟', tone: 'route' },
-        { number: '03', name: 'المرافق والخدمات', detail: 'الصحة والتعليم والمياه', tone: 'services' },
-        { number: '02', name: 'المجتمعات والسكان', detail: 'أين يعيش الناس وما احتياجاتهم؟', tone: 'people' },
-        { number: '01', name: 'خريطة الأساس', detail: 'الحدود والطرق والمرجع الجغرافي', tone: 'base' },
-      ]
-    : [
-        { number: '05', name: 'Hazard and vulnerability', detail: 'Flood, displacement and fragility', tone: 'risk' },
-        { number: '04', name: 'Roads and travel time', detail: 'Which route can people actually use?', tone: 'route' },
-        { number: '03', name: 'Facilities and services', detail: 'Health, education and water', tone: 'services' },
-        { number: '02', name: 'Communities and population', detail: 'Where people live and what they need', tone: 'people' },
-        { number: '01', name: 'Base map', detail: 'Boundaries, roads and geographic reference', tone: 'base' },
-      ]
+  const stages = [
+    { number: '01', name: 'الطلب', detail: 'أين يعيش الناس، وكم عددهم؟', tone: 'people' },
+    { number: '02', name: 'العرض', detail: 'إلى أين تصل الخدمة العاملة خلال ساعة عبر الطرق؟', tone: 'services' },
+    { number: '03', name: 'الفجوة', detail: 'أي المستوطنات تقع خارج نطاق الوصول؟', tone: 'risk' },
+  ]
 
-  return <figure className="gis-layer-chart" aria-labelledby="gis-layer-title">
-    <figcaption id="gis-layer-title">{language === 'ar' ? 'كيف تتكون الخريطة من الطبقات' : 'How map layers build the final view'}</figcaption>
+  return <figure className="gis-layer-chart gis-gap-chart" aria-labelledby="gis-layer-title">
+    <figcaption id="gis-layer-title">كيف تبني طبقات الطلب والعرض خريطة فجوة الخدمة</figcaption>
     <div className="gis-layer-stack">
-      <div className="gis-layer-label"><span>{language === 'ar' ? 'الطبقات' : 'Layers'}</span><strong>{language === 'ar' ? 'خريطة واحدة قابلة للقراءة' : 'One readable planning view'}</strong></div>
-      {layers.map(layer => <div className={`gis-map-layer layer-${layer.tone}`} key={layer.number}>
-        <span>{layer.number}</span><div><strong>{layer.name}</strong><small>{layer.detail}</small></div>
+      <div className="gis-layer-label"><span>الخطوات</span><strong>نفس السؤال في ثلاثة عروض</strong></div>
+      {stages.map(stage => <div className={`gis-map-layer layer-${stage.tone}`} key={stage.number}>
+        <span>{stage.number}</span><div><strong>{stage.name}</strong><small>{stage.detail}</small></div>
       </div>)}
-      <div className="gis-layer-result"><span>{language === 'ar' ? 'النتيجة' : 'Result'}</span><strong>{language === 'ar' ? 'نرى أين تتداخل الحاجة والخدمة والوصول والمخاطر' : 'See where need, service, access and risk overlap'}</strong></div>
+      <div className="gis-layer-result"><span>النتيجة</span><strong>قائمة بالمستوطنات التي تحتاج إلى تحقق مكاني وخدمي أدق</strong></div>
     </div>
   </figure>
 }

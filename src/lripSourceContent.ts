@@ -230,7 +230,7 @@ const abdIntroSections: Section[] = [
   {
     id: 'gis-beginner-to-decision',
     eyebrow: { en: 'Section 00 · From map to decision', ar: 'القسم 00 · من الخريطة إلى القرار' },
-    title: { en: 'How GIS Supports a Planning Decision', ar: 'كيف تدعم GIS قرار التخطيط؟' },
+    title: { en: 'How GIS Supports a Planning Decision', ar: 'كيف تدعم نظم المعلومات الجغرافية قرار التخطيط؟' },
     body: {
       en: [
         'GIS supports decisions by making evidence visible and comparable. It helps screen conditions, define the geographic scope, compare options and later monitor whether conditions change.',
@@ -242,7 +242,7 @@ const abdIntroSections: Section[] = [
       ],
     },
     matrix: {
-      columns: { en: ['Planning step', 'Beginner question', 'What GIS contributes'], ar: ['خطوة التخطيط', 'سؤال المبتدئ', 'ما الذي تضيفه GIS'] },
+      columns: { en: ['Planning step', 'Beginner question', 'What GIS contributes'], ar: ['خطوة التخطيط', 'سؤال المبتدئ', 'مساهمة نظم المعلومات الجغرافية'] },
       rows: {
         en: [
           ['Assess', 'What is happening, and where?', 'A shared view of communities, services, access and hazards.'],
