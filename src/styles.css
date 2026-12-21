@@ -510,6 +510,7 @@ footer .text-button { color: white; }
 .schedule-brand-lockup div { padding-inline-start: 12px; border-inline-start: 1px solid rgba(255,255,255,.32); }
 .schedule-brand-lockup strong, .schedule-brand-lockup span { display: block; }
 .schedule-brand-lockup strong { font-size: 12px; }
+.schedule-unitar-logo { display: none; }
 .schedule-brand-lockup span { margin-top: 3px; color: #abdce5; font-size: 9px; font-weight: 800; text-transform: uppercase; }
 .schedule-hero-copy { position: relative; z-index: 1; }
 .schedule-hero-copy h1 { margin: 10px 0 8px; max-width: 760px; font-size: clamp(38px, 4.2vw, 56px); line-height: 1.05; letter-spacing: 0; }
@@ -763,9 +764,16 @@ footer .text-button { color: white; }
 @media print {
   .topbar, .module-sidebar, .context-panel, .lesson-footer, footer, .dss-callout, .shortcut-hint, .hero-actions, .schedule-actions { display: none !important; }
   .schedule-page { background: white; }
-  .schedule-hero { min-height: 0; padding: 18px 24px; border-top: 4px solid var(--red); }
+  .schedule-hero { min-height: 0; padding: 18px 24px; border-top: 4px solid var(--red); background: white; color: var(--ink); }
+  .schedule-hero::after { display: none; }
+  .schedule-brand-lockup { justify-content: flex-start; }
   .schedule-brand-lockup img { height: 48px; }
+  .schedule-brand-lockup .schedule-unitar-logo { display: block; width: 190px; height: 48px; margin-inline-start: auto; object-fit: contain; }
+  .schedule-brand-lockup div { border-inline-start-color: var(--line); }
+  .schedule-brand-lockup span { color: var(--muted); }
+  .schedule-hero-copy .eyebrow { color: var(--blue); }
   .schedule-hero-copy h1 { font-size: 28px; }
+  .schedule-hero-copy p { color: var(--muted); }
   .schedule-content { max-width: none; padding: 16px 0 0; }
   .schedule-summary { margin-bottom: 12px; }
   .schedule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
