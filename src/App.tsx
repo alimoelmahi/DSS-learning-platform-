@@ -46,9 +46,8 @@ const timetableSlots: TimetableSlot[] = [
   { id: 'd2-s4', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '12:15–13:00', session: 4, title: { en: 'Module 3 · Risk interpretation and practice', ar: 'الوحدة 3 · تفسير المخاطر والتطبيق' }, ranges: [{ moduleId: 'risk', start: 6, end: 12 }] },
   { id: 'd3-s1', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Module 4 · Multiple Criteria Decision Analysis', ar: 'الوحدة 4 · تحليل القرار متعدد المعايير' }, ranges: [{ moduleId: 'mcda', start: 0, end: 4 }], breakAfter: true },
   { id: 'd3-s2', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '10:15–10:45', session: 2, title: { en: 'Module 4 · MCDA model practice', ar: 'الوحدة 4 · تطبيق نموذج MCDA' }, ranges: [{ moduleId: 'mcda', start: 4, end: 8 }], lunchAfter: true },
-  { id: 'd3-s3', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '11:30–12:15', session: 3, title: { en: 'GRB applied case · Sudan gender-responsive budget workshop', ar: 'حالة تطبيقية للموازنة المراعية للنوع الاجتماعي في السودان' }, ranges: [{ moduleId: 'grb', start: 51, end: 55 }] },
-  { id: 'd3-s4', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '12:15–12:40', session: 4, title: { en: 'Integrated GRB and DSS group presentations', ar: 'العروض الجماعية المتكاملة للموازنة المراعية ونظام دعم القرار' }, ranges: [{ moduleId: 'grb', start: 55, end: 56 }] },
-  { id: 'd3-closing', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '12:40–13:00', session: 5, title: { en: 'Closing remarks', ar: 'الكلمات الختامية' }, ranges: [], closingRemarks: true },
+  { id: 'd3-s3', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '11:30–12:40', session: 3, title: { en: 'GRB applied case · Sudan gender-responsive budget workshop', ar: 'حالة تطبيقية للموازنة المراعية للنوع الاجتماعي في السودان' }, ranges: [{ moduleId: 'grb', start: 51, end: 55 }] },
+  { id: 'd3-closing', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '12:40–13:00', session: 4, title: { en: 'Closing remarks', ar: 'الكلمات الختامية' }, ranges: [], closingRemarks: true },
 ]
 
 const presenterSchedule = timetableSlots.flatMap(slot => slot.ranges.flatMap(range => {
