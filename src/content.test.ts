@@ -147,7 +147,9 @@ describe('training content integrity', () => {
       '09:00–09:20',
       '09:20–10:00',
       '10:45–11:30',
-      '13:30–13:50',
+      '12:15–13:00',
+      '12:15–12:40',
+      '12:40–13:00',
     ]) expect(sourceText).toContain(phrase)
   })
 
