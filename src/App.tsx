@@ -811,7 +811,7 @@ function PresenterScheduleBar({ context, language }: { context: NonNullable<Retu
     <div className="schedule-position"><span>{index + 1}/{count}</span><div><i style={{ width: `${((index + 1) / count) * 100}%` }} /></div></div>
     {atSessionEnd && <div className={entry.slot.breakAfter ? 'schedule-stop break-stop' : entry.slot.lunchAfter ? 'schedule-stop lunch-stop' : entry.slot.closingRemarks ? 'schedule-stop closing-stop' : 'schedule-stop'}>
       <strong>{language === 'ar' ? 'أوقف العرض هنا' : 'Stop presenting here'}</strong>
-      <span>{entry.slot.breakAfter ? (language === 'ar' ? 'استراحة 10:00–10:15 · 15 دقيقة' : 'Break 10:00–10:15 · 15 minutes') : entry.slot.lunchAfter ? (language === 'ar' ? 'الغداء 10:45–11:30 · 45 دقيقة' : 'Lunch 10:45–11:30 · 45 minutes') : entry.slot.closingRemarks ? (language === 'ar' ? 'الكلمات الختامية 12:40–13:00 · 20 دقيقة' : 'Closing remarks 12:40–13:00 · 20 minutes') : (language === 'ar' ? 'انتهى وقت هذه الجلسة وانتقل إلى الجلسة التالية' : 'This session time has ended; move to the next session')}</span>
+      <span>{entry.slot.breakAfter ? (language === 'ar' ? 'استراحة 10:00–10:15 · 15 دقيقة' : 'Break 10:00–10:15 · 15 minutes') : entry.slot.lunchAfter ? (language === 'ar' ? 'استراحة طعام 10:45–11:30 · 45 دقيقة' : 'Food break 10:45–11:30 · 45 minutes') : entry.slot.closingRemarks ? (language === 'ar' ? 'الكلمات الختامية 12:40–13:00 · 20 دقيقة' : 'Closing remarks 12:40–13:00 · 20 minutes') : (language === 'ar' ? 'انتهى وقت هذه الجلسة وانتقل إلى الجلسة التالية' : 'This session time has ended; move to the next session')}</span>
     </div>}
   </div>
 }
@@ -974,7 +974,7 @@ function ScheduleView({ language }: { language: Language }) {
                   <div><span>{language === 'ar' ? `الجلسة ${slot.session}` : `Session ${slot.session}`}</span><strong>{slot.title[language]}</strong></div>
                 </article>}
                 {slot.breakAfter && <div className="schedule-interlude schedule-break"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:00–10:15 · 15 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
-                {slot.lunchAfter && <div className="schedule-interlude schedule-lunch"><span>{language === 'ar' ? 'الغداء' : 'Lunch'}</span><strong>10:45–11:30 · 45 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
+                {slot.lunchAfter && <div className="schedule-interlude schedule-lunch"><span>{language === 'ar' ? 'استراحة طعام' : 'Food break'}</span><strong>10:45–11:30 · 45 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
                 {slot.closingRemarks && <article className="schedule-session schedule-closing">
                   <time>{slot.time}</time>
                   <div><span>{language === 'ar' ? 'ختام' : 'Closing'}</span><strong>{slot.title[language]}</strong></div>
@@ -1030,7 +1030,7 @@ function PresenterHub({ language, openModule, setTrainerMode, signOut }: {
             return <div className="presenter-agenda-entry" key={slot.id}>
               <button onClick={() => firstSlide && launch(firstSlide.module.id, firstSlide.section.id)}><Clock3 size={17} /><span>{slot.time}</span><strong>{language === 'ar' ? `الجلسة ${slot.session}` : `Session ${slot.session}`}</strong><b>{slot.title[language]}</b><ArrowRight size={16} /></button>
               {slot.breakAfter && <div className="presenter-break"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:00–10:15 · 15 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
-              {slot.lunchAfter && <div className="presenter-lunch"><span>{language === 'ar' ? 'غداء' : 'Lunch'}</span><strong>10:45–11:30 · 45 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
+              {slot.lunchAfter && <div className="presenter-lunch"><span>{language === 'ar' ? 'استراحة طعام' : 'Food break'}</span><strong>10:45–11:30 · 45 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
               {slot.closingRemarks && <div className="presenter-closing"><span>{language === 'ar' ? 'ختام' : 'Closing'}</span><strong>12:40–13:00 · 20 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
             </div>
           })}
