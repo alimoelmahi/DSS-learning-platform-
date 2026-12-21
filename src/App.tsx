@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight,
+  ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight,
   Circle, Clock3, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
-  Maximize2, Menu, Minimize2, MonitorPlay, Pencil, Play, Presentation, Search, ShieldCheck,
+  Maximize2, Menu, Minimize2, MonitorPlay, Pencil, Play, Presentation, Printer, Search, Share2, ShieldCheck,
   Target, X,
 } from 'lucide-react'
 import { dssLinks, modules, ui, type Language, type Mode, type Section } from './content'
@@ -17,7 +17,7 @@ const presenterKey = 'lrip-dss-presenter-session'
 const presenterUsername = 'nogud'
 const presenterPassword = 'nogud-demo'
 
-type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter'
+type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter' | 'schedule'
 type Position = { moduleId: string; sectionId: string }
 type SectionContentOverride = Record<string, string>
 type EditableTextField = { key: string; label: string; value: string; multiline?: boolean }
@@ -195,6 +195,7 @@ function readRoute(): Position & { view: View } | undefined {
   if (route === 'modules') return { view: 'course', ...getStoredPosition() }
   if (route === 'glossary') return { view: 'glossary', ...getStoredPosition() }
   if (route === 'presenter') return { view: 'presenter', ...getStoredPosition() }
+  if (route === 'schedule') return { view: 'schedule', ...getStoredPosition() }
   if (route === 'home' || !route) return undefined
   return undefined
 }
@@ -209,6 +210,7 @@ function getInitialView(): View {
   if (route === 'modules') return 'course'
   if (route === 'module') return 'module'
   if (route === 'presenter') return 'presenter'
+  if (route === 'schedule') return 'schedule'
   return 'home'
 }
 
@@ -254,7 +256,7 @@ function App() {
       routeMounted.current = true
       return
     }
-    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : view === 'presenter' ? '#/presenter' : '#/home'
+    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : view === 'presenter' ? '#/presenter' : view === 'schedule' ? '#/schedule' : '#/home'
     if (window.location.hash !== hash) window.history.replaceState(null, '', hash)
   }, [position, view])
 
@@ -393,6 +395,7 @@ function App() {
           <button onClick={() => { setView('home'); setMenuOpen(false) }}>{t.home}</button>
           <button onClick={() => { setView('course'); setMenuOpen(false) }}>{t.modules}</button>
           <button onClick={() => { setView('glossary'); setMenuOpen(false) }}>{language === 'ar' ? 'المصطلحات' : 'Glossary'}</button>
+          <button onClick={() => { setView('schedule'); setMenuOpen(false) }}><CalendarDays size={16} />{language === 'ar' ? 'الجدول' : 'Schedule'}</button>
           <button onClick={() => { openPresenter(); setMenuOpen(false) }}><Presentation size={16} />{language === 'ar' ? 'المقدّم' : 'Presenter'}</button>
           <button onClick={() => setSearchOpen(true)}><Search size={16} />{t.search}</button>
           <a href={dssLinks.landing} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t.dss}</a>
@@ -410,6 +413,7 @@ function App() {
         {view === 'home' && <Home language={language} progress={progress} completed={completed} openModule={openModule} setView={setView} selectMode={selectMode} setWorkspace={setWorkspace} />}
         {view === 'course' && <Course language={language} completed={completed} progress={progress} openModule={openModule} resetProgress={resetProgress} />}
         {view === 'glossary' && <Glossary language={language} />}
+        {view === 'schedule' && <ScheduleView language={language} />}
         {view === 'presenter' && presenterAuthenticated && <PresenterHub language={language} openModule={openModule} setTrainerMode={() => { setMode('trainer'); setView('module'); setTrainerNotes(true) }} signOut={signOutPresenter} />}
         {view === 'module' && <ModuleView
           language={language} module={activeModule} section={activeSection} mode={mode} completed={completed}
@@ -904,6 +908,89 @@ function PresenterLogin({ language, onClose, onAuthenticated }: { language: Lang
       <p className="login-security-note">{language === 'ar' ? 'هذه حماية عرض داخل المتصفح وليست نظام توثيق خلفياً.' : 'This browser presenter gate is not server-side authentication.'}</p>
     </section>
   </div>
+}
+
+function ScheduleView({ language }: { language: Language }) {
+  const [shareStatus, setShareStatus] = useState('')
+
+  const shareSchedule = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#/schedule`
+    const title = language === 'ar' ? 'جدول ورشة LRIP-DSS' : 'LRIP-DSS Workshop Schedule'
+    const text = language === 'ar'
+      ? 'جدول ورشة LRIP-DSS خلال 22–24 ديسمبر 2026.'
+      : 'LRIP-DSS workshop schedule for 22–24 December 2026.'
+
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, text, url })
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url)
+        setShareStatus(language === 'ar' ? 'تم نسخ رابط الجدول' : 'Schedule link copied')
+      } else {
+        setShareStatus(url)
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return
+      setShareStatus(url)
+    }
+  }
+
+  return <section className="schedule-page">
+    <div className="schedule-hero">
+      <div className="schedule-brand-lockup">
+        <img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" />
+        <div><strong>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي' : 'United Nations Development Programme'}</strong><span>{language === 'ar' ? 'يونيتار-يونوسات · سودان' : 'UNITAR-UNOSAT · Sudan'}</span></div>
+      </div>
+      <div className="schedule-hero-copy">
+        <span className="eyebrow light">{language === 'ar' ? 'جدول الورشة' : 'Workshop timetable'}</span>
+        <h1>{language === 'ar' ? 'جدول الورشة التدريبية' : 'LRIP-DSS and GRB workshop schedule'}</h1>
+        <p>{language === 'ar' ? '22–24 ديسمبر 2026 · من 09:00 إلى 13:00 يومياً' : '22–24 December 2026 · 09:00–13:00 each day'}</p>
+      </div>
+      <div className="schedule-actions" aria-label={language === 'ar' ? 'إجراءات الجدول' : 'Schedule actions'}>
+        <button className="button schedule-share" onClick={shareSchedule}><Share2 size={17} />{shareStatus || (language === 'ar' ? 'مشاركة الجدول' : 'Share schedule')}</button>
+        <button className="button schedule-print" onClick={() => window.print()}><Printer size={17} />{language === 'ar' ? 'طباعة' : 'Print'}</button>
+      </div>
+    </div>
+
+    <div className="schedule-content">
+      <div className="schedule-summary">
+        <div><CalendarDays size={20} /><span>{language === 'ar' ? 'المدة' : 'Duration'}</span><strong>{language === 'ar' ? 'ثلاثة أيام' : 'Three days'}</strong></div>
+        <div><Clock3 size={20} /><span>{language === 'ar' ? 'ساعات العمل' : 'Workshop hours'}</span><strong>{language === 'ar' ? '09:00–13:00' : '09:00–13:00'}</strong></div>
+        <div><CheckCircle2 size={20} /><span>{language === 'ar' ? 'تاريخ الورشة' : 'Workshop dates'}</span><strong>22–24 {language === 'ar' ? 'ديسمبر 2026' : 'Dec 2026'}</strong></div>
+      </div>
+
+      <div className="schedule-grid">
+        {[1, 2, 3].map(day => {
+          const slots = timetableSlots.filter(slot => slot.day === day)
+          return <section className="schedule-day" key={day}>
+            <header className="schedule-day-heading">
+              <div><span>{language === 'ar' ? `اليوم ${day === 1 ? 'الأول' : day === 2 ? 'الثاني' : 'الثالث'}` : `Day ${day}`}</span><strong>{timetableSlots.find(slot => slot.day === day)?.date[language]}</strong></div>
+              <b>0{day}</b>
+            </header>
+            <div className="schedule-timeline">
+              {slots.map(slot => <div key={slot.id}>
+                {slot.ranges.length > 0 && <article className="schedule-session">
+                  <time>{slot.time}</time>
+                  <div><span>{language === 'ar' ? `الجلسة ${slot.session}` : `Session ${slot.session}`}</span><strong>{slot.title[language]}</strong></div>
+                </article>}
+                {slot.breakAfter && <div className="schedule-interlude schedule-break"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:00–10:15 · 15 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
+                {slot.lunchAfter && <div className="schedule-interlude schedule-lunch"><span>{language === 'ar' ? 'الغداء' : 'Lunch'}</span><strong>10:45–11:30 · 45 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
+                {slot.closingRemarks && <article className="schedule-session schedule-closing">
+                  <time>{slot.time}</time>
+                  <div><span>{language === 'ar' ? 'ختام' : 'Closing'}</span><strong>{slot.title[language]}</strong></div>
+                </article>}
+              </div>)}
+            </div>
+          </section>
+        })}
+      </div>
+
+      <div className="schedule-footer-note">
+        <img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="" />
+        <p>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي · يونيتار-يونوسات · منصة LRIP-DSS التجريبية في كسلا' : 'United Nations Development Programme · UNITAR-UNOSAT · LRIP-DSS Kassala pilot platform'}</p>
+      </div>
+    </div>
+  </section>
 }
 
 function PresenterHub({ language, openModule, setTrainerMode, signOut }: {
