@@ -4,9 +4,7 @@
 
 The UNDP logo asset in `public/undp-logo.svg` is the official UNDP mark obtained from the UNDP website and is used to identify the LRIP-DSS training product. UNDP branding remains subject to the applicable UN identity and use guidance.
 
-The UNITAR logo asset in `public/unitar-logo.png` is the official mark obtained from the UNITAR website (https://unitar.org). It is shown only in print/PDF output for the shared workshop schedule. UNITAR branding remains subject to the applicable UNITAR identity and use guidance.
-
-The printed schedule also identifies UNOSAT by name, as the United Nations Satellite Centre. It appears beside the UNITAR logo only in print/PDF output; no additional UNOSAT image asset is embedded.
+The combined UNITAR and UNOSAT partner logo in `public/unitar-unosat-logo.png` is reproduced from the provided UNITAR/UNOSAT partner artwork and is shown only in print/PDF output for the shared workshop schedule. The individual UNITAR source mark remains available in `public/unitar-logo.png` as a source asset. Partner branding remains subject to applicable UNITAR and UNOSAT identity guidance.
 
 ## Kassala Imagery
 
