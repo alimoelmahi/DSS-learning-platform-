@@ -941,6 +941,7 @@ function ScheduleView({ language }: { language: Language }) {
         <img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" />
         <div><strong>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي' : 'United Nations Development Programme'}</strong><span>{language === 'ar' ? 'يونيتار-يونوسات · سودان' : 'UNITAR-UNOSAT · Sudan'}</span></div>
         <img className="schedule-unitar-logo" src={`${import.meta.env.BASE_URL}unitar-logo.png`} alt="United Nations Institute for Training and Research" />
+        <div className="schedule-unosat-lockup"><strong>UNOSAT</strong><span>{language === 'ar' ? 'مركز الأمم المتحدة للأقمار الصناعية' : 'United Nations Satellite Centre'}</span></div>
       </div>
       <div className="schedule-hero-copy">
         <span className="eyebrow light">{language === 'ar' ? 'جدول الورشة' : 'Workshop timetable'}</span>
