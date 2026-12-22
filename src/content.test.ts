@@ -76,6 +76,14 @@ describe('training content integrity', () => {
     ])
     const platformIntroSections = lripModules.find(module => module.id === 'platform')?.sections.slice(0, 5) ?? []
     const kassalaCase = platformIntroSections.find(section => section.id === 'gis-beginner-kassala-map')
+    const foundationsModule = lripModules.find(module => module.id === 'foundations')
+    const courseGoalCase = foundationsModule?.sections.find(section => section.id === 'foundations-source-1')
+    expect(courseGoalCase?.body.en.join(' ')).toContain('not previously developed')
+    expect(courseGoalCase?.body.en.join(' ')).toContain('does not involve satellite imagery')
+    expect(courseGoalCase?.body.en.join(' ')).toContain('by no means be positioned as a dashboard')
+    expect(courseGoalCase?.body.ar.join(' ')).toContain('لم يطوّرها')
+    expect(courseGoalCase?.body.ar.join(' ')).toContain('لا تتضمن صوراً فضائية')
+    expect(courseGoalCase?.body.ar.join(' ')).toContain('لا ينبغي إطلاقاً وصف DSS')
     const serviceGapCase = platformIntroSections.find(section => section.id === 'gis-beginner-service-gap')
     expect(kassalaCase?.title).toEqual({
       en: 'How GIS Organises the Kassala Case',

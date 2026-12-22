@@ -398,6 +398,38 @@ const gisIntroSections: Section[] = [
 
 const courseGoalBlocks: TotBlock[] = [
   { type: 'paragraph', text: {
+    en: 'For context on the fundamentals of the Decision Support System (DSS), the primary focus is to introduce an Area-Based Planning and Budgeting Tool that UNDP has not previously developed in this form. The overall objective is to institutionalise evidence-based, multisectoral and participatory planning and budgeting at state and locality levels.',
+    ar: 'فيما يخص أساسيات نظام دعم القرار، تتمثل الأولوية الأساسية في تقديم أداة تخطيط وموازنة قائمة على المناطق لم يطوّرها برنامج الأمم المتحدة الإنمائي بهذا الشكل من قبل. والهدف العام هو ترسيخ التخطيط والموازنة اللذين يقومان على الأدلة ويشملان تعدد القطاعات ومشاركة أصحاب المصلحة على مستوى الولايات والمحليات.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'While IOM uses its Community-Based Needs Assessment (CBNA), WFP uses its Vulnerability Analysis and Mapping (VAM), and FAO uses its Agricultural Livelihood Needs Assessment (ALNA), UNDP is introducing an Area-Based Tool that integrates existing multisectoral evidence into a common planning, prioritisation and investment framework.',
+    ar: 'فبينما تستخدم منظمة الهجرة الدولية IOM تقييم الاحتياجات القائم على المجتمع (CBNA)، ويستخدم برنامج الغذاء العالمي WFP التحليل ورسم خرائط الضعف (VAM)، ويستخدم منظمة الأغذية والزراعة FAO تقييم احتياجات سبل العيش الزراعية (ALNA)، يقدّم برنامج الأمم المتحدة الإنمائي UNDP أداة قائمة على المناطق تدمج الأدلة القطاعية المتاحة في إطار مشترك للتخطيط وترتيب الأولويات والاستثمار.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'The focus should therefore be on bringing different sectors together rather than establishing another data collection mechanism. Primary data collection should not be UNDP’s responsibility at any level under this initiative.',
+    ar: 'ينبغي إذن التركيز على جمع مختلف القطاعات، بدلاً من إنشاء آلية جديدة لجمع البيانات. ولا ينبغي أن يكون جمع البيانات الأولية مسؤولية UNDP على أي مستوى ضمن هذه المبادرة.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'It is equally important to clarify that the current initiative does not involve satellite imagery or remote sensing. The tool will integrate available open-source data and data collected manually by sector departments and made available through government planning departments. This will enable stakeholders to undertake multisectoral needs assessments, identify geographical disparities, assess service delivery gaps and determine area-specific development priorities.',
+    ar: 'ومن المهم أيضاً توضيح أن المبادرة الحالية لا تتضمن صوراً فضائية أو استشعاراً عن بُعد. وستدمج الأداة البيانات المتاحة مفتوحة المصدر والبيانات التي تجمعها الإدارات القطاعية وتوفرها جهات التخطيط الحكومية. وسيتيح ذلك لأصحاب المصلحة إجراء تقييمات احتياجات متعددة القطاعات، وتحديد الفوارق الجغرافية، وتقييم فجوات تقديم الخدمات، وتحديد أولويات التنمية بحسب المناطق.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'The DSS is fundamentally different from the Crisis Risk Dashboard in purpose and functionality. It is primarily intended for external stakeholders, particularly government planning and budgeting departments, to facilitate participatory needs assessments, prioritisation, resource allocation and investment planning. It will provide a common platform for stakeholders to assess competing needs collectively and agree on investment priorities.',
+    ar: 'يختلف DSS بصورة جوهرية عن لوحة مخاطر الأزمات من حيث الغرض والوظيفة. وهو موجّه أساساً إلى أطراف خارجية، ولا سيما إدارات التخطيط والموازنة الحكومية، لتمكين التقييمات التشاركية للاحتياجات وترتيب الأولويات وتخصيص الموارد وتخطيط الاستثمار. وسيوفر أيضاً منصة مشتركة لأصحاب المصلحة لتقييم الاحتياجات المتنافسة والاتفاق على أولويات الاستثمار بصورة جماعية.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'The DSS should by no means be positioned as a dashboard, data collection mechanism or information management platform. Its purpose is to introduce scientific reasoning, evidence-based analysis, objective prioritisation and participatory decision-making into decentralised planning and budgeting, while strengthening government ownership and institutional capacity.',
+    ar: 'ولا ينبغي إطلاقاً وصف DSS بأنه لوحة بيانات أو آلية لجمع البيانات أو منصة لإدارة المعلومات. والغرض الأساسي إدخال المنطق العلمي والتحليل القائم على الأدلة وترتيب الأولويات الموضوعي وصنع القرار التشاركي في عمليات التخطيط والموازنة اللامركزية، مع تعزيز ملكية الحكومة والقدرات المؤسسية.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'Existing assessment tools primarily identify needs and vulnerabilities. UNDP’s Area-Based Tool should enable stakeholders to determine where to invest, what to invest in, why to invest and how much to invest, taking into account competing priorities, available resources and expected development outcomes.',
+    ar: 'فبينما تحدد أدوات التقييم القائمة الاحتياجات وأوجه الضعف، ينبغي أن تمكّن أداة UNDP القائمة على المناطق أصحاب المصلحة من تحديد أين يستثمر وما يُستثمر فيه ولماذا يُستثمر وكم المبلغ المطلوب، مع مراعاة الأولويات المتنافسة والموارد المتاحة والنتائج التنموية المتوقعة.',
+  } },
+  { type: 'paragraph', text: {
+    en: 'This represents UNDP’s distinct development mandate and comparative advantage: moving beyond needs identification towards informed planning, budgeting and investment decisions at state and locality levels.',
+    ar: 'وهذا يمثل الولاية التنموية المميزة لUNDP وميزته النسبية: الانتقال من تحديد الاحتياجات إلى التخطيط والموازنة واتخاذ قرارات الاستثمار المستنيرة على مستوى الولايات والمحليات.',
+  } },
+  { type: 'paragraph', text: {
     en: 'By the end of the three-day workshop, participants are expected to achieve the following outcomes:',
     ar: 'بحلول نهاية ورشة الأيام الثلاثة، يُتوقع من المشاركين تحقيق النواتج التالية:',
   } },
