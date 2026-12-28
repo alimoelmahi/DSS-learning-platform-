@@ -226,7 +226,6 @@ export function TrainingEvaluation({ language }: { language: Language }) {
         <article><CalendarDays size={20} /><span>{language === 'en' ? 'Responses' : 'الردود'}</span><strong>{data.metadata.responseCount}</strong></article>
         <article><strong>{useful?.positivePercent ?? 0}%</strong><span>{language === 'en' ? 'Overall training useful' : 'التدريب مفيد بشكل عام'}</span></article>
         <article><strong>{recommend?.positivePercent ?? 0}%</strong><span>{language === 'en' ? 'Would recommend' : 'توصية بالدورة'}</span></article>
-        <article><strong>{data.profile.surveyDurationMinutes.median}</strong><span>{language === 'en' ? 'Median completion (minutes)' : 'الزمن الوسيط للإجابة (دقيقة)'}</span></article>
       </div>
 
       <section className="evaluation-executive">
@@ -249,7 +248,6 @@ export function TrainingEvaluation({ language }: { language: Language }) {
         <div className="evaluation-profile-grid">
           <article><h3>{language === 'en' ? 'Government level' : 'المستوى الحكومي'}</h3><ProfileRing items={data.profile.sector} language={language} /></article>
           <article><h3>{language === 'en' ? 'Gender' : 'النوع الاجتماعي'}</h3><ProfileRing items={data.profile.gender} language={language} /></article>
-          <article><h3>{language === 'en' ? 'Completion time' : 'زمن الإجابة'}</h3><div className="evaluation-duration"><div><strong>{data.profile.surveyDurationMinutes.median}</strong><span>{language === 'en' ? 'median minutes' : 'دقيقة، متوسط زمني'}</span></div><div><strong>{data.profile.surveyDurationMinutes.maximum}</strong><span>{language === 'en' ? 'maximum minutes' : 'أقصى زمن'}</span></div></div></article>
         </div>
       </section>
 
