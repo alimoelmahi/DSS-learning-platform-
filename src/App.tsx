@@ -9,6 +9,7 @@ import { dssLinks, modules, ui, type Language, type Mode, type Section } from '.
 import { scenarios, type Scenario } from './scenarios'
 import { glossary } from './glossary'
 import type { TotBlock } from './totCourseContent'
+import { TrainingEvaluation } from './trainingEvaluation'
 
 const progressKey = 'lrip-dss-progress-v1'
 const languageKey = 'lrip-dss-language'
@@ -17,7 +18,7 @@ const presenterKey = 'lrip-dss-presenter-session'
 const presenterUsername = 'nogud'
 const presenterPassword = 'nogud-demo'
 
-type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter' | 'schedule'
+type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter' | 'schedule' | 'evaluation'
 type Position = { moduleId: string; sectionId: string }
 type SectionContentOverride = Record<string, string>
 type EditableTextField = { key: string; label: string; value: string; multiline?: boolean }
@@ -196,6 +197,7 @@ function readRoute(): Position & { view: View } | undefined {
   if (route === 'glossary') return { view: 'glossary', ...getStoredPosition() }
   if (route === 'presenter') return { view: 'presenter', ...getStoredPosition() }
   if (route === 'schedule') return { view: 'schedule', ...getStoredPosition() }
+  if (route === 'evaluation') return { view: 'evaluation', ...getStoredPosition() }
   if (route === 'home' || !route) return undefined
   return undefined
 }
@@ -211,6 +213,7 @@ function getInitialView(): View {
   if (route === 'module') return 'module'
   if (route === 'presenter') return 'presenter'
   if (route === 'schedule') return 'schedule'
+  if (route === 'evaluation') return 'evaluation'
   return 'home'
 }
 
@@ -256,7 +259,7 @@ function App() {
       routeMounted.current = true
       return
     }
-    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : view === 'presenter' ? '#/presenter' : view === 'schedule' ? '#/schedule' : '#/home'
+    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : view === 'presenter' ? '#/presenter' : view === 'schedule' ? '#/schedule' : view === 'evaluation' ? '#/evaluation' : '#/home'
     if (window.location.hash !== hash) window.history.replaceState(null, '', hash)
   }, [position, view])
 
@@ -396,6 +399,7 @@ function App() {
           <button onClick={() => { setView('course'); setMenuOpen(false) }}>{t.modules}</button>
           <button onClick={() => { setView('glossary'); setMenuOpen(false) }}>{language === 'ar' ? 'المصطلحات' : 'Glossary'}</button>
           <button onClick={() => { setView('schedule'); setMenuOpen(false) }}><CalendarDays size={16} />{language === 'ar' ? 'الجدول' : 'Schedule'}</button>
+          <button onClick={() => { setView('evaluation'); setMenuOpen(false) }}><CheckCircle2 size={16} />{language === 'ar' ? 'التقييم' : 'Evaluation'}</button>
           <button onClick={() => { openPresenter(); setMenuOpen(false) }}><Presentation size={16} />{language === 'ar' ? 'المقدّم' : 'Presenter'}</button>
           <button onClick={() => setSearchOpen(true)}><Search size={16} />{t.search}</button>
           <a href={dssLinks.landing} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t.dss}</a>
@@ -414,6 +418,7 @@ function App() {
         {view === 'course' && <Course language={language} completed={completed} progress={progress} openModule={openModule} resetProgress={resetProgress} />}
         {view === 'glossary' && <Glossary language={language} />}
         {view === 'schedule' && <ScheduleView language={language} />}
+        {view === 'evaluation' && <TrainingEvaluation language={language} />}
         {view === 'presenter' && presenterAuthenticated && <PresenterHub language={language} openModule={openModule} setTrainerMode={() => { setMode('trainer'); setView('module'); setTrainerNotes(true) }} signOut={signOutPresenter} />}
         {view === 'module' && <ModuleView
           language={language} module={activeModule} section={activeSection} mode={mode} completed={completed}

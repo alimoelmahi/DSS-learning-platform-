@@ -1,0 +1,787 @@
+{
+  "metadata": {
+    "title": {
+      "en": "Post-training evaluation",
+      "ar": "تقييم ما بعد التدريب"
+    },
+    "subtitle": {
+      "en": "GR-DSS and GRB · 22–24 December 2026 · Khartoum, Sudan",
+      "ar": "نظام دعم القرار القائم على المخاطر والموازنة المراعية للنوع الاجتماعي · 22–24 ديسمبر 2026 · الخرطوم، السودان"
+    },
+    "sourceFile": "UNDP - Training Evaluation - GR-DSS and GRB, 22-24 December 2026, Khartoum, Sudan(1-36).xlsx",
+    "responseCount": 36,
+    "writtenCommentCount": 19,
+    "analysisDate": "2026-12-28",
+    "anonymityNote": {
+      "en": "The source workbook contains no participant names; the email field is anonymous.",
+      "ar": "لا يتضمن ملف المصدر أسماء للمشاركين؛ وحقل البريد الإلكتروني مجهول الهوية."
+    }
+  },
+  "profile": {
+    "sector": [
+      {
+        "label": {
+          "en": "Central / national government",
+          "ar": "الحكومة المركزية/الوطنية"
+        },
+        "count": 20,
+        "percent": 55.6
+      },
+      {
+        "label": {
+          "en": "State / locality government",
+          "ar": "حكومة الولاية/المقاطعة"
+        },
+        "count": 16,
+        "percent": 44.4
+      }
+    ],
+    "gender": [
+      {
+        "label": {
+          "en": "Male",
+          "ar": "ذكر"
+        },
+        "count": 23,
+        "percent": 63.9
+      },
+      {
+        "label": {
+          "en": "Female",
+          "ar": "أنثى"
+        },
+        "count": 13,
+        "percent": 36.1
+      }
+    ],
+    "surveyDurationMinutes": {
+      "median": 7.8,
+      "mean": 17.7,
+      "minimum": 1.4,
+      "maximum": 170.5
+    }
+  },
+  "proficiency": [
+    {
+      "key": "p1",
+      "label": {
+        "en": "Post-training proficiency 1",
+        "ar": "مستوى المعرفة أو المهارة أو الكفاءة 1"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "4": {
+          "count": 17,
+          "percent": 47.2
+        },
+        "5": {
+          "count": 19,
+          "percent": 52.8
+        }
+      },
+      "mean": 4.53,
+      "positiveCount": 36,
+      "positivePercent": 100.0,
+      "respondentCount": 36
+    },
+    {
+      "key": "p2",
+      "label": {
+        "en": "Post-training proficiency 2",
+        "ar": "مستوى المعرفة أو المهارة أو الكفاءة 2"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "3": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "4": {
+          "count": 19,
+          "percent": 52.8
+        },
+        "5": {
+          "count": 15,
+          "percent": 41.7
+        }
+      },
+      "mean": 4.33,
+      "positiveCount": 34,
+      "positivePercent": 94.4,
+      "respondentCount": 36
+    },
+    {
+      "key": "p3",
+      "label": {
+        "en": "Post-training proficiency 3",
+        "ar": "مستوى المعرفة أو المهارة أو الكفاءة 3"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 2,
+          "percent": 5.6
+        },
+        "3": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "4": {
+          "count": 19,
+          "percent": 52.8
+        },
+        "5": {
+          "count": 14,
+          "percent": 38.9
+        }
+      },
+      "mean": 4.25,
+      "positiveCount": 33,
+      "positivePercent": 91.7,
+      "respondentCount": 36
+    },
+    {
+      "key": "p4",
+      "label": {
+        "en": "Post-training proficiency 4",
+        "ar": "مستوى المعرفة أو المهارة أو الكفاءة 4"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 4,
+          "percent": 11.1
+        },
+        "4": {
+          "count": 22,
+          "percent": 61.1
+        },
+        "5": {
+          "count": 10,
+          "percent": 27.8
+        }
+      },
+      "mean": 4.17,
+      "positiveCount": 32,
+      "positivePercent": 88.9,
+      "respondentCount": 36
+    }
+  ],
+  "learningOutcomes": [
+    {
+      "key": "lripPurpose",
+      "label": {
+        "en": "LRIP-DSS purpose and area-based planning",
+        "ar": "غرض LRIP-DSS والتخطيط القائم على المناطق"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 5,
+          "percent": 6.9
+        },
+        "3": {
+          "count": 5,
+          "percent": 6.9
+        },
+        "4": {
+          "count": 29,
+          "percent": 40.3
+        },
+        "5": {
+          "count": 33,
+          "percent": 45.8
+        }
+      },
+      "mean": 4.25,
+      "positiveCount": 62,
+      "positivePercent": 86.1,
+      "respondentEquivalent": 72
+    },
+    {
+      "key": "communityProfiles",
+      "label": {
+        "en": "Community profiles and sex-disaggregated evidence",
+        "ar": "الملفات المجتمعية والأدلة المصنفة حسب الجنس"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 7,
+          "percent": 9.7
+        },
+        "3": {
+          "count": 9,
+          "percent": 12.5
+        },
+        "4": {
+          "count": 31,
+          "percent": 43.1
+        },
+        "5": {
+          "count": 25,
+          "percent": 34.7
+        }
+      },
+      "mean": 4.03,
+      "positiveCount": 56,
+      "positivePercent": 77.8,
+      "respondentEquivalent": 72
+    },
+    {
+      "key": "gapsRisk",
+      "label": {
+        "en": "Deprivation, service gaps and risk overlap",
+        "ar": "الحرمان وفجوات الخدمات وتداخل المخاطر"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 8,
+          "percent": 11.1
+        },
+        "3": {
+          "count": 4,
+          "percent": 5.6
+        },
+        "4": {
+          "count": 34,
+          "percent": 47.2
+        },
+        "5": {
+          "count": 26,
+          "percent": 36.1
+        }
+      },
+      "mean": 4.08,
+      "positiveCount": 60,
+      "positivePercent": 83.3,
+      "respondentEquivalent": 72
+    },
+    {
+      "key": "mcdaGrb",
+      "label": {
+        "en": "MCDA priorities and gender-responsive budgeting",
+        "ar": "أولويات MCDA والموازنة المراعية للنوع الاجتماعي"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 1.4
+        },
+        "2": {
+          "count": 12,
+          "percent": 16.7
+        },
+        "3": {
+          "count": 7,
+          "percent": 9.7
+        },
+        "4": {
+          "count": 30,
+          "percent": 41.7
+        },
+        "5": {
+          "count": 22,
+          "percent": 30.6
+        }
+      },
+      "mean": 3.83,
+      "positiveCount": 52,
+      "positivePercent": 72.2,
+      "respondentEquivalent": 72
+    }
+  ],
+  "overallExperience": [
+    {
+      "key": "newInformation",
+      "label": {
+        "en": "Gained new information",
+        "ar": "اكتساب معلومات جديدة"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "4": {
+          "count": 17,
+          "percent": 47.2
+        },
+        "5": {
+          "count": 18,
+          "percent": 50.0
+        }
+      },
+      "mean": 4.47,
+      "positiveCount": 35,
+      "positivePercent": 97.2,
+      "respondentCount": 36
+    },
+    {
+      "key": "jobRelevance",
+      "label": {
+        "en": "Content relevant to my role",
+        "ar": "ارتباط المحتوى بالوظيفة"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 3,
+          "percent": 8.3
+        },
+        "4": {
+          "count": 13,
+          "percent": 36.1
+        },
+        "5": {
+          "count": 19,
+          "percent": 52.8
+        }
+      },
+      "mean": 4.36,
+      "positiveCount": 32,
+      "positivePercent": 88.9,
+      "respondentCount": 36
+    },
+    {
+      "key": "useInformation",
+      "label": {
+        "en": "Likely to use the information",
+        "ar": "الاحتمال باستخدام المعلومات"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "4": {
+          "count": 16,
+          "percent": 44.4
+        },
+        "5": {
+          "count": 19,
+          "percent": 52.8
+        }
+      },
+      "mean": 4.44,
+      "positiveCount": 35,
+      "positivePercent": 97.2,
+      "respondentCount": 36
+    },
+    {
+      "key": "methodUseful",
+      "label": {
+        "en": "Methodology useful for learning objectives",
+        "ar": "منهجية الفعالية مفيدة لأهداف التعلم"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 3,
+          "percent": 8.3
+        },
+        "4": {
+          "count": 14,
+          "percent": 38.9
+        },
+        "5": {
+          "count": 18,
+          "percent": 50.0
+        }
+      },
+      "mean": 4.33,
+      "positiveCount": 32,
+      "positivePercent": 88.9,
+      "respondentCount": 36
+    },
+    {
+      "key": "overallUseful",
+      "label": {
+        "en": "Overall training was useful",
+        "ar": "بشكل عام كان التدريب مفيداً"
+      },
+      "distribution": {
+        "1": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "4": {
+          "count": 17,
+          "percent": 47.2
+        },
+        "5": {
+          "count": 19,
+          "percent": 52.8
+        }
+      },
+      "mean": 4.53,
+      "positiveCount": 36,
+      "positivePercent": 100.0,
+      "respondentCount": 36
+    },
+    {
+      "key": "recommend",
+      "label": {
+        "en": "Would recommend the course",
+        "ar": "التوصية بالدورة لزميل"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "4": {
+          "count": 12,
+          "percent": 33.3
+        },
+        "5": {
+          "count": 23,
+          "percent": 63.9
+        }
+      },
+      "mean": 4.56,
+      "positiveCount": 35,
+      "positivePercent": 97.2,
+      "respondentCount": 36
+    }
+  ],
+  "facilitation": [
+    {
+      "key": "presentation",
+      "label": {
+        "en": "Presentation of information",
+        "ar": "عرض المعلومات"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "4": {
+          "count": 15,
+          "percent": 41.7
+        },
+        "5": {
+          "count": 20,
+          "percent": 55.6
+        }
+      },
+      "mean": 4.47,
+      "positiveCount": 35,
+      "positivePercent": 97.2,
+      "respondentCount": 36
+    },
+    {
+      "key": "questions",
+      "label": {
+        "en": "Responses to participant questions",
+        "ar": "الرد على أسئلة المشاركين"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 2,
+          "percent": 5.6
+        },
+        "4": {
+          "count": 16,
+          "percent": 44.4
+        },
+        "5": {
+          "count": 17,
+          "percent": 47.2
+        }
+      },
+      "mean": 4.33,
+      "positiveCount": 33,
+      "positivePercent": 91.7,
+      "respondentCount": 36
+    },
+    {
+      "key": "participation",
+      "label": {
+        "en": "Motivation and participant participation",
+        "ar": "تحفيز مشاركة المشاركين"
+      },
+      "distribution": {
+        "1": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "2": {
+          "count": 0,
+          "percent": 0.0
+        },
+        "3": {
+          "count": 1,
+          "percent": 2.8
+        },
+        "4": {
+          "count": 13,
+          "percent": 36.1
+        },
+        "5": {
+          "count": 21,
+          "percent": 58.3
+        }
+      },
+      "mean": 4.47,
+      "positiveCount": 34,
+      "positivePercent": 94.4,
+      "respondentCount": 36
+    }
+  ],
+  "writtenFeedback": {
+    "themes": [
+      {
+        "key": "practical_application",
+        "label": {
+          "en": "More practical application",
+          "ar": "المزيد من التطبيق العملي"
+        },
+        "count": 11,
+        "percentOfComments": 57.9
+      },
+      {
+        "key": "scale_to_states",
+        "label": {
+          "en": "Scale or replicate across states",
+          "ar": "التعميم أو التطبيق على الولايات"
+        },
+        "count": 5,
+        "percentOfComments": 26.3
+      },
+      {
+        "key": "training_duration",
+        "label": {
+          "en": "Longer or more time",
+          "ar": "إطالة مدة التدريب أو تخصيص وقت أطول"
+        },
+        "count": 4,
+        "percentOfComments": 21.1
+      },
+      {
+        "key": "positive_appreciation",
+        "label": {
+          "en": "Positive appreciation",
+          "ar": "تقدير إيجابي للدورة"
+        },
+        "count": 4,
+        "percentOfComments": 21.1
+      },
+      {
+        "key": "continuity_same_group",
+        "label": {
+          "en": "Continue with the same group",
+          "ar": "الاستمرار مع نفس المجموعة"
+        },
+        "count": 3,
+        "percentOfComments": 15.8
+      },
+      {
+        "key": "institutional_recommendations",
+        "label": {
+          "en": "Institutional recommendations",
+          "ar": "توصيات مؤسسية ورفعها للجهات العليا"
+        },
+        "count": 3,
+        "percentOfComments": 15.8
+      },
+      {
+        "key": "logistics_venue",
+        "label": {
+          "en": "Venue and logistics",
+          "ar": "موقع القاعة والخدمات اللوجستية"
+        },
+        "count": 1,
+        "percentOfComments": 5.3
+      },
+      {
+        "key": "agenda_review",
+        "label": {
+          "en": "Agenda sequencing and review",
+          "ar": "تسلسل البرنامج ومراجعة اليوم السابق"
+        },
+        "count": 1,
+        "percentOfComments": 5.3
+      }
+    ],
+    "comments": [
+      {
+        "index": 1,
+        "text": "لابد من صياغة توصيات يتم رفعها للجهات العليا"
+      },
+      {
+        "index": 2,
+        "text": "اعتبر هذه الدورة تعريفية بهذا النظام من أجل استخدام بصورة فعالةيتطلب الأمر مذيد من التدريب ."
+      },
+      {
+        "index": 3,
+        "text": "شكرا جزيلا للكل"
+      },
+      {
+        "index": 4,
+        "text": "ماشاء الله و تبارك الله برنامج مفيد ويضع الناس في المسار الصحيح للنمو والتقدم فمزيد من العمل والاجتهاد لنلحق بالركب"
+      },
+      {
+        "index": 5,
+        "text": "التركيز على الجانب العملي في عمليات إدخال البيانات الي اىنظام"
+      },
+      {
+        "index": 6,
+        "text": "الاستمرار في تدريب نفس المجموعة لغرض تكملة الجرعةو التجويدة لتحقيق الهدف المنشود ودعم النظام لمتخزي القرار بالمعلومات اللازمة لاتخاز القرار الامثل على مستوي القطاعات المختلفة"
+      },
+      {
+        "index": 7,
+        "text": "زمن التدريب قصير ويحتاج لتطبيق عملي"
+      },
+      {
+        "index": 8,
+        "text": "تدريب عملي الايام اكثر ومشاركة كل القطارات والولاءات لتبادل الخبرات والدوري المستفاده من التجربة"
+      },
+      {
+        "index": 9,
+        "text": "نتمنا مزيد من التدريب على البرنامج ونوصي بان تكون نفس المجموعة حتى تكون النواة الحقيقية النظام"
+      },
+      {
+        "index": 10,
+        "text": "التطبيق العملي لكل أداة على حدة وصولا لاستخدام الادوات سويا"
+      },
+      {
+        "index": 11,
+        "text": "من المفترض يكون هناك جلسة خاصة للمتدربين كيفية إدخال البيانات"
+      },
+      {
+        "index": 12,
+        "text": "لابد من التعميم على الولايات"
+      },
+      {
+        "index": 13,
+        "text": "تدريب تطبيقي علي إدخال البيانات"
+      },
+      {
+        "index": 14,
+        "text": "الرجاء وضع الزمن فى الاعتبار فى المراح القادمة\nوالتركيز على الجانب للعملى"
+      },
+      {
+        "index": 15,
+        "text": "نوصى بإقامة ورشة تطبيقية  تحمل معلومات الولاية لضمان التنفيذ واكتمال المعلومة"
+      },
+      {
+        "index": 16,
+        "text": "My suggestion here this app is so benefits for us but I want add for my brother who's design this app we need also anther app for evaluation the people who make a  decision thankfully  undp for this chance we hope that to do best"
+      },
+      {
+        "index": 17,
+        "text": "١. ترك تقديم ومراجعة اليوم السابق للمشاركين وليس الميسورين.\n٢. تعميم نموذج كسلا في صورته النهائية على الولايات ودعمها فنياً ولوجستيا.\n٢. المطبخ داخل قاعة التدريب مزعج نأمل في تخصيص موقع لاحقا خارج القاعة."
+      },
+      {
+        "index": 18,
+        "text": "الموضوعات هادفة جدا ومكان الدوره ايضٱ كان ملائم \nالاقتراح هو مواصلة التدريب علي البرنامج عمليٱ بالولايات ان امكن لمزيد من التحويد"
+      },
+      {
+        "index": 19,
+        "text": "اقتراح زيادة مدة الورشة للتطبيق العملي"
+      }
+    ]
+  }
+}
