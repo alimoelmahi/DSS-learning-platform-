@@ -9,6 +9,11 @@ import { dssLinks, modules, ui, type Language, type Mode, type Section } from '.
 import { scenarios, type Scenario } from './scenarios'
 import { glossary } from './glossary'
 import type { TotBlock } from './totCourseContent'
+
+const printCurrentPage = async () => {
+  if ('fonts' in document && document.fonts?.ready) await document.fonts.ready
+  requestAnimationFrame(() => window.print())
+}
 import { TrainingEvaluation } from './trainingEvaluation'
 
 const progressKey = 'lrip-dss-progress-v1'
@@ -432,7 +437,7 @@ function App() {
 
       {!fullscreen && <footer>
         <div className="footer-brand"><img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" /><div><strong>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي' : 'United Nations Development Programme'}</strong><span>{t.footer}</span></div></div>
-        <button className="text-button" onClick={() => window.print()}>{t.print}</button>
+        <button className="text-button" onClick={printCurrentPage}>{t.print}</button>
       </footer>}
 
       {searchOpen && <SearchDialog language={language} onClose={() => setSearchOpen(false)} openModule={openModule} />}
@@ -954,7 +959,7 @@ function ScheduleView({ language }: { language: Language }) {
       </div>
       <div className="schedule-actions" aria-label={language === 'ar' ? 'إجراءات الجدول' : 'Schedule actions'}>
         <button className="button schedule-share" onClick={shareSchedule}><Share2 size={17} />{shareStatus || (language === 'ar' ? 'مشاركة الجدول' : 'Share schedule')}</button>
-        <button className="button schedule-print" onClick={() => window.print()}><Printer size={17} />{language === 'ar' ? 'طباعة' : 'Print'}</button>
+        <button className="button schedule-print" onClick={async () => { if ('fonts' in document && document.fonts?.ready) await document.fonts.ready; requestAnimationFrame(() => window.print()) }}><Printer size={17} />{language === 'ar' ? 'طباعة' : 'Print'}</button>
       </div>
     </div>
 

@@ -217,7 +217,7 @@ export function TrainingEvaluation({ language }: { language: Language }) {
       </div>
       <div className="evaluation-actions">
         <button className="button evaluation-share" onClick={share}><Share2 size={17} />{shareStatus || (language === 'en' ? 'Share results' : 'مشاركة النتائج')}</button>
-        <button className="button evaluation-print" onClick={() => window.print()}><Printer size={17} />{language === 'en' ? 'Print' : 'طباعة'}</button>
+        <button className="button evaluation-print" onClick={async () => { if ('fonts' in document && document.fonts?.ready) await document.fonts.ready; requestAnimationFrame(() => window.print()) }}><Printer size={17} />{language === 'en' ? 'Print' : 'طباعة'}</button>
       </div>
     </div>
 

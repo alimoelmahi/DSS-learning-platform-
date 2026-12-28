@@ -886,7 +886,18 @@ footer .text-button { color: white; }
   .embed-fallback span { display: none; }
 }
 
+@page { size: A4 portrait; margin: 10mm; }
+@page schedule-landscape { size: A4 landscape; margin: 6mm; }
+@page evaluation-landscape { size: A4 landscape; margin: 8mm; }
+
 @media print {
+  .schedule-page, .evaluation-page, .learning-layout, .app { overflow: visible; }
+  .schedule-grid, .evaluation-kpis, .evaluation-profile-grid, .evaluation-executive-grid, .evaluation-likert-list, .evaluation-theme-grid, .evaluation-implication-grid { break-inside: avoid-page; }
+  .schedule-day, .evaluation-likert-row, .evaluation-profile-grid article, .evaluation-theme-grid article, .evaluation-implication-grid article { break-inside: avoid-page; }
+  html, body { width: 100%; min-width: 0; background: white; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .schedule-page { page: schedule-landscape; }
+  .evaluation-page { page: evaluation-landscape; }
   .evaluation-page { background: white; }
   .evaluation-hero { min-height: 0; padding: 18px 24px; border-top: 4px solid var(--red); background: white; color: var(--ink); }
   .evaluation-hero::after { display: none; }
@@ -910,25 +921,41 @@ footer .text-button { color: white; }
   .evaluation-implication-grid { grid-template-columns: repeat(2, 1fr); }
   .topbar, .module-sidebar, .context-panel, .lesson-footer, footer, .dss-callout, .shortcut-hint, .hero-actions, .schedule-actions { display: none !important; }
   .schedule-page { background: white; }
-  .schedule-hero { min-height: 0; padding: 18px 24px; border-top: 4px solid var(--red); background: white; color: var(--ink); }
+  .schedule-hero { min-height: 0; height: 82px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr; align-items: center; padding: 8px 12px; border-top: 4px solid var(--red); background: white; color: var(--ink); }
   .schedule-hero::after { display: none; }
-  .schedule-brand-lockup { justify-content: flex-start; gap: 8px; }
-  .schedule-brand-lockup img { height: 48px; }
-  .schedule-brand-lockup .schedule-partner-logo { display: block; width: 220px; max-width: none; flex: 0 0 220px; height: 123px; margin-inline-start: auto; object-fit: contain; direction: ltr; }
+  .schedule-brand-lockup { grid-column: 1; justify-content: flex-start; gap: 8px; }
+  .schedule-brand-lockup img { width: 28px; height: 36px; }
+  .schedule-brand-lockup .schedule-partner-logo { display: block; width: 150px; max-width: none; flex: 0 0 150px; height: 42px; margin-inline-start: auto; object-fit: contain; direction: ltr; }
   .schedule-brand-lockup div { border-inline-start-color: var(--line); }
   .schedule-brand-lockup span { color: var(--muted); }
   .schedule-hero-copy .eyebrow { color: var(--blue); }
-  .schedule-hero-copy h1 { font-size: 28px; }
-  .schedule-hero-copy p { color: var(--muted); }
-  .schedule-content { max-width: none; padding: 16px 0 0; }
-  .schedule-summary { margin-bottom: 12px; }
-  .schedule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .schedule-hero-copy { grid-column: 1; }
+  .schedule-hero-copy h1 { margin: 4px 0 2px; font-size: 20px; }
+  .schedule-hero-copy p { font-size: 8px; color: var(--muted); }
+  .schedule-content { max-width: none; padding: 6px 0 0; }
+  .schedule-summary { margin-bottom: 6px; }
+  .schedule-summary > div { min-height: 46px; padding: 8px 12px; }
+  .schedule-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .schedule-day { break-inside: avoid; }
-  .schedule-session { min-height: 72px; grid-template-columns: 82px minmax(0, 1fr); }
-  .schedule-interlude { min-height: 44px; }
-  .schedule-footer-note { margin-top: 10px; }
-  .learning-layout { display: block; }
-  .lesson-body { max-width: none; padding: 20px; }
+  .schedule-day-heading { min-height: 44px; padding: 8px 10px; }
+  .schedule-day-heading strong { font-size: 11px; }
+  .schedule-day-heading span { font-size: 7px; }
+  .schedule-day-heading b { font-size: 24px; }
+  .schedule-session { min-height: 42px; grid-template-columns: 70px minmax(0, 1fr); }
+  .schedule-session time { font-size: 7.5px; }
+  .schedule-session div { padding: 6px 8px; }
+  .schedule-session div span { font-size: 7px; }
+  .schedule-session div strong { font-size: 8.5px; line-height: 1.25; }
+  .schedule-interlude { min-height: 28px; padding: 5px 8px; }
+  .schedule-interlude span, .schedule-interlude strong { font-size: 7px; }
+  .schedule-footer-note { display: none; }
+  .learning-layout { display: block; width: 100%; }
+  .learning-layout .lesson-body { max-width: 190mm; margin: 0 auto; break-inside: auto; }
+  .learning-layout .lesson-topline { padding: 8px 0; }
+  .lesson-body { max-width: none; padding: 20px; break-inside: auto; }
+  .lesson-body h1, .lesson-body h2, .lesson-body h3 { break-after: avoid-page; }
+  .point-grid, .grb-matrix, .lesson-visual, .gis-layer-chart, .service-gap-ar, .exercise-panel, .evaluation-kpis, .evaluation-profile-grid, .evaluation-executive-grid, .evaluation-theme-grid, .evaluation-implication-grid { break-inside: avoid-page; }
+  .evaluation-likert-row { break-inside: avoid-page; }
   .lesson-topline { padding: 10px 20px; }
 }
 
