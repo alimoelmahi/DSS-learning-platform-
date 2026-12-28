@@ -324,14 +324,15 @@ export function TrainingEvaluation({ language }: { language: Language }) {
 
       <section className="evaluation-section">
         <div className="evaluation-section-heading">
-          <span className="eyebrow">{language === 'en' ? 'Anonymous comments' : 'تعليقات مجهولة الهوية'}</span>
-          <h2>{language === 'en' ? 'Representative responses' : 'نماذج من الردود'}</h2>
+          <span className="eyebrow">{language === 'en' ? 'Follow-up implications' : 'تداعيات للمتابعة'}</span>
+          <h2>{language === 'en' ? 'Priority actions indicated by written feedback' : 'الإجراءات ذات الأولوية المستخلصة من التعليقات المكتوبة'}</h2>
+          <p>{language === 'en' ? 'The themes below are interpreted from 19 written comments; counts indicate inclusive theme membership, not a representative-vote percentage.' : 'تستند الموضوعات أدناه إلى تصنيف 19 تعليقاً مكتوباً؛ وتشير الأعداد إلى عدد التعليقات التي تنتمي للموضوع، ولا تمثل تصويتاً نسبياً تمثيلياً.'}</p>
         </div>
-        <div className="evaluation-comments">
-          {[1, 5, 7, 10, 12, 15, 16, 17, 18, 19].map(index => {
-            const comment = data.writtenFeedback.comments.find(item => item.index === index)
-            return comment ? <blockquote key={index}><span>{language === 'en' ? 'Response ' + index : 'رد ' + index}</span><p>{comment.text}</p></blockquote> : null
-          })}
+        <div className="evaluation-implication-grid">
+          <article><strong>01</strong><div><h3>{language === 'en' ? 'Increase hands-on time' : 'زيادة التطبيق العملي'}</h3><p>{language === 'en' ? 'The strongest written theme asks for more data-entry practice and applying each tool before using the tools together.' : 'الموضوع المكتوب الأقوى يطلب مزيداً من التدريبات على إدخال البيانات والتطبيق المستقل لكل أداة قبل دمجها.'}</p></div></article>
+          <article><strong>02</strong><div><h3>{language === 'en' ? 'Plan state-level follow-up' : 'التخطيط للمتابعة على مستوى الولايات'}</h3><p>{language === 'en' ? 'Respondents repeatedly request replication across states, technical support and the use of state-specific information.' : 'يطلب المشاركون تكراراً تعميم التجربة على الولايات ودعمها فنياً باستخدام معلومات خاصة بالولاية.'}</p></div></article>
+          <article><strong>03</strong><div><h3>{language === 'en' ? 'Support continuity' : 'دعم الاستمرارية'}</h3><p>{language === 'en' ? 'Several comments recommend retaining the same cohort for follow-up training and institution-building.' : 'تقترح عدة تعليقات الاستمرار مع نفس المجموعة في تدريب متابعة لبناء القدرة المؤسسية.'}</p></div></article>
+          <article><strong>04</strong><div><h3>{language === 'en' ? 'Set an institutional roadmap' : 'وضع خارطة طريق مؤسسية'}</h3><p>{language === 'en' ? 'Comments connect practical learning with decisions, system ownership and escalation of recommendations to senior authorities.' : 'تربط التعليقات التعلم العملي بعملية اتخاذ القرار وملكية النظام ورفع التوصيات للجهات العليا.'}</p></div></article>
         </div>
       </section>
 

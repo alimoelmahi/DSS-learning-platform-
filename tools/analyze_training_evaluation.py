@@ -77,25 +77,31 @@ durations = (completion_times - start_times).dt.total_seconds() / 60
 
 # Thematic grouping is manual and inclusive: a comment may belong to more than one theme.
 theme_members = {
-    "practical_application": [2, 5, 7, 8, 10, 11, 13, 14, 15, 18, 19],
-    "training_duration": [2, 7, 14, 19],
-    "continuity_same_group": [2, 6, 9],
-    "scale_to_states": [8, 12, 15, 17, 18],
-    "positive_appreciation": [3, 4, 16, 18],
-    "institutional_recommendations": [1, 6, 16],
+    "practical_hands_on": [5, 7, 8, 10, 11, 13, 14, 15, 18, 19],
+    "extended_training_time": [2, 7, 14, 19],
+    "continuity_and_followup": [2, 6, 9],
+    "state_wide_scaling": [8, 12, 15, 17, 18],
+    "system_data_entry_support": [5, 11, 13],
+    "integrated_tool_workflow": [8, 10, 17],
+    "institutional_adoption": [1, 6, 12, 16, 17],
+    "peer_learning_and_exchange": [8, 18],
     "logistics_venue": [17],
-    "agenda_review": [17],
+    "agenda_and_timing": [17, 14],
+    "positive_appreciation": [3, 4, 16, 18],
 }
 
 theme_labels = {
-    "practical_application": {"en": "More practical application", "ar": "المزيد من التطبيق العملي"},
-    "training_duration": {"en": "Longer or more time", "ar": "إطالة مدة التدريب أو تخصيص وقت أطول"},
-    "continuity_same_group": {"en": "Continue with the same group", "ar": "الاستمرار مع نفس المجموعة"},
-    "scale_to_states": {"en": "Scale or replicate across states", "ar": "التعميم أو التطبيق على الولايات"},
-    "positive_appreciation": {"en": "Positive appreciation", "ar": "تقدير إيجابي للدورة"},
-    "institutional_recommendations": {"en": "Institutional recommendations", "ar": "توصيات مؤسسية ورفعها للجهات العليا"},
-    "logistics_venue": {"en": "Venue and logistics", "ar": "موقع القاعة والخدمات اللوجستية"},
-    "agenda_review": {"en": "Agenda sequencing and review", "ar": "تسلسل البرنامج ومراجعة اليوم السابق"},
+    "practical_hands_on": {"en": "Hands-on application and data entry", "ar": "التطبيق العملي وإدخال البيانات"},
+    "extended_training_time": {"en": "Longer training and practice time", "ar": "إطالة مدة التدريب ووقت التطبيق"},
+    "continuity_and_followup": {"en": "Continuity and follow-up training", "ar": "استمرارية التدريب والمتابعة"},
+    "state_wide_scaling": {"en": "State-wide scaling and replication", "ar": "التعميم والتطبيق على مستوى الولايات"},
+    "system_data_entry_support": {"en": "Dedicated data-entry support", "ar": "دعم وتدريب متخصص لإدخال البيانات"},
+    "integrated_tool_workflow": {"en": "Integrated end-to-end tool use", "ar": "الاستخدام المتكامل للأدوات من البداية للنهاية"},
+    "institutional_adoption": {"en": "Institutional adoption and escalation", "ar": "اعتماد مؤسسي ورفع التوصيات للجهات العليا"},
+    "peer_learning_and_exchange": {"en": "Peer learning and cross-state exchange", "ar": "التعلم بين النظراء والتبادل بين القطارات والولايات"},
+    "logistics_venue": {"en": "Venue and meeting logistics", "ar": "موقع القاعة والخدمات اللوجستية"},
+    "agenda_and_timing": {"en": "Agenda sequencing and time management", "ar": "تسلسل البرنامج وإدارة الوقت"},
+    "positive_appreciation": {"en": "Positive appreciation and relevance", "ar": "تقدير إيجابي وأهمية الموضوعات"},
 }
 
 themes = []

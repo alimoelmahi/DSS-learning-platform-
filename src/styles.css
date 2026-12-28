@@ -619,6 +619,11 @@ footer .text-button { color: white; }
 .evaluation-theme-track { height: 7px; margin-top: 12px; background: #dfe7e9; }
 .evaluation-theme-track i { display: block; height: 100%; background: #00b5d8; }
 .evaluation-theme-grid small { display: block; margin-top: 7px; color: var(--muted); font-size: 9px; }
+.evaluation-implication-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.evaluation-implication-grid article { min-height: 150px; display: grid; grid-template-columns: 58px 1fr; gap: 16px; padding: 18px; background: white; border: 1px solid var(--line); border-top: 4px solid #006eb5; }
+.evaluation-implication-grid article > strong { color: #00b5d8; font-size: 26px; }
+.evaluation-implication-grid h3 { margin: 0 0 7px; color: #003b71; font-size: 13px; }
+.evaluation-implication-grid p { margin: 0; color: #4f5d63; font-size: 10.5px; line-height: 1.65; }
 .evaluation-comments { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .evaluation-comments blockquote { min-height: 130px; margin: 0; padding: 18px; border-inline-start: 4px solid #00b5d8; background: white; }
 .evaluation-comments blockquote span { color: #006eb5; font-size: 9px; font-weight: 800; text-transform: uppercase; }
@@ -727,7 +732,7 @@ footer .text-button { color: white; }
   .evaluation-hero { grid-template-columns: 1fr; }
   .evaluation-kpis { grid-template-columns: 1fr 1fr; }
   .evaluation-kpis article { border-bottom: 1px solid var(--line); }
-  .evaluation-profile-grid, .evaluation-measure-grid, .evaluation-theme-grid, .evaluation-comments, .evaluation-insights, .evaluation-two-column, .evaluation-executive-grid { grid-template-columns: 1fr; }
+  .evaluation-profile-grid, .evaluation-measure-grid, .evaluation-theme-grid, .evaluation-comments, .evaluation-insights, .evaluation-two-column, .evaluation-executive-grid, .evaluation-implication-grid { grid-template-columns: 1fr; }
   .evaluation-two-column > div { min-width: 0; }
   .evaluation-likert-row { width: 100%; max-width: 100%; min-width: 0; grid-template-columns: 1fr; gap: 12px; }
   .evaluation-likert-list, .evaluation-likert-chart, .evaluation-likert-label, .evaluation-likert-summary { min-width: 0; max-width: 100%; }
@@ -902,6 +907,7 @@ footer .text-button { color: white; }
   .evaluation-insights { grid-template-columns: repeat(4, 1fr); }
   .evaluation-two-column { grid-template-columns: repeat(2, 1fr); }
   .evaluation-comments { grid-template-columns: repeat(2, 1fr); }
+  .evaluation-implication-grid { grid-template-columns: repeat(2, 1fr); }
   .topbar, .module-sidebar, .context-panel, .lesson-footer, footer, .dss-callout, .shortcut-hint, .hero-actions, .schedule-actions { display: none !important; }
   .schedule-page { background: white; }
   .schedule-hero { min-height: 0; padding: 18px 24px; border-top: 4px solid var(--red); background: white; color: var(--ink); }

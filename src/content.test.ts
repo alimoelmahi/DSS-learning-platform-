@@ -168,6 +168,7 @@ describe('training content integrity', () => {
     expect(evaluation.profile.sector.reduce((sum: number, item: { count: number }) => sum + item.count, 0)).toBe(36)
     expect(evaluation.profile.gender.reduce((sum: number, item: { count: number }) => sum + item.count, 0)).toBe(36)
     expect(evaluation.writtenFeedback.comments).toHaveLength(19)
+    expect(evaluation.writtenFeedback.themes.length).toBeGreaterThanOrEqual(8)
   })
 
   it('provides a complete bilingual technical glossary', () => {

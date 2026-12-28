@@ -637,28 +637,37 @@
   "writtenFeedback": {
     "themes": [
       {
-        "key": "practical_application",
+        "key": "practical_hands_on",
         "label": {
-          "en": "More practical application",
-          "ar": "المزيد من التطبيق العملي"
+          "en": "Hands-on application and data entry",
+          "ar": "التطبيق العملي وإدخال البيانات"
         },
-        "count": 11,
-        "percentOfComments": 57.9
+        "count": 10,
+        "percentOfComments": 52.6
       },
       {
-        "key": "scale_to_states",
+        "key": "state_wide_scaling",
         "label": {
-          "en": "Scale or replicate across states",
-          "ar": "التعميم أو التطبيق على الولايات"
+          "en": "State-wide scaling and replication",
+          "ar": "التعميم والتطبيق على مستوى الولايات"
         },
         "count": 5,
         "percentOfComments": 26.3
       },
       {
-        "key": "training_duration",
+        "key": "institutional_adoption",
         "label": {
-          "en": "Longer or more time",
-          "ar": "إطالة مدة التدريب أو تخصيص وقت أطول"
+          "en": "Institutional adoption and escalation",
+          "ar": "اعتماد مؤسسي ورفع التوصيات للجهات العليا"
+        },
+        "count": 5,
+        "percentOfComments": 26.3
+      },
+      {
+        "key": "extended_training_time",
+        "label": {
+          "en": "Longer training and practice time",
+          "ar": "إطالة مدة التدريب ووقت التطبيق"
         },
         "count": 4,
         "percentOfComments": 21.1
@@ -666,44 +675,62 @@
       {
         "key": "positive_appreciation",
         "label": {
-          "en": "Positive appreciation",
-          "ar": "تقدير إيجابي للدورة"
+          "en": "Positive appreciation and relevance",
+          "ar": "تقدير إيجابي وأهمية الموضوعات"
         },
         "count": 4,
         "percentOfComments": 21.1
       },
       {
-        "key": "continuity_same_group",
+        "key": "continuity_and_followup",
         "label": {
-          "en": "Continue with the same group",
-          "ar": "الاستمرار مع نفس المجموعة"
+          "en": "Continuity and follow-up training",
+          "ar": "استمرارية التدريب والمتابعة"
         },
         "count": 3,
         "percentOfComments": 15.8
       },
       {
-        "key": "institutional_recommendations",
+        "key": "system_data_entry_support",
         "label": {
-          "en": "Institutional recommendations",
-          "ar": "توصيات مؤسسية ورفعها للجهات العليا"
+          "en": "Dedicated data-entry support",
+          "ar": "دعم وتدريب متخصص لإدخال البيانات"
         },
         "count": 3,
         "percentOfComments": 15.8
+      },
+      {
+        "key": "integrated_tool_workflow",
+        "label": {
+          "en": "Integrated end-to-end tool use",
+          "ar": "الاستخدام المتكامل للأدوات من البداية للنهاية"
+        },
+        "count": 3,
+        "percentOfComments": 15.8
+      },
+      {
+        "key": "peer_learning_and_exchange",
+        "label": {
+          "en": "Peer learning and cross-state exchange",
+          "ar": "التعلم بين النظراء والتبادل بين القطارات والولايات"
+        },
+        "count": 2,
+        "percentOfComments": 10.5
+      },
+      {
+        "key": "agenda_and_timing",
+        "label": {
+          "en": "Agenda sequencing and time management",
+          "ar": "تسلسل البرنامج وإدارة الوقت"
+        },
+        "count": 2,
+        "percentOfComments": 10.5
       },
       {
         "key": "logistics_venue",
         "label": {
-          "en": "Venue and logistics",
+          "en": "Venue and meeting logistics",
           "ar": "موقع القاعة والخدمات اللوجستية"
-        },
-        "count": 1,
-        "percentOfComments": 5.3
-      },
-      {
-        "key": "agenda_review",
-        "label": {
-          "en": "Agenda sequencing and review",
-          "ar": "تسلسل البرنامج ومراجعة اليوم السابق"
         },
         "count": 1,
         "percentOfComments": 5.3
