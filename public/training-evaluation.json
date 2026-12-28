@@ -195,12 +195,16 @@
       "respondentCount": 36
     }
   ],
+  "methodology": {
+    "en": "Scale items use scores 1–5. Positive is 4–5, neutral is 3, and negative is 1–2. Duplicate learning-outcome items are combined as 72 response-equivalents from 36 respondents.",
+    "ar": "تستخدم مقاييس الدرجات من ١ إلى ٥. والإيجابي هو ٤–٥، والمحايد ٣، والسلبي ١–٢. وتم دمج عناصر نواتج التعلم المكررة لتصبح ٧٢ مشاهدة من ٣٦ مشاركاً."
+  },
   "learningOutcomes": [
     {
       "key": "lripPurpose",
       "label": {
-        "en": "LRIP-DSS purpose and area-based planning",
-        "ar": "غرض LRIP-DSS والتخطيط القائم على المناطق"
+        "en": "Explain LRIP-DSS purpose and area-based/risk-informed planning",
+        "ar": "شرح غرض LRIP-DSS والتخطيط القائم على المناطق والمستنير بالمخاطر"
       },
       "distribution": {
         "1": {
@@ -232,8 +236,8 @@
     {
       "key": "communityProfiles",
       "label": {
-        "en": "Community profiles and sex-disaggregated evidence",
-        "ar": "الملفات المجتمعية والأدلة المصنفة حسب الجنس"
+        "en": "Retrieve, interpret and export community-profile evidence",
+        "ar": "استرجاع وتفسير وتصدير أدلة وملفات المجتمع"
       },
       "distribution": {
         "1": {
@@ -265,8 +269,8 @@
     {
       "key": "gapsRisk",
       "label": {
-        "en": "Deprivation, service gaps and risk overlap",
-        "ar": "الحرمان وفجوات الخدمات وتداخل المخاطر"
+        "en": "Identify deprivation, service gaps and risk overlap",
+        "ar": "تحديد الحرمان وفجوات الخدمات وتداخل المخاطر"
       },
       "distribution": {
         "1": {
@@ -298,8 +302,8 @@
     {
       "key": "mcdaGrb",
       "label": {
-        "en": "MCDA priorities and gender-responsive budgeting",
-        "ar": "أولويات MCDA والموازنة المراعية للنوع الاجتماعي"
+        "en": "Build and compare priorities using MCDA and gender-responsive budgeting",
+        "ar": "بناء ومقارنة الأولويات باستخدام MCDA والموازنة المراعية للنوع الاجتماعي"
       },
       "distribution": {
         "1": {

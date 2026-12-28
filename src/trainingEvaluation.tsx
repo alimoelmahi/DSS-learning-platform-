@@ -35,6 +35,7 @@ type WrittenFeedback = {
 }
 
 type EvaluationData = {
+  methodology?: Record<Language, string>
   metadata: {
     title: Record<Language, string>
     subtitle: Record<Language, string>
@@ -72,6 +73,40 @@ const scoreColors: Record<string, string> = {
 const scoreLabels: Record<Language, Record<string, string>> = {
   en: { '1': '1', '2': '2', '3': '3', '4': '4', '5': '5' },
   ar: { '1': '١', '2': '٢', '3': '٣', '4': '٤', '5': '٥' },
+}
+
+function LikertStack({ measure, language }: { measure: Measure; language: Language }) {
+  const positive = Number((measure.distribution['4'].percent + measure.distribution['5'].percent).toFixed(1))
+  const negative = Number((measure.distribution['1'].percent + measure.distribution['2'].percent).toFixed(1))
+  const neutral = Number(measure.distribution['3'].percent.toFixed(1))
+
+  return <article className="evaluation-likert-row">
+    <div className="evaluation-likert-label">
+      <h3>{measure.label[language]}</h3>
+      <span>{language === 'en' ? `${measure.respondentCount ?? measure.respondentEquivalent ?? 36} observations` : `${measure.respondentCount ?? measure.respondentEquivalent ?? 36} مشاهدة`}</span>
+    </div>
+    <div className="evaluation-likert-chart">
+      <div className="evaluation-likert-stack" aria-label={language === 'en' ? 'Five-point scale distribution' : 'توزيع مقياس من خمس درجات'}>
+        {['1', '2', '3', '4', '5'].map(score => {
+          const item = measure.distribution[score]
+          return item.percent > 0 ? <i
+            key={score}
+            className={`likert-score-${score}`}
+            style={{ width: `${item.percent}%`, background: scoreColors[score] }}
+            title={`${scoreLabels[language][score]}: ${item.count} (${item.percent}%)`}
+          ><span>{item.percent >= 12 ? `${item.percent}%` : ''}</span></i> : null
+        })}
+      </div>
+      <div className="evaluation-likert-legend">
+        {['1', '2', '3', '4', '5'].map(score => <span key={score}><i style={{ background: scoreColors[score] }} />{scoreLabels[language][score]}</span>)}
+      </div>
+    </div>
+    <div className="evaluation-likert-summary">
+      <strong>{positive}%</strong>
+      <span>{language === 'en' ? '4–5 positive' : '٤–٥ إيجابي'}</span>
+      <small>{language === 'en' ? `Mean ${measure.mean.toFixed(2)} · Neutral ${neutral}% · Negative ${negative}%` : `المتوسط ${measure.mean.toFixed(2)} · محايد ${neutral}% · سلبي ${negative}%`}</small>
+    </div>
+  </article>
 }
 
 function DistributionBar({ measure, language }: { measure: Measure; language: Language }) {
@@ -194,6 +229,18 @@ export function TrainingEvaluation({ language }: { language: Language }) {
         <article><strong>{data.profile.surveyDurationMinutes.median}</strong><span>{language === 'en' ? 'Median completion (minutes)' : 'الزمن الوسيط للإجابة (دقيقة)'}</span></article>
       </div>
 
+      <section className="evaluation-executive">
+        <div className="evaluation-section-heading">
+          <span className="eyebrow">{language === 'en' ? 'Executive readout' : 'قراءة تنفيذية'}</span>
+          <h2>{language === 'en' ? 'What the evaluation indicates' : 'ماذا تشير نتائج التقييم'}</h2>
+        </div>
+        <div className="evaluation-executive-grid">
+          <article><span>{language === 'en' ? 'Strongest result' : 'أقوى نتيجة'}</span><strong>{useful?.positivePercent ?? 0}%</strong><p>{language === 'en' ? 'of respondents rated the overall training useful.' : 'من المشاركين اعتبروا التدريب مفيداً بصورة عامة.'}</p></article>
+          <article><span>{language === 'en' ? 'Largest opportunity' : 'أكبر فرصة للتحسين'}</span><strong>{lowestOutcome?.positivePercent ?? 0}%</strong><p>{language === 'en' ? 'The lowest combined learning-outcome result identifies the clearest area for follow-up.' : 'أضعف نتيجة ناتج تعليمي مجمّع تحدد أوضح مجال للمتابعة.'}</p></article>
+          <article><span>{language === 'en' ? 'Written feedback' : 'التعليقات المكتوبة'}</span><strong>{data.metadata.writtenCommentCount}</strong><p>{language === 'en' ? 'anonymous comments, most often requesting more practical application and longer practice time.' : 'تعليقاً مجهلاً، وغالباً ما تطلب مزيداً من التطبيق العملي ووقت تدريب أطول.'}</p></article>
+        </div>
+      </section>
+
       <section className="evaluation-section">
         <div className="evaluation-section-heading">
           <span className="eyebrow">{language === 'en' ? 'Respondent profile' : 'ملف المشاركين'}</span>
@@ -211,8 +258,8 @@ export function TrainingEvaluation({ language }: { language: Language }) {
           <span className="eyebrow">{language === 'en' ? 'Self-assessed proficiency' : 'التقييم الذاتي للكفاءة'}</span>
           <h2>{language === 'en' ? 'Post-training knowledge and skills' : 'المعرفة والمهارات بعد التدريب'}</h2>
         </div>
-        <div className="evaluation-measure-grid">
-          {data.proficiency.map(item => <PositiveBar key={item.key} measure={item} language={language} />)}
+        <div className="evaluation-likert-list">
+          {data.proficiency.map(item => <LikertStack key={item.key} measure={item} language={language} />)}
         </div>
       </section>
 
@@ -221,8 +268,8 @@ export function TrainingEvaluation({ language }: { language: Language }) {
           <span className="eyebrow">{language === 'en' ? 'Learning outcomes' : 'نواتج التعلم'}</span>
           <h2>{language === 'en' ? 'Combined response measures' : 'مقاييس الاستجابة المدمجة'}</h2>
         </div>
-        <div className="evaluation-measure-grid">
-          {data.learningOutcomes.map(item => <PositiveBar key={item.key} measure={item} language={language} />)}
+        <div className="evaluation-likert-list">
+          {data.learningOutcomes.map(item => <LikertStack key={item.key} measure={item} language={language} />)}
         </div>
       </section>
 
@@ -232,8 +279,8 @@ export function TrainingEvaluation({ language }: { language: Language }) {
             <span className="eyebrow">{language === 'en' ? 'Overall experience' : 'التجربة العامة'}</span>
             <h2>{language === 'en' ? 'Training usefulness' : 'مستوى فائدة التدريب'}</h2>
           </div>
-          <div className="evaluation-measure-grid compact">
-            {data.overallExperience.map(item => <PositiveBar key={item.key} measure={item} language={language} />)}
+          <div className="evaluation-likert-list compact">
+            {data.overallExperience.map(item => <LikertStack key={item.key} measure={item} language={language} />)}
           </div>
         </div>
         <div>
@@ -241,8 +288,8 @@ export function TrainingEvaluation({ language }: { language: Language }) {
             <span className="eyebrow">{language === 'en' ? 'Facilitation' : 'الفاعلية والتيسير'}</span>
             <h2>{language === 'en' ? 'Delivery quality' : 'جودة تقديم التدريب'}</h2>
           </div>
-          <div className="evaluation-measure-grid compact">
-            {data.facilitation.map(item => <PositiveBar key={item.key} measure={item} language={language} />)}
+          <div className="evaluation-likert-list compact">
+            {data.facilitation.map(item => <LikertStack key={item.key} measure={item} language={language} />)}
           </div>
         </div>
       </section>
@@ -256,7 +303,7 @@ export function TrainingEvaluation({ language }: { language: Language }) {
           <article><strong>{useful?.positivePercent ?? 0}%</strong><p>{language === 'en' ? 'rated the overall training useful.' : 'اعتبروا التدريب مفيداً بصورة عامة.'}</p></article>
           <article><strong>{recommend?.positivePercent ?? 0}%</strong><p>{language === 'en' ? 'would recommend the course to a colleague.' : 'يوصون بالدورة لزميل.'}</p></article>
           <article><strong>{data.proficiency[0]?.positivePercent ?? 0}%</strong><p>{language === 'en' ? 'rated the first post-training proficiency measure high or medium.' : 'قيّموا مستوى الكفاءة الأول بعد التدريب مرتفعاً أو متوسطاً.'}</p></article>
-          <article><strong>{lowestOutcome?.positivePercent ?? 0}%</strong><p>{language === 'en' ? `positive combined result for ${lowestOutcome?.label.en ?? 'the weakest learning outcome'}.` : `نتيجة إيجابية ل${lowestOutcome?.label.ar ?? 'أضعف نواتج التعلم المدمجة'}.`}</p></article>
+          <article><strong>{lowestOutcome?.positivePercent ?? 0}%</strong><p>{language === 'en' ? 'Lowest combined positive learning outcome.' : 'أضعف ناتج تعليمي مدمجاً من حيث النتيجة الإيجابية.'}</p></article>
         </div>
       </section>
 
@@ -269,7 +316,7 @@ export function TrainingEvaluation({ language }: { language: Language }) {
         <div className="evaluation-theme-grid">
           {data.writtenFeedback.themes.map(theme => <article key={theme.key}>
             <div><strong>{theme.count}</strong><span>{theme.label[language]}</span></div>
-            <div className="evaluation-theme-track"><i style={{ width: `${theme.percentOfComments}%` }} /></div>
+            <div className="evaluation-theme-track"><i style={{ width: theme.percentOfComments + '%' }} /></div>
             <small>{theme.percentOfComments}% {language === 'en' ? 'of comments' : 'من التعليقات'}</small>
           </article>)}
         </div>
@@ -283,11 +330,12 @@ export function TrainingEvaluation({ language }: { language: Language }) {
         <div className="evaluation-comments">
           {[1, 5, 7, 10, 12, 15, 16, 17, 18, 19].map(index => {
             const comment = data.writtenFeedback.comments.find(item => item.index === index)
-            return comment ? <blockquote key={index}><span>{language === 'en' ? `Response ${index}` : `رد ${index}`}</span><p>{comment.text}</p></blockquote> : null
+            return comment ? <blockquote key={index}><span>{language === 'en' ? 'Response ' + index : 'رد ' + index}</span><p>{comment.text}</p></blockquote> : null
           })}
         </div>
       </section>
 
+      {data.methodology && <div className="evaluation-methodology"><span>{language === 'en' ? 'Chart method' : 'منهجية الرسم'}</span><p>{data.methodology[language]}</p></div>}
       <div className="evaluation-source-note">
         <span>{language === 'en' ? 'Source' : 'المصدر'}</span>
         <strong>{data.metadata.sourceFile}</strong>

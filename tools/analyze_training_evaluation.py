@@ -144,11 +144,15 @@ result = {
         {"key": "p3", "label": {"en": "Post-training proficiency 3", "ar": "مستوى المعرفة أو المهارة أو الكفاءة 3"}, **column_distribution(frame, 10)},
         {"key": "p4", "label": {"en": "Post-training proficiency 4", "ar": "مستوى المعرفة أو المهارة أو الكفاءة 4"}, **column_distribution(frame, 11)},
     ],
+    "methodology": {
+        "en": "Scale items use scores 1–5. Positive is 4–5, neutral is 3, and negative is 1–2. Duplicate learning-outcome items are combined as 72 response-equivalents from 36 respondents.",
+        "ar": "تستخدم مقاييس الدرجات من ١ إلى ٥. والإيجابي هو ٤–٥، والمحايد ٣، والسلبي ١–٢. وتم دمج عناصر نواتج التعلم المكررة لتصبح ٧٢ مشاهدة من ٣٦ مشاركاً.",
+    },
     "learningOutcomes": [
-        {"key": "lripPurpose", "label": {"en": "LRIP-DSS purpose and area-based planning", "ar": "غرض LRIP-DSS والتخطيط القائم على المناطق"}, **pair_distribution(frame, 12, 16)},
-        {"key": "communityProfiles", "label": {"en": "Community profiles and sex-disaggregated evidence", "ar": "الملفات المجتمعية والأدلة المصنفة حسب الجنس"}, **pair_distribution(frame, 13, 17)},
-        {"key": "gapsRisk", "label": {"en": "Deprivation, service gaps and risk overlap", "ar": "الحرمان وفجوات الخدمات وتداخل المخاطر"}, **pair_distribution(frame, 14, 18)},
-        {"key": "mcdaGrb", "label": {"en": "MCDA priorities and gender-responsive budgeting", "ar": "أولويات MCDA والموازنة المراعية للنوع الاجتماعي"}, **pair_distribution(frame, 15, 19)},
+        {"key": "lripPurpose", "label": {"en": "Explain LRIP-DSS purpose and area-based/risk-informed planning", "ar": "شرح غرض LRIP-DSS والتخطيط القائم على المناطق والمستنير بالمخاطر"}, **pair_distribution(frame, 12, 16)},
+        {"key": "communityProfiles", "label": {"en": "Retrieve, interpret and export community-profile evidence", "ar": "استرجاع وتفسير وتصدير أدلة وملفات المجتمع"}, **pair_distribution(frame, 13, 17)},
+        {"key": "gapsRisk", "label": {"en": "Identify deprivation, service gaps and risk overlap", "ar": "تحديد الحرمان وفجوات الخدمات وتداخل المخاطر"}, **pair_distribution(frame, 14, 18)},
+        {"key": "mcdaGrb", "label": {"en": "Build and compare priorities using MCDA and gender-responsive budgeting", "ar": "بناء ومقارنة الأولويات باستخدام MCDA والموازنة المراعية للنوع الاجتماعي"}, **pair_distribution(frame, 15, 19)},
     ],
     "overallExperience": [
         {"key": "newInformation", "label": {"en": "Gained new information", "ar": "اكتساب معلومات جديدة"}, **column_distribution(frame, 20)},
