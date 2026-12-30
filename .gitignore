@@ -12,3 +12,6 @@ Data_Received-*.zip
 *.docx
 *.pptx
 *.xlsx
+
+# Published training materials, intentionally downloadable from the site.
+!public/downloads/*.docx

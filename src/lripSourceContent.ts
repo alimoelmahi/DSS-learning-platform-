@@ -424,6 +424,7 @@ const createSections = (config: ModuleConfig): Section[] => {
       ...(config.dss && (isExercise || offset === 0) ? { dss: dssTargets[config.dss] } : {}),
     }
   })
+  .filter(section => section.title.en !== 'How to Use the Booklet')
   return config.id === 'platform' ? [...abdIntroSections, ...gisIntroSections, ...sourceSections] : sourceSections
 }
 

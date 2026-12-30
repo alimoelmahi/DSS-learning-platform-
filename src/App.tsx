@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight,
-  Circle, Clock3, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
+  Circle, Clock3, Download, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
   Menu, MonitorPlay, Play, Printer, Search, ShieldCheck,
   Target, X,
 } from 'lucide-react'
@@ -346,6 +346,13 @@ function Course({ language, completed, progress, openModule, resetProgress }: {
         </div>
       })}
     </div>
+    <section className="course-materials">
+      <div><span className="eyebrow">{language === 'ar' ? 'نهاية الدورة' : 'End of course'}</span><h2>{language === 'ar' ? 'مواد التدريب للتنزيل' : 'Downloadable training materials'}</h2><p>{language === 'ar' ? 'دليل الدورة الكامل الذي أعده معهد الأمم المتحدة للتدريب والبحث - مركز الأمم المتحدة للأقمار الصناعية (UNITAR-UNOSAT)، متاح للتنزيل والاستخدام كمرجع بعد الورشة.' : 'The full course manual developed by UNITAR-UNOSAT, available to download and keep as a reference after the workshop.'}</p></div>
+      <div className="course-materials-links">
+        <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/ToT_Course_Module_09122026.docx`} download><Download size={17} />{language === 'ar' ? 'الدليل (إنجليزي) .docx' : 'Course manual (English) .docx'}</a>
+        <a className="button secondary" href={`${import.meta.env.BASE_URL}downloads/ToT_Course_Module_09122026_AR.docx`} download><Download size={17} />{language === 'ar' ? 'الدليل (عربي) .docx' : 'Course manual (Arabic) .docx'}</a>
+      </div>
+    </section>
     <button className="text-button danger" onClick={resetProgress}>{t.reset}</button>
   </section>
 }
