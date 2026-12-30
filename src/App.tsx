@@ -293,7 +293,7 @@ function Home({ language, progress, completed, openModule, setView, setWorkspace
           <button className="button primary" onClick={() => openModule('foundations')}><Play size={18} />{t.start}</button>
           <button className="button text-light" onClick={() => setWorkspace('landing')}><ExternalLink size={18} />{t.openDss}</button>
         </div>
-        <div className="hero-proof"><ShieldCheck size={17} />{t.verified}<span>·</span>{t.workshop}</div>
+        <div className="hero-proof"><ShieldCheck size={17} />{t.verified}</div>
       </div>
     </section>
 
