@@ -3,7 +3,6 @@ import { lripSourceModules } from './lripSourceContent'
 import type { TotBlock } from './totCourseContent'
 
 export type Language = 'en' | 'ar'
-export type Mode = 'participant' | 'trainer'
 
 export type Section = {
   id: string

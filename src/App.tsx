@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight,
+  ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight,
   Circle, Clock3, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
-  Maximize2, Menu, Minimize2, MonitorPlay, Pencil, Play, Presentation, Printer, Search, Share2, ShieldCheck,
+  Menu, MonitorPlay, Play, Printer, Search, ShieldCheck,
   Target, X,
 } from 'lucide-react'
-import { dssLinks, modules, ui, type Language, type Mode, type Section } from './content'
+import { dssLinks, modules, ui, type Language, type Section } from './content'
 import { scenarios, type Scenario } from './scenarios'
 import { glossary } from './glossary'
 import type { TotBlock } from './totCourseContent'
@@ -18,119 +18,11 @@ const printCurrentPage = async () => {
 const progressKey = 'lrip-dss-progress-v1'
 const languageKey = 'lrip-dss-language'
 const positionKey = 'lrip-dss-position'
-const presenterKey = 'lrip-dss-presenter-session'
-const presenterUsername = 'nogud'
-const presenterPassword = 'nogud-demo'
 
-type View = 'home' | 'course' | 'module' | 'glossary' | 'presenter' | 'schedule'
+type View = 'home' | 'course' | 'module' | 'glossary'
 type Position = { moduleId: string; sectionId: string }
 type SectionContentOverride = Record<string, string>
 type EditableTextField = { key: string; label: string; value: string; multiline?: boolean }
-type TimetableSlot = {
-  id: string
-  day: number
-  date: Record<Language, string>
-  time: string
-  session: number
-  title: Record<Language, string>
-  ranges: Array<{ moduleId: string; start: number; end: number }>
-  breakAfter?: boolean
-  lunchAfter?: boolean
-  closingRemarks?: boolean
-}
-
-const timetableSlots: TimetableSlot[] = [
-  { id: 'd1-opening', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '09:00–09:20', session: 1, title: { en: 'Opening remarks', ar: 'كلمات الافتتاح' }, ranges: [{ moduleId: 'foundations', start: 0, end: 1 }] },
-  { id: 'd1-dss-intro', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '09:20–10:00', session: 2, title: { en: 'Introduction to DSS', ar: 'مقدمة إلى نظام دعم القرار' }, ranges: [{ moduleId: 'foundations', start: 1, end: 3 }, { moduleId: 'platform', start: 0, end: 18 }], breakAfter: true },
-  { id: 'd1-grb', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '10:15–10:45', session: 3, title: { en: 'Introduction to Gender-Responsive Budgeting', ar: 'مقدمة إلى الموازنة المراعية للنوع الاجتماعي' }, ranges: [{ moduleId: 'grb', start: 29, end: 37 }], lunchAfter: true },
-  { id: 'd1-s3', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '11:30–12:15', session: 4, title: { en: 'Module 1 · Community Baseline Information System', ar: 'الوحدة 1 · نظام معلومات خط الأساس المجتمعي' }, ranges: [{ moduleId: 'community', start: 0, end: 5 }] },
-  { id: 'd1-s4', day: 1, date: { en: '22 Dec 2026', ar: '22 ديسمبر 2026' }, time: '12:15–13:00', session: 5, title: { en: 'Module 1 · Guided practice', ar: 'الوحدة 1 · التطبيق الموجه' }, ranges: [{ moduleId: 'community', start: 5, end: 9 }] },
-  { id: 'd2-s1', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Module 2 · Introduction to Spatial Area Targeting', ar: 'الوحدة 2 · مقدمة إلى الاستهداف المكاني' }, ranges: [{ moduleId: 'targeting', start: 0, end: 4 }], breakAfter: true },
-  { id: 'd2-s2', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '10:15–10:45', session: 2, title: { en: 'Module 2 · Spatial Area Targeting practice', ar: 'الوحدة 2 · التطبيق في أداة الاستهداف المكاني' }, ranges: [{ moduleId: 'targeting', start: 4, end: 8 }], lunchAfter: true },
-  { id: 'd2-s3', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '11:30–12:15', session: 3, title: { en: 'Module 3 · Risk / Service-Gap Hotspot', ar: 'الوحدة 3 · بؤر المخاطر وفجوات الخدمات' }, ranges: [{ moduleId: 'risk', start: 0, end: 6 }] },
-  { id: 'd2-s4', day: 2, date: { en: '23 Dec 2026', ar: '23 ديسمبر 2026' }, time: '12:15–13:00', session: 4, title: { en: 'Module 3 · Risk interpretation and practice', ar: 'الوحدة 3 · تفسير المخاطر والتطبيق' }, ranges: [{ moduleId: 'risk', start: 6, end: 12 }] },
-  { id: 'd3-s1', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '09:00–10:00', session: 1, title: { en: 'Module 4 · Multiple Criteria Decision Analysis', ar: 'الوحدة 4 · تحليل القرار متعدد المعايير' }, ranges: [{ moduleId: 'mcda', start: 0, end: 4 }], breakAfter: true },
-  { id: 'd3-s2', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '10:15–10:45', session: 2, title: { en: 'Module 4 · MCDA model practice', ar: 'الوحدة 4 · تطبيق نموذج MCDA' }, ranges: [{ moduleId: 'mcda', start: 4, end: 8 }], lunchAfter: true },
-  { id: 'd3-s3', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '11:30–12:40', session: 3, title: { en: 'GRB applied case · Sudan gender-responsive budget workshop', ar: 'حالة تطبيقية للموازنة المراعية للنوع الاجتماعي في السودان' }, ranges: [{ moduleId: 'grb', start: 51, end: 55 }] },
-  { id: 'd3-closing', day: 3, date: { en: '24 Dec 2026', ar: '24 ديسمبر 2026' }, time: '12:40–13:00', session: 4, title: { en: 'Closing remarks', ar: 'الكلمات الختامية' }, ranges: [], closingRemarks: true },
-]
-
-const presenterSchedule = timetableSlots.flatMap(slot => slot.ranges.flatMap(range => {
-  const module = modules.find(item => item.id === range.moduleId)
-  if (!module) return []
-  return module.sections.slice(range.start, range.end).map((section, index) => ({ module, section, slot, index, slotLength: range.end - range.start }))
-}))
-
-function getScheduleContext(sectionId: string) {
-  const entries = presenterSchedule.filter(entry => entry.slot.ranges.some(range => range.moduleId === entry.module.id))
-  const slotIndex = entries.findIndex(entry => entry.section.id === sectionId)
-  if (slotIndex < 0) return undefined
-  const entry = entries[slotIndex]
-  const slotEntries = presenterSchedule.filter(item => item.slot.id === entry.slot.id)
-  return { entry, index: slotEntries.findIndex(item => item.section.id === sectionId), count: slotEntries.length }
-}
-
-function getEditableTextFields(section: Section, language: Language): EditableTextField[] {
-  const contentLabel = language === 'ar' ? 'المحتوى' : 'Content'
-  const fields: EditableTextField[] = [
-    { key: 'title', label: language === 'ar' ? 'عنوان الشريحة' : 'Slide title', value: section.title[language] },
-    { key: 'eyebrow', label: language === 'ar' ? 'تصنيف الشريحة' : 'Slide label', value: section.eyebrow[language] },
-  ]
-
-  if (section.blocks) {
-    section.blocks.forEach((block, blockIndex) => {
-      if (block.type === 'paragraph' || block.type === 'bullet') fields.push({ key: `blocks.${blockIndex}.text`, label: `${block.type === 'bullet' ? (language === 'ar' ? 'نقطة' : 'Bullet') : contentLabel} ${blockIndex + 1}`, value: block.text[language], multiline: true })
-      if (block.type === 'table') block.rows[language].forEach((row, rowIndex) => row.forEach((cell, cellIndex) => fields.push({ key: `blocks.${blockIndex}.rows.${rowIndex}.${cellIndex}`, label: `${language === 'ar' ? 'جدول' : 'Table'} ${blockIndex + 1} · ${language === 'ar' ? 'صف' : 'Row'} ${rowIndex + 1} · ${language === 'ar' ? 'عمود' : 'Column'} ${cellIndex + 1}`, value: cell, multiline: cell.length > 60 })))
-    })
-  } else {
-    section.body[language].forEach((text, index) => fields.push({ key: `body.${index}`, label: `${contentLabel} ${index + 1}`, value: text, multiline: true }))
-  }
-
-  section.points?.[language].forEach((text, index) => fields.push({ key: `points.${index}`, label: `${language === 'ar' ? 'بطاقة نقطة' : 'Point card'} ${index + 1}`, value: text, multiline: true }))
-  section.steps?.[language].forEach((text, index) => fields.push({ key: `steps.${index}`, label: `${language === 'ar' ? 'خطوة التمرين' : 'Exercise step'} ${index + 1}`, value: text, multiline: true }))
-  section.matrix?.columns[language].forEach((text, index) => fields.push({ key: `matrix.columns.${index}`, label: `${language === 'ar' ? 'عمود الجدول' : 'Matrix column'} ${index + 1}`, value: text }))
-  section.matrix?.rows[language].forEach((row, rowIndex) => row.forEach((text, cellIndex) => fields.push({ key: `matrix.rows.${rowIndex}.${cellIndex}`, label: `${language === 'ar' ? 'صف المصفوفة' : 'Matrix row'} ${rowIndex + 1} · ${cellIndex + 1}`, value: text, multiline: true })))
-  if (section.visual) {
-    fields.push({ key: 'visual.caption', label: language === 'ar' ? 'تعليق الصورة' : 'Figure caption', value: section.visual.caption[language], multiline: true })
-    fields.push({ key: 'visual.alt', label: language === 'ar' ? 'وصف الصورة' : 'Figure description', value: section.visual.alt[language], multiline: true })
-  }
-  if (section.quiz) {
-    fields.push({ key: 'quiz.question', label: language === 'ar' ? 'سؤال الاختبار' : 'Quiz question', value: section.quiz.question[language], multiline: true })
-    section.quiz.options[language].forEach((text, index) => fields.push({ key: `quiz.options.${index}`, label: `${language === 'ar' ? 'خيار الاختبار' : 'Quiz option'} ${index + 1}`, value: text }))
-    fields.push({ key: 'quiz.feedback', label: language === 'ar' ? 'تعليق الإجابة' : 'Answer feedback', value: section.quiz.feedback[language], multiline: true })
-  }
-  return fields
-}
-
-function applySectionContentOverride(section: Section, language: Language, override: SectionContentOverride): Section {
-  if (Object.keys(override).length === 0) return section
-  const edited: Section = {
-    ...section,
-    title: { ...section.title, [language]: override.title ?? section.title[language] },
-    eyebrow: { ...section.eyebrow, [language]: override.eyebrow ?? section.eyebrow[language] },
-    body: { ...section.body, [language]: section.body[language].map((text, index) => override[`body.${index}`] ?? text) },
-    blocks: section.blocks?.map((block, blockIndex) => {
-      if (block.type === 'paragraph' || block.type === 'bullet') return { ...block, text: { ...block.text, [language]: override[`blocks.${blockIndex}.text`] ?? block.text[language] } }
-      if (block.type === 'table') return { ...block, rows: { ...block.rows, [language]: block.rows[language].map((row, rowIndex) => row.map((cell, cellIndex) => override[`blocks.${blockIndex}.rows.${rowIndex}.${cellIndex}`] ?? cell)) } }
-      return block
-    }),
-    points: section.points ? { ...section.points, [language]: section.points[language].map((text, index) => override[`points.${index}`] ?? text) } : undefined,
-    steps: section.steps ? { ...section.steps, [language]: section.steps[language].map((text, index) => override[`steps.${index}`] ?? text) } : undefined,
-    matrix: section.matrix ? {
-      columns: { ...section.matrix.columns, [language]: section.matrix.columns[language].map((text, index) => override[`matrix.columns.${index}`] ?? text) },
-      rows: { ...section.matrix.rows, [language]: section.matrix.rows[language].map((row, rowIndex) => row.map((text, cellIndex) => override[`matrix.rows.${rowIndex}.${cellIndex}`] ?? text)) },
-    } : undefined,
-    visual: section.visual ? { ...section.visual, caption: { ...section.visual.caption, [language]: override['visual.caption'] ?? section.visual.caption[language] }, alt: { ...section.visual.alt, [language]: override['visual.alt'] ?? section.visual.alt[language] } } : undefined,
-    quiz: section.quiz ? {
-      ...section.quiz,
-      question: { ...section.quiz.question, [language]: override['quiz.question'] ?? section.quiz.question[language] },
-      options: { ...section.quiz.options, [language]: section.quiz.options[language].map((text, index) => override[`quiz.options.${index}`] ?? text) },
-      feedback: { ...section.quiz.feedback, [language]: override['quiz.feedback'] ?? section.quiz.feedback[language] },
-    } : undefined,
-  }
-  return edited
-}
-
 const editorialTerms = [
   'Area-Based Development', 'Geographic Information System', 'Decision Support System', 'spatial targeting',
   'Community Baseline', 'Risk Hotspot', 'MCDA', 'GIS', 'DSS', 'LRIP-DSS', 'weighted overlay',
@@ -199,8 +91,6 @@ function readRoute(): Position & { view: View } | undefined {
   }
   if (route === 'modules') return { view: 'course', ...getStoredPosition() }
   if (route === 'glossary') return { view: 'glossary', ...getStoredPosition() }
-  if (route === 'presenter') return { view: 'presenter', ...getStoredPosition() }
-  if (route === 'schedule') return { view: 'schedule', ...getStoredPosition() }
   if (route === 'home' || !route) return undefined
   return undefined
 }
@@ -214,24 +104,17 @@ function getInitialView(): View {
   if (route === 'glossary') return 'glossary'
   if (route === 'modules') return 'course'
   if (route === 'module') return 'module'
-  if (route === 'presenter') return 'presenter'
-  if (route === 'schedule') return 'schedule'
   return 'home'
 }
 
 function App() {
   const [language, setLanguage] = useState<Language>(() => (localStorage.getItem(languageKey) === 'ar' ? 'ar' : 'en'))
   const [view, setViewState] = useState<View>(getInitialView)
-  const [mode, setMode] = useState<Mode>('participant')
   const [position, setPosition] = useState<Position>(getInitialPosition)
   const [completed, setCompleted] = useState<string[]>(getInitialProgress)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [workspace, setWorkspace] = useState<keyof typeof dssLinks | null>(null)
-  const [trainerNotes, setTrainerNotes] = useState(false)
-  const [fullscreen, setFullscreen] = useState(false)
-  const [loginOpen, setLoginOpen] = useState(false)
-  const [presenterAuthenticated, setPresenterAuthenticated] = useState(() => sessionStorage.getItem(presenterKey) === 'true')
   const [quizChoice, setQuizChoice] = useState<number | null>(null)
   const routeMounted = useRef(false)
   const t = ui[language]
@@ -240,7 +123,7 @@ function App() {
   const activeModule = modules.find(module => module.id === position.moduleId) ?? modules[0]
   const activeSection = activeModule.sections.find(section => section.id === position.sectionId) ?? activeModule.sections[0]
   const slides = useMemo(() => modules.flatMap(module => module.sections.map(section => ({ module, section }))), [])
-  const activeDeck = mode === 'trainer' && presenterSchedule.some(slide => slide.section.id === activeSection.id) ? presenterSchedule : slides
+  const activeDeck = slides
   const slideIndex = activeDeck.findIndex(slide => slide.section.id === activeSection.id)
   const totalSections = modules.reduce((sum, module) => sum + module.sections.length, 0)
   const progress = Math.round((completed.length / totalSections) * 100)
@@ -261,7 +144,7 @@ function App() {
       routeMounted.current = true
       return
     }
-    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : view === 'presenter' ? '#/presenter' : view === 'schedule' ? '#/schedule' : '#/home'
+    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : '#/home'
     if (window.location.hash !== hash) window.history.replaceState(null, '', hash)
   }, [position, view])
 
@@ -279,33 +162,6 @@ function App() {
     setQuizChoice(null)
   }, [activeSection.id])
 
-  useEffect(() => {
-    if (view === 'presenter' && !presenterAuthenticated) {
-      setViewState('home')
-      setLoginOpen(true)
-    }
-  }, [view, presenterAuthenticated])
-
-  useEffect(() => {
-    const onFullscreenChange = () => {
-      if (!document.fullscreenElement) setFullscreen(false)
-    }
-    document.addEventListener('fullscreenchange', onFullscreenChange)
-    return () => document.removeEventListener('fullscreenchange', onFullscreenChange)
-  }, [])
-
-  useEffect(() => {
-    if (mode !== 'trainer') return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return
-      if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); moveSlide(language === 'ar' ? -1 : 1) }
-      if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); moveSlide(language === 'ar' ? 1 : -1) }
-      if (event.key === 'Escape') setFullscreen(false)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  })
-
   const setView = (nextView: View) => setViewState(nextView)
 
   const openModule = (moduleId: string, sectionId?: string) => {
@@ -322,45 +178,11 @@ function App() {
     setPosition({ moduleId: target.module.id, sectionId: target.section.id })
   }
 
-  const selectMode = (nextMode: Mode) => {
-    if (nextMode === 'trainer' && !presenterAuthenticated) {
-      setLoginOpen(true)
-      return
-    }
-    setMode(nextMode)
-    if (nextMode === 'trainer') setView('module')
-    else setFullscreen(false)
-  }
-
-  const openPresenter = () => {
-    if (presenterAuthenticated) setView('presenter')
-    else setLoginOpen(true)
-  }
-
-  const signInPresenter = () => {
-    sessionStorage.setItem(presenterKey, 'true')
-    setPresenterAuthenticated(true)
-    setLoginOpen(false)
-    setView('presenter')
-  }
-
-  const signOutPresenter = () => {
-    sessionStorage.removeItem(presenterKey)
-    setPresenterAuthenticated(false)
-    setMode('participant')
-    setFullscreen(false)
-    setView('home')
-  }
-
   const markComplete = () => {
     setCompleted(current => current.includes(activeSection.id) ? current : [...current, activeSection.id])
   }
 
   const nextSection = () => {
-    if (mode === 'trainer') {
-      moveSlide(1)
-      return
-    }
     const currentIndex = activeModule.sections.findIndex(section => section.id === activeSection.id)
     if (currentIndex < activeModule.sections.length - 1) {
       setPosition({ moduleId: activeModule.id, sectionId: activeModule.sections[currentIndex + 1].id })
@@ -372,10 +194,6 @@ function App() {
   }
 
   const previousSection = () => {
-    if (mode === 'trainer') {
-      moveSlide(-1)
-      return
-    }
     const currentIndex = activeModule.sections.findIndex(section => section.id === activeSection.id)
     if (currentIndex > 0) setPosition({ moduleId: activeModule.id, sectionId: activeModule.sections[currentIndex - 1].id })
     else moveSlide(-1)
@@ -386,9 +204,9 @@ function App() {
   }
 
   const appShell = (
-    <div className={fullscreen ? 'app is-fullscreen' : 'app'}>
+    <div className="app">
       <a href="#main-content" className="skip-link" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>{t.jump}</a>
-      {!fullscreen && <header className="topbar">
+      <header className="topbar">
         <button className="brand" onClick={() => setView('home')} aria-label={t.home}>
           <img className="undp-logo" src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" />
           <span className="brand-copy">
@@ -400,8 +218,6 @@ function App() {
           <button onClick={() => { setView('home'); setMenuOpen(false) }}>{t.home}</button>
           <button onClick={() => { setView('course'); setMenuOpen(false) }}>{t.modules}</button>
           <button onClick={() => { setView('glossary'); setMenuOpen(false) }}>{language === 'ar' ? 'المصطلحات' : 'Glossary'}</button>
-          <button onClick={() => { setView('schedule'); setMenuOpen(false) }}><CalendarDays size={16} />{language === 'ar' ? 'الجدول' : 'Schedule'}</button>
-          <button onClick={() => { openPresenter(); setMenuOpen(false) }}><Presentation size={16} />{language === 'ar' ? 'المقدّم' : 'Presenter'}</button>
           <button onClick={() => setSearchOpen(true)}><Search size={16} />{t.search}</button>
           <a href={dssLinks.landing} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t.dss}</a>
         </nav>
@@ -412,31 +228,27 @@ function App() {
           </div>
           <button className="icon-button mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={language === 'ar' ? 'القائمة' : 'Menu'}><Menu /></button>
         </div>
-      </header>}
+      </header>
 
       <main id="main-content" tabIndex={-1}>
-        {view === 'home' && <Home language={language} progress={progress} completed={completed} openModule={openModule} setView={setView} selectMode={selectMode} setWorkspace={setWorkspace} />}
+        {view === 'home' && <Home language={language} progress={progress} completed={completed} openModule={openModule} setView={setView} setWorkspace={setWorkspace} />}
         {view === 'course' && <Course language={language} completed={completed} progress={progress} openModule={openModule} resetProgress={resetProgress} />}
         {view === 'glossary' && <Glossary language={language} />}
-        {view === 'schedule' && <ScheduleView language={language} />}
-        {view === 'presenter' && presenterAuthenticated && <PresenterHub language={language} openModule={openModule} setTrainerMode={() => { setMode('trainer'); setView('module'); setTrainerNotes(true) }} signOut={signOutPresenter} />}
         {view === 'module' && <ModuleView
-          language={language} module={activeModule} section={activeSection} mode={mode} completed={completed}
-          progress={progress} slideIndex={slideIndex} slideTotal={activeDeck.length} trainerNotes={trainerNotes}
-          quizChoice={quizChoice} setQuizChoice={setQuizChoice} setTrainerNotes={setTrainerNotes}
-          setView={setView} setMode={selectMode} setWorkspace={setWorkspace} markComplete={markComplete}
-          nextSection={nextSection} previousSection={previousSection} openModule={openModule} setFullscreen={setFullscreen}
-          fullscreen={fullscreen}
+          language={language} module={activeModule} section={activeSection} completed={completed}
+          progress={progress} slideIndex={slideIndex}
+          quizChoice={quizChoice} setQuizChoice={setQuizChoice}
+          setView={setView} setWorkspace={setWorkspace} markComplete={markComplete}
+          nextSection={nextSection} previousSection={previousSection} openModule={openModule}
         />}
       </main>
 
-      {!fullscreen && <footer>
+      <footer>
         <div className="footer-brand"><img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" /><div><strong>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي' : 'United Nations Development Programme'}</strong><span>{t.footer}</span></div></div>
         <button className="text-button" onClick={printCurrentPage}>{t.print}</button>
-      </footer>}
+      </footer>
 
       {searchOpen && <SearchDialog language={language} onClose={() => setSearchOpen(false)} openModule={openModule} />}
-      {loginOpen && <PresenterLogin language={language} onClose={() => setLoginOpen(false)} onAuthenticated={signInPresenter} />}
       {workspace && <DssWorkspace language={language} type={workspace} onClose={() => setWorkspace(null)} />}
     </div>
   )
@@ -444,9 +256,9 @@ function App() {
   return appShell
 }
 
-function Home({ language, progress, completed, openModule, setView, selectMode, setWorkspace }: {
+function Home({ language, progress, completed, openModule, setView, setWorkspace }: {
   language: Language; progress: number; completed: string[]; openModule: (id: string, sectionId?: string) => void
-  setView: (view: View) => void; selectMode: (mode: Mode) => void; setWorkspace: (type: keyof typeof dssLinks) => void
+  setView: (view: View) => void; setWorkspace: (type: keyof typeof dssLinks) => void
 }) {
   const t = ui[language]
   const lripModules = modules.filter(module => module.id !== 'grb')
@@ -479,7 +291,6 @@ function Home({ language, progress, completed, openModule, setView, selectMode, 
         <p>{t.heroText}</p>
         <div className="hero-actions">
           <button className="button primary" onClick={() => openModule('foundations')}><Play size={18} />{t.start}</button>
-          <button className="button secondary light-button" onClick={() => selectMode('trainer')}><Presentation size={18} />{t.trainer}</button>
           <button className="button text-light" onClick={() => setWorkspace('landing')}><ExternalLink size={18} />{t.openDss}</button>
         </div>
         <div className="hero-proof"><ShieldCheck size={17} />{t.verified}<span>·</span>{t.workshop}</div>
@@ -580,42 +391,22 @@ function Glossary({ language }: { language: Language }) {
   </section>
 }
 
-function ModuleView({ language, module, section: sourceSection, mode, completed, progress, slideIndex, slideTotal, trainerNotes, quizChoice, setQuizChoice, setTrainerNotes, setView, setMode, setWorkspace, markComplete, nextSection, previousSection, openModule, setFullscreen, fullscreen }: {
-  language: Language; module: typeof modules[number]; section: Section; mode: Mode; completed: string[]; progress: number
-  slideIndex: number; slideTotal: number; trainerNotes: boolean; quizChoice: number | null
-  setQuizChoice: (choice: number | null) => void; setTrainerNotes: (show: boolean) => void
-  setView: (view: View) => void; setMode: (mode: Mode) => void; setWorkspace: (type: keyof typeof dssLinks) => void
+function ModuleView({ language, module, section, completed, progress, slideIndex, quizChoice, setQuizChoice, setView, setWorkspace, markComplete, nextSection, previousSection, openModule }: {
+  language: Language; module: typeof modules[number]; section: Section; completed: string[]; progress: number
+  slideIndex: number; quizChoice: number | null
+  setQuizChoice: (choice: number | null) => void
+  setView: (view: View) => void; setWorkspace: (type: keyof typeof dssLinks) => void
   markComplete: () => void; nextSection: () => void; previousSection: () => void; openModule: (id: string, sectionId?: string) => void
-  setFullscreen: (value: boolean) => void; fullscreen: boolean
 }) {
   const t = ui[language]
-  const contentStorageKey = `lrip-dss-slide-content-v1-${sourceSection.id}-${language}`
-  const [contentOverride, setContentOverride] = useState<SectionContentOverride>({})
-  const [contentEditing, setContentEditing] = useState(false)
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(contentStorageKey) || '{}') as unknown
-      setContentOverride(saved && typeof saved === 'object' && !Array.isArray(saved) ? saved as SectionContentOverride : {})
-    } catch {
-      setContentOverride({})
-    }
-    setContentEditing(false)
-  }, [contentStorageKey])
-  const isTrainer = mode === 'trainer'
-  const section = isTrainer ? applySectionContentOverride(sourceSection, language, contentOverride) : sourceSection
   const sourceVisualFile = section.visual?.files?.[language]
   const isSourceVisualSlide = Boolean(section.visual?.sourceSlide && sourceVisualFile)
   const sectionIndex = module.sections.findIndex(item => item.id === section.id)
   const isComplete = completed.includes(section.id)
-  const scheduleContext = isTrainer ? getScheduleContext(section.id) : undefined
-  const atSessionEnd = Boolean(scheduleContext && scheduleContext.index === scheduleContext.count - 1)
-  const breakFollows = Boolean(atSessionEnd && scheduleContext?.entry.slot.breakAfter)
 
-  return <div className={isTrainer ? 'learning-layout trainer-layout' : 'learning-layout'}>
-    {!fullscreen && <aside className="module-sidebar">
+  return <div className="learning-layout">
+    <aside className="module-sidebar">
       <button className="back-button" onClick={() => setView('course')}><ChevronLeft size={17} />{t.modules}</button>
-      <span className="eyebrow">{t.modeLabel}</span>
-      <div className="mode-switch"><button className={!isTrainer ? 'active' : ''} onClick={() => setMode('participant')}><BookOpen size={16} />{t.learn}</button><button className={isTrainer ? 'active' : ''} onClick={() => setMode('trainer')}><Presentation size={16} />{t.trainer}</button></div>
       <div className="module-progress"><span>{t.progress}</span><strong>{progress}%</strong><div className="mini-progress"><span style={{ width: `${progress}%` }} /></div></div>
       <div className="section-nav">
         {modules.map((item, index) => <div key={item.id}>
@@ -624,19 +415,12 @@ function ModuleView({ language, module, section: sourceSection, mode, completed,
           {item.id === module.id && <div className="section-links">{item.sections.map((itemSection, index) => <button key={itemSection.id} className={itemSection.id === section.id ? 'active' : ''} onClick={() => openModule(item.id, itemSection.id)}>{completed.includes(itemSection.id) ? <CheckCircle2 size={15} /> : <Circle size={15} />}<span>{index + 1}. {itemSection.title[language]}</span></button>)}</div>}
         </div>)}
       </div>
-    </aside>}
+    </aside>
 
-    <article className={`${fullscreen ? 'lesson lesson-fullscreen' : 'lesson'} editorial-lesson${module.id === 'grb' ? ' grb-lesson' : ' lrip-lesson'}${module.id === 'platform' ? ' gis-intro-lesson' : ''}`}>
+    <article className={`lesson editorial-lesson${module.id === 'grb' ? ' grb-lesson' : ' lrip-lesson'}${module.id === 'platform' ? ' gis-intro-lesson' : ''}`}>
       <div className="lesson-topline">
-        <span>{module.number} / {isTrainer ? `${slideIndex + 1} / ${slideTotal}` : `${sectionIndex + 1} / ${module.sections.length}`}</span>
-        <div>{isTrainer && <button className="icon-button" onClick={() => setContentEditing(true)} title={language === 'ar' ? 'تعديل محتوى الشريحة' : 'Edit slide content'}><Pencil /></button>}{isTrainer && <button className="icon-button" onClick={() => setTrainerNotes(!trainerNotes)} title={trainerNotes ? t.hideNotes : t.showNotes}><FileQuestion /></button>}{isTrainer && <button className="icon-button" onClick={() => {
-          const next = !fullscreen
-          setFullscreen(next)
-          if (next) void document.documentElement.requestFullscreen?.()
-          else void document.exitFullscreen?.()
-        }} title={fullscreen ? t.exit : t.present}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>}</div>
+        <span>{module.number} / {sectionIndex + 1} / {module.sections.length}</span>
       </div>
-      {scheduleContext && <PresenterScheduleBar context={scheduleContext} language={language} />}
       <div className="lesson-body">
         {!isSourceVisualSlide && <span className="eyebrow">{section.eyebrow[language]}</span>}
         {isSourceVisualSlide ? <h1 className="sr-only">{section.title[language]}</h1> : <h1>{section.title[language]}</h1>}
@@ -673,69 +457,22 @@ function ModuleView({ language, module, section: sourceSection, mode, completed,
 
         {section.dss && <div className="dss-callout"><div><span>{t.dssLink}</span><strong>{section.dss === 'community' || section.dss === 'targeting' ? t.credentials : t.open}</strong></div><button className="button secondary" onClick={() => setWorkspace(section.dss!)}><Expand size={17} />{t.openWorkspace}</button><a className="button primary" href={dssLinks[section.dss]} target="_blank" rel="noreferrer">{t.open}<ExternalLink size={17} /></a></div>}
 
-        {!isTrainer && <div className="source-strip"><ShieldCheck size={17} /><span>{t.source}: {module.source[language]}</span></div>}
-        {isTrainer && trainerNotes && <SpeakerNotes key={`${section.id}-${language}`} module={module} section={section} language={language} />}
+        <div className="source-strip"><ShieldCheck size={17} /><span>{t.source}: {module.source[language]}</span></div>
       </div>
       <div className="lesson-footer">
         <button className="button ghost" onClick={previousSection} disabled={slideIndex === 0}><ChevronLeft size={17} />{t.previous}</button>
-        {!isTrainer && <button className={isComplete ? 'button complete' : 'button secondary'} onClick={markComplete}><Check size={17} />{isComplete ? t.completedSection : t.markComplete}</button>}
-        <button className="button primary" onClick={nextSection}>{breakFollows ? (language === 'ar' ? 'ابدأ الاستراحة · 15 دقيقة' : 'Start break · 15 min') : atSessionEnd ? (language === 'ar' ? 'التالي: الجلسة التالية' : 'Next scheduled session') : t.next}<ChevronRight size={17} /></button>
+        <button className={isComplete ? 'button complete' : 'button secondary'} onClick={markComplete}><Check size={17} />{isComplete ? t.completedSection : t.markComplete}</button>
+        <button className="button primary" onClick={nextSection}>{t.next}<ChevronRight size={17} /></button>
       </div>
-      {isTrainer && <div className="shortcut-hint">{t.trainerShortcut}</div>}
     </article>
 
-    {contentEditing && <PresenterContentEditor section={sourceSection} language={language} existing={contentOverride} onClose={() => setContentEditing(false)} onSave={next => {
-      localStorage.setItem(contentStorageKey, JSON.stringify(next))
-      setContentOverride(next)
-      setContentEditing(false)
-    }} onRestore={() => {
-      localStorage.removeItem(contentStorageKey)
-      setContentOverride({})
-      setContentEditing(false)
-    }} />}
-
-    {!fullscreen && <aside className="context-panel">
+    <aside className="context-panel">
       <span className="eyebrow">{t.outcomes}</span><ul>{module.outcomes[language].map(outcome => <li key={outcome}><Check size={15} />{outcome}</li>)}</ul>
       <div className="context-item"><Clock3 /><span>{module.minutes} {t.mins}</span></div>
       <div className="context-copy"><strong>{t.required}</strong><p>{module.required[language]}</p></div>
       <div className="context-copy caveat"><strong>{t.sourceCaveat}</strong></div>
       <button className="glossary-shortcut" onClick={() => setView('glossary')}><BookOpen size={16} />{language === 'ar' ? 'فتح المصطلحات الفنية' : 'Open technical glossary'}</button>
-    </aside>}
-  </div>
-}
-
-function PresenterContentEditor({ section, language, existing, onClose, onSave, onRestore }: {
-  section: Section; language: Language; existing: SectionContentOverride; onClose: () => void
-  onSave: (override: SectionContentOverride) => void; onRestore: () => void
-}) {
-  const fields = getEditableTextFields(section, language)
-  const [draft, setDraft] = useState<SectionContentOverride>(() => Object.fromEntries(fields.map(field => [field.key, existing[field.key] ?? field.value])))
-
-  const save = () => {
-    const normalized = Object.fromEntries(fields.map(field => [field.key, (draft[field.key] ?? '').trim()]).filter(([, value]) => value))
-    onSave(normalized)
-  }
-
-  return <div className="modal-backdrop presenter-content-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
-    <section className="presenter-content-editor" role="dialog" aria-modal="true" aria-labelledby="presenter-content-editor-title">
-      <div className="content-editor-head">
-        <div><span className="eyebrow">{language === 'ar' ? 'محرر المقدم' : 'Presenter editor'}</span><h2 id="presenter-content-editor-title">{language === 'ar' ? 'تعديل محتوى الشريحة' : 'Edit slide content'}</h2><p>{section.title[language]}</p></div>
-        <button className="icon-button" onClick={onClose} aria-label={language === 'ar' ? 'إغلاق' : 'Close'}><X /></button>
-      </div>
-      <div className="content-editor-fields">
-        {fields.map(field => <label className={field.multiline ? 'content-editor-field is-multiline' : 'content-editor-field'} key={field.key}>
-          <span>{field.label}</span>
-          {field.multiline
-            ? <textarea rows={Math.min(8, Math.max(3, Math.ceil(field.value.length / 110)))} value={draft[field.key] ?? ''} onChange={event => setDraft(current => ({ ...current, [field.key]: event.target.value }))} />
-            : <input value={draft[field.key] ?? ''} onChange={event => setDraft(current => ({ ...current, [field.key]: event.target.value }))} />}
-        </label>)}
-      </div>
-      <div className="content-editor-footer">
-        <button type="button" className="text-button danger" onClick={onRestore}>{language === 'ar' ? 'استعادة المحتوى الأصلي' : 'Restore original content'}</button>
-        <p>{language === 'ar' ? 'التغييرات محفوظة على هذا المتصفح فقط ولن تظهر للمشاركين على الأجهزة الأخرى.' : 'Changes are saved in this browser only and do not appear on other participants’ devices.'}</p>
-        <div><button type="button" className="button ghost" onClick={onClose}>{language === 'ar' ? 'إلغاء' : 'Cancel'}</button><button type="button" className="button primary" onClick={save}><Check size={16} />{language === 'ar' ? 'حفظ المحتوى' : 'Save content'}</button></div>
-      </div>
-    </section>
+    </aside>
   </div>
 }
 
@@ -804,23 +541,6 @@ function GisLayerIllustration() {
   </figure>
 }
 
-function PresenterScheduleBar({ context, language }: { context: NonNullable<ReturnType<typeof getScheduleContext>>; language: Language }) {
-  const { entry, index, count } = context
-  const atSessionEnd = index === count - 1
-  return <div className={`presenter-schedule-bar${atSessionEnd ? ' session-ending' : ''}`}>
-    <div className="schedule-current">
-      <span>{language === 'ar' ? `اليوم ${entry.slot.day}` : `Day ${entry.slot.day}`} · {entry.slot.date[language]}</span>
-      <strong>{language === 'ar' ? `الجلسة ${entry.slot.session}` : `Session ${entry.slot.session}`} · {entry.slot.time}</strong>
-      <b>{entry.slot.title[language]}</b>
-    </div>
-    <div className="schedule-position"><span>{index + 1}/{count}</span><div><i style={{ width: `${((index + 1) / count) * 100}%` }} /></div></div>
-    {atSessionEnd && <div className={entry.slot.breakAfter ? 'schedule-stop break-stop' : entry.slot.lunchAfter ? 'schedule-stop lunch-stop' : entry.slot.closingRemarks ? 'schedule-stop closing-stop' : 'schedule-stop'}>
-      <strong>{language === 'ar' ? 'أوقف العرض هنا' : 'Stop presenting here'}</strong>
-      <span>{entry.slot.breakAfter ? (language === 'ar' ? 'استراحة 10:00–10:15 · 15 دقيقة' : 'Break 10:00–10:15 · 15 minutes') : entry.slot.lunchAfter ? (language === 'ar' ? 'استراحة 10:45–11:30 · 45 دقيقة' : 'Break 10:45–11:30 · 45 minutes') : entry.slot.closingRemarks ? (language === 'ar' ? 'الكلمات الختامية 12:40–13:00 · 20 دقيقة' : 'Closing remarks 12:40–13:00 · 20 minutes') : (language === 'ar' ? 'انتهى وقت هذه الجلسة وانتقل إلى الجلسة التالية' : 'This session time has ended; move to the next session')}</span>
-    </div>}
-  </div>
-}
-
 function optionLabel(language: Language, index: number) {
   return language === 'ar' ? ['أ', 'ب', 'ج', 'د'][index] : String.fromCharCode(65 + index)
 }
@@ -882,266 +602,6 @@ function Quiz({ section, language, choice, setChoice }: { section: Section; lang
   const t = ui[language]
   const quiz = section.quiz!
   return <div className="quiz"><div className="panel-label"><FileQuestion size={19} />{language === 'en' ? 'Knowledge check' : 'تحقّق من الفهم'}</div><h3>{quiz.question[language]}</h3><div className="quiz-options">{quiz.options[language].map((option, index) => <button key={option} className={choice === index ? index === quiz.correct ? 'selected correct' : 'selected incorrect' : ''} onClick={() => setChoice(index)}>{optionLabel(language, index)}<span>{option}</span></button>)}</div>{choice !== null && <p className={choice === quiz.correct ? 'quiz-feedback success' : 'quiz-feedback'}><strong>{choice === quiz.correct ? t.correct : t.review}</strong> {choice === quiz.correct ? quiz.feedback[language] : language === 'en' ? 'Choose the evidence-based option and check the concept again.' : 'اختر الخيار المبني على الأدلة وراجع المفهوم مرة أخرى.'}</p>}</div>
-}
-
-function PresenterLogin({ language, onClose, onAuthenticated }: { language: Language; onClose: () => void; onAuthenticated: () => void }) {
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState(false)
-  const usernameInput = useRef<HTMLInputElement>(null)
-
-  useEffect(() => { usernameInput.current?.focus() }, [])
-
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (username === presenterUsername && password === presenterPassword) onAuthenticated()
-    else setError(true)
-  }
-
-  return <div className="modal-backdrop presenter-login-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
-    <section className="presenter-login" role="dialog" aria-modal="true" aria-labelledby="presenter-login-title">
-      <button className="icon-button login-close" onClick={onClose} aria-label={language === 'ar' ? 'إغلاق' : 'Close'}><X /></button>
-      <span className="eyebrow">{language === 'ar' ? 'مساحة خاصة بالمدرب' : 'Presenter access'}</span>
-      <h2 id="presenter-login-title">{language === 'ar' ? 'الدخول إلى وضع العرض' : 'Open the presentation workspace'}</h2>
-      <p>{language === 'ar' ? 'أدخل بيانات العرض التجريبية للوصول إلى الشرائح وملاحظات المتحدث.' : 'Use the demo credentials to access the slideshow and speaker notes.'}</p>
-      <form onSubmit={submit}>
-        <label>{language === 'ar' ? 'اسم المستخدم' : 'Username'}<input ref={usernameInput} value={username} onChange={event => { setUsername(event.target.value); setError(false) }} autoComplete="username" required /></label>
-        <label>{language === 'ar' ? 'كلمة المرور' : 'Password'}<input type="password" value={password} onChange={event => { setPassword(event.target.value); setError(false) }} autoComplete="current-password" required /></label>
-        {error && <p className="login-error" role="alert">{language === 'ar' ? 'بيانات الدخول غير صحيحة.' : 'The username or password is incorrect.'}</p>}
-        <button className="button primary" type="submit"><Presentation size={17} />{language === 'ar' ? 'فتح مساحة العرض' : 'Open presenter workspace'}</button>
-      </form>
-      <p className="login-security-note">{language === 'ar' ? 'هذه حماية عرض داخل المتصفح وليست نظام توثيق خلفياً.' : 'This browser presenter gate is not server-side authentication.'}</p>
-    </section>
-  </div>
-}
-
-function ScheduleView({ language }: { language: Language }) {
-  const [shareStatus, setShareStatus] = useState('')
-
-  const shareSchedule = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#/schedule`
-    const title = language === 'ar' ? 'جدول ورشة LRIP-DSS' : 'LRIP-DSS Workshop Schedule'
-    const text = language === 'ar'
-      ? 'جدول ورشة LRIP-DSS خلال 22–24 ديسمبر 2026.'
-      : 'LRIP-DSS workshop schedule for 22–24 December 2026.'
-
-    try {
-      if (navigator.share) {
-        await navigator.share({ title, text, url })
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url)
-        setShareStatus(language === 'ar' ? 'تم نسخ رابط الجدول' : 'Schedule link copied')
-      } else {
-        setShareStatus(url)
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return
-      setShareStatus(url)
-    }
-  }
-
-  return <section className="schedule-page">
-    <div className="schedule-hero">
-      <div className="schedule-brand-lockup">
-        <img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="United Nations Development Programme" />
-        <div><strong>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي' : 'United Nations Development Programme'}</strong><span>{language === 'ar' ? 'يونيتار-يونوسات · سودان' : 'UNITAR-UNOSAT · Sudan'}</span></div>
-        <img className="schedule-partner-logo" src={`${import.meta.env.BASE_URL}unitar-unosat-logo.png`} alt="UNITAR and UNOSAT" dir="ltr" />
-      </div>
-      <div className="schedule-hero-copy">
-        <span className="eyebrow light">{language === 'ar' ? 'جدول الورشة' : 'Workshop timetable'}</span>
-        <h1>{language === 'ar' ? 'جدول الورشة التدريبية' : 'LRIP-DSS and GRB workshop schedule'}</h1>
-        <p>{language === 'ar' ? '22–24 ديسمبر 2026 · من 09:00 إلى 13:00 يومياً' : '22–24 December 2026 · 09:00–13:00 each day'}</p>
-      </div>
-      <div className="schedule-actions" aria-label={language === 'ar' ? 'إجراءات الجدول' : 'Schedule actions'}>
-        <button className="button schedule-share" onClick={shareSchedule}><Share2 size={17} />{shareStatus || (language === 'ar' ? 'مشاركة الجدول' : 'Share schedule')}</button>
-        <button className="button schedule-print" onClick={async () => { if ('fonts' in document && document.fonts?.ready) await document.fonts.ready; requestAnimationFrame(() => window.print()) }}><Printer size={17} />{language === 'ar' ? 'طباعة' : 'Print'}</button>
-      </div>
-    </div>
-
-    <div className="schedule-content">
-      <div className="schedule-summary">
-        <div><CalendarDays size={20} /><span>{language === 'ar' ? 'المدة' : 'Duration'}</span><strong>{language === 'ar' ? 'ثلاثة أيام' : 'Three days'}</strong></div>
-        <div><Clock3 size={20} /><span>{language === 'ar' ? 'ساعات العمل' : 'Workshop hours'}</span><strong>{language === 'ar' ? '09:00–13:00' : '09:00–13:00'}</strong></div>
-        <div><CheckCircle2 size={20} /><span>{language === 'ar' ? 'تاريخ الورشة' : 'Workshop dates'}</span><strong>22–24 {language === 'ar' ? 'ديسمبر 2026' : 'Dec 2026'}</strong></div>
-      </div>
-
-      <div className="schedule-grid">
-        {[1, 2, 3].map(day => {
-          const slots = timetableSlots.filter(slot => slot.day === day)
-          return <section className="schedule-day" key={day}>
-            <header className="schedule-day-heading">
-              <div><span>{language === 'ar' ? `اليوم ${day === 1 ? 'الأول' : day === 2 ? 'الثاني' : 'الثالث'}` : `Day ${day}`}</span><strong>{timetableSlots.find(slot => slot.day === day)?.date[language]}</strong></div>
-              <b>0{day}</b>
-            </header>
-            <div className="schedule-timeline">
-              {slots.map(slot => <div key={slot.id}>
-                {slot.ranges.length > 0 && <article className="schedule-session">
-                  <time>{slot.time}</time>
-                  <div><span>{language === 'ar' ? `الجلسة ${slot.session}` : `Session ${slot.session}`}</span><strong>{slot.title[language]}</strong></div>
-                </article>}
-                {slot.breakAfter && <div className="schedule-interlude schedule-break"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:00–10:15 · 15 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
-                {slot.lunchAfter && <div className="schedule-interlude schedule-lunch"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:45–11:30 · 45 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
-                {slot.closingRemarks && <article className="schedule-session schedule-closing">
-                  <time>{slot.time}</time>
-                  <div><span>{language === 'ar' ? 'ختام' : 'Closing'}</span><strong>{slot.title[language]}</strong></div>
-                </article>}
-              </div>)}
-            </div>
-          </section>
-        })}
-      </div>
-
-      <div className="schedule-footer-note">
-        <img src={`${import.meta.env.BASE_URL}undp-logo.svg`} alt="" />
-        <p>{language === 'ar' ? 'برنامج الأمم المتحدة الإنمائي · يونيتار-يونوسات · منصة LRIP-DSS التجريبية في كسلا' : 'United Nations Development Programme · UNITAR-UNOSAT · LRIP-DSS Kassala pilot platform'}</p>
-      </div>
-    </div>
-  </section>
-}
-
-function PresenterHub({ language, openModule, setTrainerMode, signOut }: {
-  language: Language; openModule: (id: string, sectionId?: string) => void; setTrainerMode: () => void; signOut: () => void
-}) {
-  const slideCount = presenterSchedule.length
-  const launch = (moduleId: string, sectionId?: string) => {
-    openModule(moduleId, sectionId)
-    setTrainerMode()
-  }
-
-  return <section className="presenter-page">
-    <div className="presenter-hero">
-      <div className="presenter-hero-copy">
-        <span className="eyebrow light">{language === 'ar' ? 'لوحة مقدم الورشة' : 'Workshop presenter console'}</span>
-        <h1>{language === 'ar' ? 'العرض الجاهز لكسلا' : 'Kassala presentation deck'}</h1>
-        <p>{language === 'ar' ? 'انتقل من الأدلة المكانية إلى نقاش قرار قابل للتتبع، مع شرائح ملء الشاشة وملاحظات خاصة بكل قسم.' : 'Move from spatial evidence to a traceable decision discussion, with fullscreen slides and section-specific speaking notes.'}</p>
-        <div className="presenter-actions"><button className="button primary" onClick={() => launch(modules[0].id)}><MonitorPlay size={18} />{language === 'ar' ? 'بدء العرض الكامل' : 'Start full presentation'}</button><button className="button light-button" onClick={signOut}>{language === 'ar' ? 'تسجيل الخروج' : 'Sign out'}</button></div>
-      </div>
-      <div className="presenter-deck-meta"><span>{language === 'ar' ? 'الشرائح الجاهزة' : 'Slides ready'}</span><strong>{slideCount}</strong><small>{language === 'ar' ? 'استخدم مفاتيح الأسهم للتنقل' : 'Use arrow keys to navigate'}</small></div>
-    </div>
-
-    <div className="presenter-source-band" aria-label={language === 'ar' ? 'حقائق منصة كسلا' : 'Kassala platform facts'}>
-      <div><strong>04</strong><span>{language === 'ar' ? 'تطبيقات جغرافية مكانية' : 'geospatial applications'}</span></div>
-      <div><strong>93</strong><span>{language === 'ar' ? 'مجتمعاً في خط الأساس' : 'baseline communities'}</span></div>
-      <div><strong>07</strong><span>{language === 'ar' ? 'مجموعات طبقات للاستهداف' : 'spatial layer groups'}</span></div>
-      <a href={dssLinks.landing} target="_blank" rel="noreferrer">{language === 'ar' ? 'فتح مصدر منصة كسلا' : 'Open Kassala source platform'}<ExternalLink size={16} /></a>
-    </div>
-
-    <div className="presenter-content">
-      <div className="presenter-section-heading"><span className="eyebrow">{language === 'ar' ? 'تسلسل العرض' : 'Presentation sequence'}</span><h2>{language === 'ar' ? 'اتبع جدول الورشة' : 'Follow the workshop timetable'}</h2><p>{language === 'ar' ? 'يعرض كل زر بداية جلسة محددة في المذكرة المفاهيمية. أثناء العرض، يظهر الوقت الحالي، نهاية الجلسة، وموعد الاستراحة تلقائياً.' : 'Each control starts a CN session at its exact agenda position. During presentation, the current time slot, session end and break cue appear automatically.'}</p></div>
-      <div className="presenter-agenda">
-        {[1, 2, 3].map(day => <section className="presenter-agenda-day" key={day}>
-          <div className="presenter-day-heading"><strong>{language === 'ar' ? `اليوم ${day === 1 ? 'الأول' : day === 2 ? 'الثاني' : 'الثالث'}` : `Day ${day}`}</strong><span>{timetableSlots.find(slot => slot.day === day)?.date[language]}</span></div>
-          {timetableSlots.filter(slot => slot.day === day).map(slot => {
-            const firstSlide = presenterSchedule.find(item => item.slot.id === slot.id)
-            return <div className="presenter-agenda-entry" key={slot.id}>
-              <button onClick={() => firstSlide && launch(firstSlide.module.id, firstSlide.section.id)}><Clock3 size={17} /><span>{slot.time}</span><strong>{language === 'ar' ? `الجلسة ${slot.session}` : `Session ${slot.session}`}</strong><b>{slot.title[language]}</b><ArrowRight size={16} /></button>
-              {slot.breakAfter && <div className="presenter-break"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:00–10:15 · 15 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
-              {slot.lunchAfter && <div className="presenter-lunch"><span>{language === 'ar' ? 'استراحة' : 'Break'}</span><strong>10:45–11:30 · 45 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
-              {slot.closingRemarks && <div className="presenter-closing"><span>{language === 'ar' ? 'ختام' : 'Closing'}</span><strong>12:40–13:00 · 20 {language === 'ar' ? 'دقيقة' : 'min'}</strong></div>}
-            </div>
-          })}
-        </section>)}
-      </div>
-      <div className="presenter-library-heading"><h2>{language === 'ar' ? 'مكتبة المحتوى' : 'Content library'}</h2><p>{language === 'ar' ? 'استخدم الوحدات لفتح أي محتوى خارج التسلسل المباشر. تتضمن جلسة اليوم الثالث الحالة التدريبية المضافة، بينما تظل مادة EQUANOMICS الكاملة متاحة كمرجع إضافي.' : 'Use the modules to open any content outside the live sequence. The Day 3 session includes the attached training case, while the full EQUANOMICS deck remains available as supplemental reference.'}</p></div>
-      <div className="presenter-module-list">
-        {modules.map(module => <article className="presenter-module" key={module.id}>
-          <div className="presenter-module-number">{module.number}</div>
-          <div><h3>{module.title[language]}</h3><p>{module.description[language]}</p><span>{module.sections.length} {language === 'ar' ? 'شريحة' : 'slides'} · {module.minutes} {language === 'ar' ? 'دقيقة' : 'min'}</span></div>
-          <button className="button secondary" onClick={() => launch(module.id)}>{language === 'ar' ? 'بدء الوحدة' : 'Start module'}<Play size={17} /></button>
-        </article>)}
-      </div>
-      <div className="presenter-platform-grid">
-        <article><span>01</span><h3>{language === 'ar' ? 'بؤر المخاطر' : 'Risk Hotspot'}</h3><p>{language === 'ar' ? 'اظهر تداخل مخاطر الفيضانات والنزوح والضعف لتحديد المناطق التي تحتاج إلى تنسيق أولوية.' : 'Show where flood hazard, displacement and vulnerability overlap to identify where coordinated action is most urgent.'}</p></article>
-        <article><span>02</span><h3>{language === 'ar' ? 'أداة MCDA للقرار' : 'MCDA Decision Tool'}</h3><p>{language === 'ar' ? 'قارن البدائل باستخدام السكان وفجوات الخدمات والوصول لدعم ترتيب شفافية للأولويات.' : 'Compare options using population, service gaps and accessibility to support transparent prioritization.'}</p></article>
-        <article><span>03</span><h3>{language === 'ar' ? 'خط أساس المجتمع' : 'Community Baseline'}</h3><p>{language === 'ar' ? 'استعرض معلومات 93 مجتمعاً تشمل التركيبة السكانية وقيود الوصول وسبل العيش والمرافق.' : 'Explore survey information for 93 communities, including demographics, access constraints, livelihoods and facilities.'}</p></article>
-        <article><span>04</span><h3>{language === 'ar' ? 'الاستهداف المكاني' : 'Spatial Area Targeting'}</h3><p>{language === 'ar' ? 'اجمع الوصول والبنية التحتية والسكان والمخاطر في سبع مجموعات طبقات لمحلية ريفي كسلا.' : 'Combine accessibility, infrastructure, population and hazards in seven layer groups for Reifi Kassala locality.'}</p></article>
-      </div>
-    </div>
-  </section>
-}
-
-function getSpeakerNotes(module: typeof modules[number], section: Section, language: Language) {
-  const authored = section.note?.[language]
-  const sourceParagraph = section.blocks?.find(block => block.type === 'paragraph')
-  const sourceText = sourceParagraph?.type === 'paragraph' ? sourceParagraph.text[language] : undefined
-  const focusText = section.points?.[language]?.[0]
-    ?? section.steps?.[language]?.[0]
-    ?? section.body[language][0]
-    ?? sourceText
-    ?? section.title[language]
-
-  if (language === 'ar') return [
-    `ابدأ بتوضيح سبب ورود "${section.title[language]}" ضمن ${module.title[language]}.`,
-    authored ?? `أبرز الفكرة الأساسية: ${focusText}`,
-    section.quiz ? 'اطلب من المشاركين التصويت قبل إظهار الإجابة، ثم اربط التعليل بالأدلة.' : section.steps ? 'اطلب من المشاركين تطبيق الخطوة الأولى على الأداة الحية بصوت مسموع.' : 'اطلب مثالاً واحداً من واقع العمل في كسلا يبيّن كيف يمكن استخدام هذه المعلومة.',
-    'تحقق من تاريخ البيانات وتعريف الطبقة والقيود المعروضة في الأداة الحية قبل الانتقال إلى القسم التالي.',
-  ]
-
-  return [
-    `Open by explaining why “${section.title.en}” belongs in ${module.title.en}.`,
-    authored ?? `Emphasize the core message: ${focusText}`,
-    section.quiz ? 'Ask participants to vote before revealing the answer, then connect the explanation back to evidence.' : section.steps ? 'Invite participants to perform the first step in the live DSS and narrate what they find.' : 'Ask for one Kassala work example that shows how this information could affect a decision.',
-    'Before moving on, verify the live data date, layer definition and limitations shown in the DSS.',
-  ]
-}
-
-function SpeakerNotes({ module, section, language }: { module: typeof modules[number]; section: Section; language: Language }) {
-  const defaultNotes = getSpeakerNotes(module, section, language)
-  const storageKey = `lrip-dss-speaker-notes-v1-${section.id}-${language}`
-  const [notes, setNotes] = useState<string[]>(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || 'null') as unknown
-      return Array.isArray(saved) && saved.every(note => typeof note === 'string') && saved.length > 0 ? saved : defaultNotes
-    } catch {
-      return defaultNotes
-    }
-  })
-  const [draft, setDraft] = useState(notes)
-  const [editing, setEditing] = useState(false)
-
-  const save = () => {
-    const nextNotes = draft.map(note => note.trim()).filter(Boolean)
-    if (nextNotes.length === 0) return
-    localStorage.setItem(storageKey, JSON.stringify(nextNotes))
-    setNotes(nextNotes)
-    setDraft(nextNotes)
-    setEditing(false)
-  }
-
-  const cancel = () => {
-    setDraft(notes)
-    setEditing(false)
-  }
-
-  const restoreDefaults = () => {
-    localStorage.removeItem(storageKey)
-    setNotes(defaultNotes)
-    setDraft(defaultNotes)
-    setEditing(false)
-  }
-
-  return <aside className={`trainer-notes${editing ? ' is-editing' : ''}`} aria-label={language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}>
-    <div className="speaker-notes-head">
-      <strong>{language === 'ar' ? 'ملاحظات المتحدث' : 'Speaker notes'}</strong>
-      {!editing && <button type="button" className="speaker-note-action" onClick={() => { setDraft(notes); setEditing(true) }}>{language === 'ar' ? 'تعديل الملاحظات' : 'Edit notes'}</button>}
-    </div>
-    {editing ? <div className="speaker-notes-editor">
-      {draft.map((note, index) => <div className="speaker-note-field" key={index}>
-        <label htmlFor={`${storageKey}-${index}`}>{language === 'ar' ? `ملاحظة ${index + 1}` : `Note ${index + 1}`}</label>
-        <textarea id={`${storageKey}-${index}`} value={note} rows={3} onChange={event => setDraft(current => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item))} />
-        <button type="button" className="speaker-note-remove" onClick={() => setDraft(current => current.filter((_, itemIndex) => itemIndex !== index))} disabled={draft.length === 1} aria-label={language === 'ar' ? `حذف الملاحظة ${index + 1}` : `Remove note ${index + 1}`}><X size={15} /></button>
-      </div>)}
-      <div className="speaker-note-editor-actions">
-        <button type="button" className="button ghost" onClick={() => setDraft(current => [...current, ''])}>{language === 'ar' ? 'إضافة ملاحظة' : 'Add note'}</button>
-        <button type="button" className="text-button danger" onClick={restoreDefaults}>{language === 'ar' ? 'استعادة الافتراضي' : 'Restore defaults'}</button>
-      </div>
-      <div className="speaker-note-save-actions">
-        <button type="button" className="button ghost" onClick={cancel}>{language === 'ar' ? 'إلغاء' : 'Cancel'}</button>
-        <button type="button" className="button primary" onClick={save} disabled={draft.every(note => !note.trim())}><Check size={16} />{language === 'ar' ? 'حفظ الملاحظات' : 'Save notes'}</button>
-      </div>
-      <p className="speaker-note-storage">{language === 'ar' ? 'يتم حفظ التغييرات على هذا المتصفح والجهاز فقط.' : 'Changes are saved only in this browser on this device.'}</p>
-    </div> : <ol>{notes.map((note, index) => <li key={`${index}-${note}`}>{note}</li>)}</ol>}
-  </aside>
 }
 
 function SearchDialog({ language, onClose, openModule }: { language: Language; onClose: () => void; openModule: (id: string, sectionId?: string) => void }) {
