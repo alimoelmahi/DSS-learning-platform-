@@ -118,6 +118,10 @@ const courseOverviewBlocks: TotBlock[] = [
     en: 'Participants: national, state and locality officials, planners, sector specialists and partner practitioners. Delivery combines short explanations, live DSS demonstrations, guided exercises, group decisions and participant reflection. The course is designed as Training of Trainers, so participants should also be able to explain the workflow and mentor others after the workshop.',
     ar: 'المشاركون: مسؤولون على المستوى الوطني ومستوى الولايات والمحليات، ومخططون، ومتخصصون قطاعيون، وممارسون من الشركاء. يجمع التنفيذ بين شروح موجزة، وعروض حية لنظام دعم القرار، وتمارين موجهة، وقرارات جماعية، وتأملات المشاركين. وصُممت الدورة كتدريب للمدربين، بحيث يتمكن المشاركون أيضاً من شرح سير العمل وتوجيه الآخرين بعد الورشة.',
   } },
+  { type: 'paragraph', text: {
+    en: 'Demo DSS access (provided for this workshop, not independently verified from the source manual): Username — demo · Password — kassala-demo. Use these only for the applications marked “Credential required”; the landing page and the Hazard/Risk and MCDA tools are open-access.',
+    ar: 'بيانات دخول تجريبية لنظام دعم القرار (مقدَّمة لهذه الورشة، ولم يتم التحقق منها بشكل مستقل من الدليل المصدري): اسم المستخدم — demo · كلمة المرور — kassala-demo. تُستخدم فقط للتطبيقات المعلّمة بـ"يتطلب بيانات دخول"؛ أما الصفحة الرئيسية وأداتا الأخطار/المخاطر وMCDA فهي مفتوحة الوصول.',
+  } },
 ]
 
 const abdIntroSections: Section[] = [
