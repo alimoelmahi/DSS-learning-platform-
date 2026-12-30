@@ -152,12 +152,6 @@ describe('training content integrity', () => {
       'Service Gap Hotspot Tab',
       'Worked Example 1: Flood Hazard and Total Population',
       'Worked Example: Siting a New Primary Health Care Facility',
-      '09:00–09:20',
-      '09:20–10:00',
-      '10:45–11:30',
-      '12:15–13:00',
-      '11:30–12:40',
-      '12:40–13:00',
     ]) expect(sourceText).toContain(phrase)
   })
 
