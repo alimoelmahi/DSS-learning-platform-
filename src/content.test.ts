@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import evaluation from '../public/training-evaluation.json'
 import { dssLinks, modules } from './content'
 import { scenarios } from './scenarios'
 import { glossary } from './glossary'
@@ -162,14 +161,6 @@ describe('training content integrity', () => {
     ]) expect(sourceText).toContain(phrase)
   })
 
-  it('provides verified post-training evaluation totals', () => {
-    expect(evaluation.metadata.responseCount).toBe(36)
-    expect(evaluation.metadata.writtenCommentCount).toBe(19)
-    expect(evaluation.profile.sector.reduce((sum: number, item: { count: number }) => sum + item.count, 0)).toBe(36)
-    expect(evaluation.profile.gender.reduce((sum: number, item: { count: number }) => sum + item.count, 0)).toBe(36)
-    expect(evaluation.writtenFeedback.comments).toHaveLength(19)
-    expect(evaluation.writtenFeedback.themes.length).toBeGreaterThanOrEqual(8)
-  })
 
   it('provides a complete bilingual technical glossary', () => {
     expect(glossary.length).toBeGreaterThanOrEqual(36)
