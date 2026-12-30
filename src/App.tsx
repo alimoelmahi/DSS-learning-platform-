@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight,
-  Circle, Clock3, Download, ExternalLink, Expand, FileQuestion, Globe2, Layers3,
-  Menu, MonitorPlay, Play, Printer, Search, ShieldCheck,
+  Circle, Clock3, Download, ExternalLink, Expand, FileQuestion, Globe2, HelpCircle, Layers3,
+  Mail, Menu, MonitorPlay, Play, Printer, Search, ShieldCheck,
   Target, X,
 } from 'lucide-react'
 import { dssLinks, modules, ui, type Language, type Section } from './content'
@@ -19,7 +19,7 @@ const progressKey = 'lrip-dss-progress-v1'
 const languageKey = 'lrip-dss-language'
 const positionKey = 'lrip-dss-position'
 
-type View = 'home' | 'course' | 'module' | 'glossary'
+type View = 'home' | 'course' | 'module' | 'glossary' | 'support'
 type Position = { moduleId: string; sectionId: string }
 type SectionContentOverride = Record<string, string>
 type EditableTextField = { key: string; label: string; value: string; multiline?: boolean }
@@ -91,6 +91,7 @@ function readRoute(): Position & { view: View } | undefined {
   }
   if (route === 'modules') return { view: 'course', ...getStoredPosition() }
   if (route === 'glossary') return { view: 'glossary', ...getStoredPosition() }
+  if (route === 'support') return { view: 'support', ...getStoredPosition() }
   if (route === 'home' || !route) return undefined
   return undefined
 }
@@ -104,6 +105,7 @@ function getInitialView(): View {
   if (route === 'glossary') return 'glossary'
   if (route === 'modules') return 'course'
   if (route === 'module') return 'module'
+  if (route === 'support') return 'support'
   return 'home'
 }
 
@@ -144,7 +146,7 @@ function App() {
       routeMounted.current = true
       return
     }
-    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : '#/home'
+    const hash = view === 'module' ? `#/module/${position.moduleId}/${position.sectionId}` : view === 'course' ? '#/modules' : view === 'glossary' ? '#/glossary' : view === 'support' ? '#/support' : '#/home'
     if (window.location.hash !== hash) window.history.replaceState(null, '', hash)
   }, [position, view])
 
@@ -218,6 +220,7 @@ function App() {
           <button onClick={() => { setView('home'); setMenuOpen(false) }}>{t.home}</button>
           <button onClick={() => { setView('course'); setMenuOpen(false) }}>{t.modules}</button>
           <button onClick={() => { setView('glossary'); setMenuOpen(false) }}>{language === 'ar' ? 'المصطلحات' : 'Glossary'}</button>
+          <button onClick={() => { setView('support'); setMenuOpen(false) }}><HelpCircle size={16} />{language === 'ar' ? 'الدعم' : 'Support'}</button>
           <button onClick={() => setSearchOpen(true)}><Search size={16} />{t.search}</button>
           <a href={dssLinks.landing} target="_blank" rel="noreferrer"><ExternalLink size={16} />{t.dss}</a>
         </nav>
@@ -234,6 +237,7 @@ function App() {
         {view === 'home' && <Home language={language} progress={progress} completed={completed} openModule={openModule} setView={setView} setWorkspace={setWorkspace} />}
         {view === 'course' && <Course language={language} completed={completed} progress={progress} openModule={openModule} resetProgress={resetProgress} />}
         {view === 'glossary' && <Glossary language={language} />}
+        {view === 'support' && <Support language={language} />}
         {view === 'module' && <ModuleView
           language={language} module={activeModule} section={activeSection} completed={completed}
           progress={progress} slideIndex={slideIndex}
@@ -395,6 +399,58 @@ function Glossary({ language }: { language: Language }) {
       {results.length === 0 && <p className="glossary-empty">{language === 'ar' ? 'لم يتم العثور على مصطلحات مطابقة.' : 'No matching terms found.'}</p>}
     </div>
     <div className="glossary-source-note"><ShieldCheck size={18} /><p>{language === 'ar' ? 'تساعد الروابط الخارجية على التعلّم، ولا تستبدل تعريفات الدليل أو إعداد الأداة الحية. تحقق دائماً من فترة البيانات ومصدرها وحدودها قبل اتخاذ قرار.' : 'External links support learning and do not replace the training manual or live-tool configuration. Always verify data period, source and limitations before making a decision.'}</p></div>
+  </section>
+}
+
+const supportEmail = 'mohamed.omer@undp.org'
+
+const supportFaqs: Array<{ question: Record<Language, string>; answer: Record<Language, string> }> = [
+  {
+    question: { en: 'I don\u2019t have the login for a DSS application. What do I use?', ar: '\u0644\u0627 \u0623\u0645\u0644\u0643 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062f\u062e\u0648\u0644 \u0644\u0623\u062d\u062f \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0646\u0638\u0627\u0645 \u062f\u0639\u0645 \u0627\u0644\u0642\u0631\u0627\u0631. \u0645\u0627\u0630\u0627 \u0623\u0633\u062a\u062e\u062f\u0645\u061f' },
+    answer: { en: 'The course intro (Background Information) lists the demo workshop credentials for the applications marked \u201cCredential required\u201d. The landing page, Hazard/Risk Tool and MCDA Tool are open-access and need no login. If the demo credentials do not work for you, contact support below.', ar: '\u062a\u062a\u0636\u0645\u0646 \u0645\u0642\u062f\u0645\u0629 \u0627\u0644\u062f\u0648\u0631\u0629 (\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0623\u0633\u0627\u0633\u064a\u0629) \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0644\u0644\u0648\u0631\u0634\u0629 \u0644\u0644\u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0627\u0644\u0645\u0639\u0644\u0651\u0645\u0629 \u0628\u0640 \u201c\u064a\u062a\u0637\u0644\u0628 \u0628\u064a\u0627\u0646\u0627\u062a \u062f\u062e\u0648\u0644\u201d. \u0623\u0645\u0627 \u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0648\u0623\u062f\u0627\u0629 \u0627\u0644\u0623\u062e\u0637\u0627\u0631/\u0627\u0644\u0645\u062e\u0627\u0637\u0631 \u0648\u0623\u062f\u0627\u0629 MCDA \u0641\u0647\u064a \u0645\u0641\u062a\u0648\u062d\u0629 \u0627\u0644\u0648\u0635\u0648\u0644 \u0648\u0644\u0627 \u062a\u062d\u062a\u0627\u062c \u0625\u0644\u0649 \u062a\u0633\u062c\u064a\u0644 \u062f\u062e\u0648\u0644. \u0625\u0646 \u0644\u0645 \u062a\u0646\u062c\u062d \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062f\u062e\u0648\u0644 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0645\u0639\u0643\u060c \u062a\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u062f\u0639\u0645 \u0623\u062f\u0646\u0627\u0647.' },
+  },
+  {
+    question: { en: 'A DSS application will not load or shows a blank page. What should I do?', ar: '\u0623\u062d\u062f \u062a\u0637\u0628\u064a\u0642\u0627\u062a \u0646\u0638\u0627\u0645 \u062f\u0639\u0645 \u0627\u0644\u0642\u0631\u0627\u0631 \u0644\u0627 \u064a\u0641\u062a\u062d \u0623\u0648 \u064a\u0638\u0647\u0631 \u0635\u0641\u062d\u0629 \u0641\u0627\u0631\u063a\u0629. \u0645\u0627\u0630\u0627 \u0623\u0641\u0639\u0644\u061f' },
+    answer: { en: 'Use the \u201cOpen in new tab\u201d action instead of the embedded workspace \u2014 some networks block embedded views. If the application still does not load after that, contact support with the module/section name and a screenshot if possible.', ar: '\u0627\u0633\u062a\u062e\u062f\u0645 \u062e\u064a\u0627\u0631 \u201c\u0627\u0641\u062a\u062d \u0641\u064a \u062a\u0628\u0648\u064a\u0628 \u062c\u062f\u064a\u062f\u201d \u0628\u062f\u0644\u0627\u064b \u0645\u0646 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644 \u0627\u0644\u0645\u0636\u0645\u0651\u0646\u0629 \u2014 \u0641\u0628\u0639\u0636 \u0627\u0644\u0634\u0628\u0643\u0627\u062a \u062a\u0645\u0646\u0639 \u0627\u0644\u0639\u0631\u0636 \u0627\u0644\u0645\u0636\u0645\u0651\u0646. \u0625\u0646 \u0628\u0642\u064a \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0644\u0627 \u064a\u0641\u062a\u062d \u0628\u0639\u062f \u0630\u0644\u0643\u060c \u062a\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u062f\u0639\u0645 \u0645\u0639 \u0630\u0643\u0631 \u0627\u0633\u0645 \u0627\u0644\u0648\u062d\u062f\u0629/\u0627\u0644\u0642\u0633\u0645 \u0648\u0644\u0642\u0637\u0629 \u0634\u0627\u0634\u0629 \u0625\u0646 \u0623\u0645\u0643\u0646.' },
+  },
+  {
+    question: { en: 'Can I download the full course manual?', ar: '\u0647\u0644 \u064a\u0645\u0643\u0646\u0646\u064a \u062a\u0646\u0632\u064a\u0644 \u062f\u0644\u064a\u0644 \u0627\u0644\u062f\u0648\u0631\u0629 \u0627\u0644\u0643\u0627\u0645\u0644\u061f' },
+    answer: { en: 'Yes. Open \u201cModules\u201d from the main menu and scroll to \u201cDownloadable training materials\u201d at the bottom of the page for the English and Arabic course manuals.', ar: '\u0646\u0639\u0645. \u0627\u0641\u062a\u062d \u201c\u0627\u0644\u0648\u062d\u062f\u0627\u062a\u201d \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0648\u0627\u0646\u062a\u0642\u0644 \u0625\u0644\u0649 \u201c\u0645\u0648\u0627\u062f \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0644\u0644\u062a\u0646\u0632\u064a\u0644\u201d \u0623\u0633\u0641\u0644 \u0627\u0644\u0635\u0641\u062d\u0629 \u0644\u0644\u062d\u0635\u0648\u0644 \u0639\u0644\u0649 \u062f\u0644\u064a\u0644 \u0627\u0644\u062f\u0648\u0631\u0629 \u0628\u0627\u0644\u0644\u063a\u062a\u064a\u0646 \u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629 \u0648\u0627\u0644\u0639\u0631\u0628\u064a\u0629.' },
+  },
+  {
+    question: { en: 'How do I reset my course progress?', ar: '\u0643\u064a\u0641 \u0623\u0639\u064a\u062f \u062a\u0639\u064a\u064a\u0646 \u062a\u0642\u062f\u0645\u064a \u0641\u064a \u0627\u0644\u062f\u0648\u0631\u0629\u061f' },
+    answer: { en: 'Open \u201cModules\u201d and use \u201cReset progress\u201d at the bottom of the page. This clears completed sections stored in this browser only.', ar: '\u0627\u0641\u062a\u062d \u201c\u0627\u0644\u0648\u062d\u062f\u0627\u062a\u201d \u0648\u0627\u0633\u062a\u062e\u062f\u0645 \u201c\u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 \u0627\u0644\u062a\u0642\u062f\u0645\u201d \u0623\u0633\u0641\u0644 \u0627\u0644\u0635\u0641\u062d\u0629. \u064a\u0645\u0633\u062d \u0630\u0644\u0643 \u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0643\u062a\u0645\u0644\u0629 \u0627\u0644\u0645\u062e\u0632\u0651\u0646\u0629 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0641\u0642\u0637.' },
+  },
+  {
+    question: { en: 'I found an error or outdated information in the course content.', ar: '\u0648\u062c\u062f\u062a \u062e\u0637\u0623\u064b \u0623\u0648 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u063a\u064a\u0631 \u0645\u062d\u062f\u0651\u062b\u0629 \u0641\u064a \u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u062f\u0648\u0631\u0629.' },
+    answer: { en: 'Please contact support with the module and section name (shown at the top of each lesson) so the content team can verify and correct it.', ar: '\u064a\u0631\u062c\u0649 \u0627\u0644\u062a\u0648\u0627\u0635\u0644 \u0645\u0639 \u0627\u0644\u062f\u0639\u0645 \u0645\u0639 \u0630\u0643\u0631 \u0627\u0633\u0645 \u0627\u0644\u0648\u062d\u062f\u0629 \u0648\u0627\u0644\u0642\u0633\u0645 (\u0627\u0644\u0645\u0648\u0636\u062d\u0627\u0646 \u0623\u0639\u0644\u0649 \u0643\u0644 \u062f\u0631\u0633) \u062d\u062a\u0649 \u064a\u062a\u0645\u0643\u0646 \u0641\u0631\u064a\u0642 \u0627\u0644\u0645\u062d\u062a\u0648\u0649 \u0645\u0646 \u0627\u0644\u062a\u062d\u0642\u0642 \u0648\u0627\u0644\u062a\u0635\u062d\u064a\u062d.' },
+  },
+]
+
+function Support({ language }: { language: Language }) {
+  const mailSubject = encodeURIComponent(language === 'ar' ? 'دعم منصة LRIP-DSS' : 'LRIP-DSS Learning Platform support')
+  return <section className="section-block support-page">
+    <div className="support-hero">
+      <span className="eyebrow">{language === 'ar' ? 'المساعدة والدعم' : 'Help and support'}</span>
+      <h1>{language === 'ar' ? 'الدعم' : 'Support'}</h1>
+      <p>{language === 'ar' ? 'للأسئلة حول محتوى الدورة، أو مشكلات الوصول إلى تطبيقات نظام دعم القرار، أو ملاحظات حول المنصة، تواصل معنا عبر البريد الإلكتروني أدناه.' : 'For questions about course content, access issues with the DSS applications, or feedback on the platform, reach us by email below.'}</p>
+    </div>
+    <div className="support-contact">
+      <div className="support-contact-icon"><Mail size={22} /></div>
+      <div>
+        <span>{language === 'ar' ? 'البريد الإلكتروني للدعم' : 'Support email'}</span>
+        <strong dir="ltr">{supportEmail}</strong>
+        <p>{language === 'ar' ? 'يرجى ذكر اسم الوحدة أو القسم ولغة الواجهة (عربي/إنجليزي) ووصف موجز للمشكلة لتسريع الرد.' : 'Please include the module/section name, your interface language (EN/AR) and a short description of the issue so we can respond faster.'}</p>
+      </div>
+      <a className="button primary" href={`mailto:${supportEmail}?subject=${mailSubject}`}><Mail size={17} />{language === 'ar' ? 'راسلنا عبر البريد' : 'Email support'}</a>
+    </div>
+    <div className="support-faq">
+      <div className="support-faq-heading"><HelpCircle size={20} /><h2>{language === 'ar' ? 'الأسئلة الشائعة' : 'Frequently asked questions'}</h2></div>
+      {supportFaqs.map(faq => <details className="support-faq-item" key={faq.question.en}>
+        <summary>{faq.question[language]}</summary>
+        <p>{faq.answer[language]}</p>
+      </details>)}
+    </div>
   </section>
 }
 
